@@ -46,7 +46,7 @@ main{padding-block:28px 72px}main>.wrap,.sec{display:grid;gap:28px}
 .li{display:flex;gap:14px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;min-height:56px}.li:hover b{color:var(--blue)}
 .n{flex:none;width:34px;height:34px;border-radius:6px;display:grid;place-items:center;border:1px solid var(--line);font-weight:600;font-size:14px}.n.ok{background:var(--blue);border-color:var(--blue);color:var(--bg)}
 .li span:nth-child(2){flex:1;display:grid}.tag{font-size:13px;color:var(--hot);font-weight:500}.tag.k{color:var(--ok)}
-.op{display:grid;gap:8px}.op button{min-height:46px;text-align:left;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer}.op button:hover:enabled{border-color:var(--blue)}
+.resp{width:100%;min-height:48px;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}.op{display:grid;gap:8px}.op button{min-height:46px;text-align:left;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer}.op button:hover:enabled{border-color:var(--blue)}
 .op .c{border:2px solid var(--ok);font-weight:600}.op .e{border:2px solid var(--hot);text-decoration:line-through}.op button:disabled{cursor:default}
 .fb{padding-left:2px}.fb b{color:var(--ok)}.fb.no b{color:var(--hot)}
 .bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--blue)}
@@ -61,7 +61,7 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px 6px;
 </style>
 <div id="app"><header class="hero"><div class="wrap"><h1>Curso de Postgres</h1><p>Carregando…</p></div></header></div>
 <script>self.APP_FORA=true;self.LABZIP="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";
-{const u=location.href.split(/[?#]/)[0],l=document.createElement('link');l.rel='manifest';l.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify({id:u,name:'Curso de Postgres',short_name:'Postgres',start_url:u,scope:u.replace(/[^/]*$/,''),display:'standalone',background_color:'#1b4a6b',theme_color:'#1b4a6b',icons:[{src:"data:image/png;base64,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",sizes:'192x192',type:'image/png'},{src:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAMAAADDpiTIAAAAwFBMVEX////9/f35+/v3+Prz9ffu8fTq7vLm6+/i6Ozb4+jR2+HI09vF0drCz9jAzda/zNa6yNKzws2tv8qousaitsOgs8Gdsb+bsL6XrLuUqrqRqLiNpbWIobKCnK59mKt2kqZwjqJvjaJujKFqiJ5lhZthgphcfZX/ek1XepL2d07WcFKhZllTdo9NcYtTY3VFbIZFa4ZAaIM7ZIA1Xnw2WXMsWHYnU3MkUXEjUXAiT28hTm8gTm4eTGwcS2weSmobSmvLzFb8AAAN3ElEQVR4Xu2dbVcTOxRGi1VALAoFq7wUvBdQRBELFlDQ+f//6q4WL6VtMjSs6Ukmz94fCwuaZOecM5mZpFGANA3p1gMCqEMEEAcBxEEAcRBAHAQQBwHEQQBxEEAcBBAHAcRBAHEQQBwEEAcBxEEAcRBAHAQQBwHEQQBxEEAcBBAHAcRBAHEQQBwEEAcBxEEAcRBAHAQQBwHEQQBxEEAcBBAHAcRBAHEQQBwEEAcBxEEAcRBAHAQQBwHEQQBxEEAcBBAHAcRBAHEQQBwEEAcBxEEAcRBAHAQQBwHEQQBxEEAcBBAHAcRBAHEQQBwEEAcBxEEAcRBAHAQQBwHEQQBxEEAcBBAHAcRBAHEQQBwEECcBAXrdTnt1ZanZEKK5tLLa7nR78e2LLMDNx7fLQuM+xXLn+DauBFEFuNiQmvZumhsXMRWIKMDVNsM/pLlzFU+BaALc7i8qx/5xFvd/x1IglgD9FYb/Ia/6kQyIJMAp03+CpdM4BsQRYO8Z83+SZ/tRDIghwPU6w++i/SuCAhEEuCb9e1jREGCN+e9j3d4A+wiww/j72TE3wFyAQ8a/jCNrA6wFOKP+L6V5ZmyAsQC30rd+ZuGl8c0hYwH2ZukDbYyXA2wFuH6hPbizsGh7Z8hWgO1ZekAd2ysBUwH6VIAz0DS9L2QqwMYMzYfGhuWFgKUAV97Bfb5x1LNNfZG56h2VPA1l2RWWAhx5BFja+xl5PKJw3fXdE7dcDbIU4K1bgDVL4ZPi8o27RzqG39JSAPci0HvD1iZHx2nAS8PvaSjAubOxbcPGJkjb2SmGzwkbCuC8DWQpe5K8dBlgWAQYCuBcBj5MclQMOXAJsGf3BQwFeO9o6qJdS1PFtTq+bfdlDQVwpbt3di1NFde1keFSkKEALUcEiPQsdEp8dXTLqt0XNBTAVe7ILgGMuHQIYFgaGwrgehPQzvRkuXEI8MLu2xoOgavctWtousTtF8MhiNvQdInbLwgQHQQQBwHEQQBxEEAcBBAHAcRBAHEQQBwEEAcBxEEAcRDAw+nmqyxeJn7xarP0uRcEcPJzayGf1wQXtkq2fUAAF9+dj0vXl5Xv3kSHAC626jvWbrYQIMT004zi/x0L3hAQ0i/Vk+gDIZu5BYBGY9M3eAjgIMPdZFsI4MDXKc/ziwDel6BC+qV6Ek0B+Y1/w9vTCOAAAawgAphBDRBQA5iNiiEIgABOQvqlekgBZhABiABEgElCZkXdCWlr9aHe+98N/xURgAhABJgmZGJUDxHADFIAKYAUQAogBYwREhbrTkhbq8/1XAVEBwGoAagBqAGoAagBJgiJjNVjWW6QAkgBpABSACmAFDAi5NKo7oS0tfpczzpAdBCAIpAikCKQIpAikCKQIvAhIamxeizrTWoAaoBZawDfsco1hpdDQyKA51TlOvOGy8CAFJDdDjEN/x4xIf1SPYnWAOfP6jzZXTw/JwIERIBiNzcB/McBB/VL5SQaAYrbzDaJWfFvFIgATjLbKPKnf+oigAe2irUg1RQgBBFAHAQQBwHEQQBxEEAcBBAHAcRBAHEQQBwEEAcBxEEAcRBAHAQQBwHEQQAPPBBiQbIPhGT2SBhnBxdhoY6zg41INQJk92YIZwcHRQDODrYi0QjA2cFWJCpAZq+FDODs4JDrXc4OtiLRCJDbm4EDfEMaMjGqBwHMQICAt4PNRsUQBEAAJyH9Uj2kADOIAEQAIsAkIbOi7oS0tfpQ7/3vhv+KCEAEIAJMEzIxqocIYAYpgBRACiAFkALGCAmLdSekrdXneq4CooMA1ADUANQA1ADUABOERMbqsSw3SAGkAFIAKYAUQAoYEXJpVHdC2lp9rmcdIDoIQBFIEUgRSBFIEUgRSBH4kJDUWD2W9SY1ADUANQA1wEw1AGcHW5FoCuDsYCsSFSC7HWI4OzhsixjODrYi0QjA2cFWpCoAZwcbkaoAuW0UydnBYTXAALaKtSDZCKBDyApp9SBAdBBAHAQQBwHEQQBxEEAcBBAHAcRBAHEQQBwEEAcBxEEAcRBAHAQQBwE8fPty8vlTBnw++fKtzHEEcPLnSwZjf8+XP34FEMDFj5Ocxv/Tp5MfXgMQwEVW83/AFwQIMf1bXvN/gDcEhPRL9ST6TGB2AaAkBCCAg8wqgAEnvtmLAA6yuP4b5zMCBOwQkl8J8OkTAiCAk5B+qZ5Ei0AigBUIYAYpgBRACpjENyvMpqUhRAAiABGACDBNyMSoHopAM0gBpABSACmAFDAGVwHheydVCzWAGdQA1ADUANQA1ADUABOERMbqoQYwgxqAGoAagBqAGoAagBpgBAtBLAQ5MavMDKEIpAikCKQIpAikCKQIpAh8SEhqrB5WAs2gCKQIpAictQjk5VArEk0BvB5uRaICsEGEFYkK8CO7HPCZLWJCisD8QgCbRIUJ8CezKuDEv1Fg0MSonERTQMFGkUYkK0DBVrEmJCyACqQAcRBAHAQQBwHEQQBxEEAcBBAHAcRBAHEQQBwEEAcBxEEAcRBAHATw0z8++DDG6Ffr8vlR7+YRwRHAz9fWBKNfHf9B0p+3D0sVQAA/l1kI0Gp1LkoaiQAlbOQQAQYc+xuJACV0cxHgtT8GIEAJp926FHu+79lt3znc8bYSATKn93ZowIGvmQiQPZ2BAOsIELA/QF70hyHgytOouP3CewEWDJNADwGm8fTJ8e7+wXHZtXPNGF7MHCHAzAJ8GHTYg3XfulPaHlLANLkJcDa4SDwjAshGgFKIAPlHAAQYEGB6bikAARDAT8DEmANprgMQAcxAgOgQASgCp7Cz0vJfcRnoJKBf5gACRAcB8k8BrASKXwZyLyBQgNIZU0MQIFCA3EAABPDf3qYIzB8iABGACBA51EWFCEAEIAIQATxBiCIwf0gBpABSQEioYyXQjDTvBh4N3gvomnXC3NkvezuUGmCa3qDD3s59XMy46R3ubnykCJz5yZfbgQCr52YDFBUigIPh1jCbUcfFDARwMCwCWu/6ZqMQEQRw8W5owNrO/r+jn47twlKXz78+qhYCuOi/+bs91Ov7n96MbRhVl8/fIcD/hJl+/P9wewSo6vN5i9RGgKcJUFxsDhWY9wDN+++vIsATBSh+H6xmIEDr0UI2LDJWTZorgX+5uTg9rEux5/ueHxDgqRFABSKAOAggDgKIgwDiIIA4CCAOAoiDAOIggDgIIA4CiIMAfi5OD+t+aBQnhz75ZlB/f23y3Mi0Twh9wKjVrRYnh/4lMNQNX6aYZKxjfR2e3uecHDogTIAD1/jXVQBODg0W4O658FwiQIuTQwMjwN1Ba63W1l7di0BODn1SEXiXALYefZyqDnBy6BOKwOFZm52bOozvDHByaHgN0Ntvt7I5OJCTQ8MFKIoii/h/ByeHhhaBmcHJoeICsEmUuACcFyAuQClhK6RVk/SrYRoggDgIIA4CiIMA0+S2UyhFYOBVAGcHm5HmVQACmIEA0aEGmCa3CMBKoHgNwL0ABODAiJBcl1sKIAIQAYgAIRFg+FD4XvT6vDL2Bu059Pw5rgIcK4HDZ0Ir6//obA/ac4oAM58YcvcUZTYnhly+LmsOEcDB8LXQ/egztyJ2B61Z9/0xBHAweDM0l/H/PnwtoHWAALOngOLXemt0yFYtTwoZbR59t+196xIBAgQoTnv3/TV+UkhVB0X4/k715wccDsfff3RMUL9UTpo3g8ao51ExI5GuBsceHPtHDgEeoe4CFDutjVE8mwYBkhKg+hRTfC+Z/oGvzVdPDVJA3YvAxyACiIMA4iCAOAggDgKIgwDiIIA4MgI0HS29Eh/8oiiuHN3StOsWw4WgZUdLs3nm4+mcO7pl+el/LhRDAV45WnoU+n3z49DRLa/smmkowLqjpW/tWpoqm45u8T49VD2GArha+rL6FtWNl3HnhaEAO65yt/xGmQAfXb2ya9dwQwGOXE1d/mXX1hS5XnL1imFpZCjA1YKrre0Uh8UOV2HUeGa4S7ahAMWqS4DGO7veTo+Os0tGj5PNH0sBus7WNtZkV4Mu37h7xPKlOEsBeu7mNpZGT4BL8dGZ/xsN0+UxSwGca4FDWjvHPak4cNn7uNPyzAfLdcDCVoBdX5PhIV3LOGgaAX4uMtKPs/gzWwGKvcebD7bvRJpGgOLGV/bAPcu3lgHAWIDiX0b6MbxvEc8H2whQ/Hbd+oAHWN8eMxagOHM9FwT3NMveIpwH1gK4bwnBXxYMbwPdYS6A+64w3GF4HziaAMUao+3D8EmgiAJcr2CAm5XreWT5cuxTQFFcEwOcrEUY/ygCFMU2MWCabfvpH6UIHHL4DAXGafp2kp0zMVLAgFPuC42xdDbngfYRS4Ci/54lodHyz5Z3F8F5E02AorjYcD4lqsfCZn/ew+wnogBFce58JlaMhfWLeMMf6yrgnv6H9guxAR9jsf1PxNkf8SrgIWfdTnt1ZUmqJGguray2O91Yld8DoqYAiA8CiIMA4iCAOAggDgKIgwDiIIA4CCAOAoiDAOIggDgIIA4CiIMA4iCAOAggDgKIgwDiIIA4CCAOAoiDAOIggDgIIA4CiIMA4iCAOAggDgKIgwDiIIA4CCAOAoiDAOIggDgIIA4CiIMA4iCAOAggDgKIgwDiIIA4CCAOAoiDAOIggDgIIA4CiIMA4iCAOAggDgKIgwDiIIA4CCAOAoiDAOIggDgIIA4CiIMA4iCAOAggDgKIgwDiIIA4CCAOAoiDAOIggDgIIA4CiIMA4iCAOP8BYMhsY2p3boUAAAAASUVORK5CYII=",sizes:'512x512',type:'image/png'}]}));if(/^http/.test(u))document.head.append(l)}
+{const u=location.href.split(/[?#]/)[0].replace(/index\.html$/,''),l=document.createElement('link');l.rel='manifest';l.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify({id:u,name:'Curso de Postgres',short_name:'Postgres',start_url:u,scope:u,display:'standalone',background_color:'#1b4a6b',theme_color:'#1b4a6b',icons:[{src:"data:image/png;base64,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",sizes:'192x192',type:'image/png'},{src:"data:image/png;base64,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",sizes:'512x512',type:'image/png'}]}));if(/^http/.test(u))document.head.append(l)}
 // Conteúdo do curso. As saídas dos laboratórios foram geradas em um PostgreSQL 18.7 com os dados de sql/01_dados.sql
 const CURSO={
  "temas": {
@@ -137,7 +137,7 @@ const CURSO={
    "cuidado": "Aumentar <code>shared_buffers<\/code> não é \"quanto mais, melhor\". O ponto de partida comum é 25% da RAM, porque o sistema operacional também faz cache.",
    "nuvem": "No RDS, <code>shared_buffers<\/code> vem em 25% da memória. No Aurora vem em torno de 75%, porque o armazenamento é outro e não há cache de página do sistema operacional entre ele e o disco. A mesma instância se comporta de outro jeito.",
    "fala": {
-    "q": "Explique para um aluno da Coders, em 5 frases, por que abrir 2.000 conexões diretas no Postgres é má ideia.",
+    "q": "Explique para um aluno, em 5 frases, por que abrir 2.000 conexões diretas no Postgres é má ideia.",
     "pts": [
      "cada conexão é um processo do sistema operacional",
      "memória privada por backend (work_mem, catálogo)",
@@ -150,11 +150,11 @@ const CURSO={
     [
      "\"Buffers: shared read=120\" quer dizer que as 120 páginas…",
      [
-      "vieram do disco físico",
       "não estavam em shared_buffers",
-      "estavam sujas"
+      "foram lidas do disco físico",
+      "estavam sujas em shared_buffers"
      ],
-     1,
+     0,
      "Podem ter vindo do cache do sistema operacional."
     ],
     [
@@ -170,11 +170,11 @@ const CURSO={
     [
      "O que é o ctid?",
      [
-      "A chave primária interna",
       "O endereço físico (página, posição)",
-      "O id da transação"
+      "O número interno da linha, que nunca muda",
+      "O id da transação que criou a linha"
      ],
-     1,
+     0,
      "Muda quando a linha é atualizada, então não serve de chave."
     ],
     [
@@ -290,11 +290,11 @@ const CURSO={
     [
      "Condição para um UPDATE ser HOT:",
      [
-      "tabela sem índice",
       "nenhuma coluna indexada mudou e há espaço na página",
-      "fillfactor 100"
+      "a chave primária não mudou e a tabela tem autovacuum ligado",
+      "o UPDATE atinge uma linha só e a página está em memória"
      ],
-     1,
+     0,
      "Índices BRIN não atrapalham, a partir do 16."
     ],
     [
@@ -310,19 +310,21 @@ const CURSO={
     [
      "ROLLBACK de um UPDATE gigante é…",
      [
-      "demorado, desfaz linha a linha",
-      "quase instantâneo, mas deixa versões mortas"
+      "quase instantâneo, mas deixa versões mortas",
+      "demorado, porque desfaz as linhas uma a uma",
+      "quase instantâneo, e já apaga as versões criadas"
      ],
-     1,
+     0,
      "Basta marcar a transação como abortada."
     ],
     [
      "xmax preenchido significa sempre linha apagada?",
      [
-      "Sim",
-      "Não: pode ser lock ou transação abortada"
+      "Não: pode ser lock ou transação abortada",
+      "Sim: é a marca de que a linha foi removida",
+      "Não: também marca linha já congelada pelo vacuum"
      ],
-     1,
+     0,
      "SELECT FOR UPDATE também grava xmax."
     ]
    ]
@@ -419,21 +421,21 @@ const CURSO={
     [
      "VACUUM comum devolve espaço ao sistema operacional?",
      [
-      "Sempre",
       "Só páginas vazias no fim do arquivo",
-      "Nunca"
+      "Sempre, no fim de cada execução",
+      "Só quando roda sem o autovacuum"
      ],
-     1,
+     0,
      "O resto fica livre para reuso na tabela."
     ],
     [
      "Tabela de 100 milhões de linhas, padrão de fábrica: autovacuum dispara com…",
      [
-      "50 mortas",
-      "1 milhão",
-      "cerca de 20 milhões"
+      "cerca de 20 milhões",
+      "cerca de 50 mil",
+      "cerca de 1 milhão"
      ],
-     2,
+     0,
      "20% + 50."
     ],
     [
@@ -458,10 +460,11 @@ const CURSO={
     [
      "Dobrar autovacuum_max_workers sem mexer no cost_limit…",
      [
-      "dobra a velocidade",
-      "divide o mesmo orçamento de I/O"
+      "divide o mesmo orçamento de I/O",
+      "dobra a velocidade em cada tabela",
+      "dobra o orçamento de I/O usado"
      ],
-     1,
+     0,
      "O limite é repartido entre os workers."
     ]
    ]
@@ -552,11 +555,11 @@ const CURSO={
     [
      "synchronous_commit = off arrisca…",
      [
-      "corromper dados",
       "perder commits recentes",
-      "as duas coisas"
+      "corromper páginas da tabela",
+      "perder dados já em checkpoint"
      ],
-     1,
+     0,
      ""
     ],
     [
@@ -683,10 +686,11 @@ const CURSO={
     [
      "Dois saques simultâneos com \"lê saldo, calcula na aplicação, grava\" em READ COMMITTED…",
      [
-      "estão seguros",
-      "podem perder um saque"
+      "podem perder um saque",
+      "falham com erro de serialização",
+      "ficam em fila e somam certo"
      ],
-     1,
+     0,
      "Lost update clássico."
     ],
     [
@@ -796,8 +800,8 @@ const CURSO={
      "Rows Removed by Filter muito alto sugere…",
      [
       "falta de índice adequado",
-      "work_mem baixo",
-      "bloat"
+      "excesso de versões mortas",
+      "work_mem baixo para o filtro"
      ],
      0,
      ""
@@ -805,29 +809,31 @@ const CURSO={
     [
      "O que se corrige primeiro?",
      [
-      "O nó mais lento",
       "O primeiro nó com estimativa muito errada",
-      "O nó do topo"
+      "O nó com o maior custo estimado no plano",
+      "O nó do topo, que soma o tempo dos outros"
      ],
-     1,
+     0,
      "O nó mais lento costuma ser consequência."
     ],
     [
      "EXPLAIN ANALYZE DELETE …",
      [
-      "só simula",
-      "apaga de verdade"
+      "apaga de verdade",
+      "só estima, sem apagar",
+      "apaga e desfaz no fim"
      ],
-     1,
+     0,
      "Use BEGIN/ROLLBACK."
     ],
     [
      "\"Heap Fetches: 50000\" num Index Only Scan indica…",
      [
-      "índice corrompido",
-      "mapa de visibilidade desatualizado: falta VACUUM"
+      "mapa de visibilidade desatualizado: falta VACUUM",
+      "índice inchado: falta REINDEX na tabela",
+      "estatística velha: falta ANALYZE na tabela"
      ],
-     1,
+     0,
      ""
     ]
    ]
@@ -907,10 +913,11 @@ const CURSO={
     [
      "Índice (a, b). WHERE b = 1, com a tendo 2 milhões de valores:",
      [
-      "usa bem",
-      "praticamente não ajuda"
+      "praticamente não ajuda",
+      "usa tão bem quanto um em (b)",
+      "só ajuda se houver ORDER BY a"
      ],
-     1,
+     0,
      "Skip scan só compensa com poucos valores em a."
     ],
     [
@@ -945,10 +952,11 @@ const CURSO={
     [
      "Índice que nunca é usado…",
      [
-      "não custa nada",
-      "encarece escrita e pode impedir HOT"
+      "encarece escrita e pode impedir HOT",
+      "só ocupa disco, sem custo na escrita",
+      "é ignorado pelo VACUUM e pela escrita"
      ],
-     1,
+     0,
      ""
     ]
    ]
@@ -1038,10 +1046,11 @@ const CURSO={
     [
      "correlation = 0,02 em uma coluna indexada indica que o Index Scan de muitas linhas…",
      [
-      "é barato",
-      "visita páginas espalhadas e sai caro"
+      "visita páginas espalhadas e sai caro",
+      "lê páginas vizinhas e sai barato",
+      "não precisa visitar a tabela, só o índice"
      ],
-     1,
+     0,
      ""
     ],
     [
@@ -1066,11 +1075,11 @@ const CURSO={
     [
      "Qual opção resolve cidade x UF?",
      [
-      "SET STATISTICS 1000",
       "CREATE STATISTICS (dependencies)",
-      "índice em cidade"
+      "ALTER COLUMN … SET STATISTICS 1000",
+      "CREATE INDEX em (cidade, uf) e ANALYZE"
      ],
-     1,
+     0,
      ""
     ]
    ]
@@ -1282,10 +1291,11 @@ const CURSO={
     [
      "Muitas sessões em Client/ClientRead e state \"idle in transaction\":",
      [
-      "banco sem CPU",
-      "a aplicação abriu transação e foi fazer outra coisa"
+      "a aplicação abriu transação e foi fazer outra coisa",
+      "o banco está sem CPU e demora a devolver as linhas",
+      "a rede entre aplicação e banco está saturada"
      ],
-     1,
+     0,
      ""
     ],
     [
@@ -1311,7 +1321,8 @@ const CURSO={
      "LWLock:BufferMapping alto sugere…",
      [
       "disputa por shared_buffers, dados não cabem",
-      "deadlock"
+      "checkpoints longos demais, disco no limite",
+      "muitas transações esperando lock de linha"
      ],
      0,
      ""
@@ -1403,10 +1414,11 @@ const CURSO={
     [
      "Janela pode ir no WHERE?",
      [
-      "Sim",
-      "Não, só depois, em subquery"
+      "Não, só depois, em subquery",
+      "Sim, desde que tenha OVER nomeado",
+      "Não, só no HAVING, com GROUP BY"
      ],
-     1,
+     0,
      "WHERE roda antes das janelas."
     ],
     [
@@ -1431,7 +1443,8 @@ const CURSO={
      "A última linha de cada cliente, da forma mais curta:",
      [
       "DISTINCT ON (cliente_id) … ORDER BY cliente_id, entrada DESC",
-      "GROUP BY cliente_id"
+      "GROUP BY cliente_id … HAVING entrada = max(entrada) … ORDER BY",
+      "SELECT … WHERE entrada = max(entrada) … ORDER BY cliente_id"
      ],
      0,
      ""
@@ -1550,7 +1563,8 @@ const CURSO={
      "Um campo do JSON filtrado em toda query deve…",
      [
       "virar coluna ou índice de expressão",
-      "ficar como está"
+      "ganhar um índice GIN no JSON inteiro",
+      "virar chave do JSON no primeiro nível"
      ],
      0,
      ""
@@ -1558,10 +1572,11 @@ const CURSO={
     [
      "uuidv7(), novo no 18, ajuda o B-tree porque…",
      [
-      "é menor",
-      "cresce com o tempo e insere no fim"
+      "cresce com o tempo e insere no fim",
+      "ocupa metade do tamanho do uuidv4",
+      "é aleatório e espalha a escrita"
      ],
-     1,
+     0,
      "Ocupa os mesmos 16 bytes."
     ]
    ]
@@ -1650,10 +1665,11 @@ const CURSO={
     [
      "Ganho mais garantido:",
      [
-      "toda query mais rápida",
-      "expurgo barato e manutenção por pedaço"
+      "expurgo barato e manutenção por pedaço",
+      "consultas por qualquer coluna mais rápidas",
+      "menos espaço em disco e menos índices"
      ],
-     1,
+     0,
      ""
     ],
     [
@@ -1678,7 +1694,8 @@ const CURSO={
      "Antes do ATTACH de uma tabela grande, crie…",
      [
       "um CHECK igual ao limite da partição",
-      "um índice GIN"
+      "um trigger que copie as linhas novas da mãe",
+      "uma FK da tabela para a tabela mãe"
      ],
      0,
      "Evita a varredura sob lock."
@@ -1748,7 +1765,7 @@ const CURSO={
    "cuidado": "O rollback também precisa ser planejado. Se o script não tem volta segura, ele não está pronto.",
    "nuvem": "RDS e Aurora têm Blue/Green Deployments: a cópia verde recebe a mudança e a troca leva segundos. Por baixo é replicação lógica, com os limites dela: DDL não replica e toda tabela precisa de chave.",
    "fala": {
-    "q": "Escreva o checklist de revisão de migração que você usaria com o time da Lojacorr.",
+    "q": "Escreva o checklist de revisão de migração que você usaria com o seu time.",
     "pts": [
      "lock e duração de cada comando",
      "reescreve ou varre?",
@@ -1772,10 +1789,11 @@ const CURSO={
     [
      "CREATE INDEX CONCURRENTLY falhou no meio. Resta…",
      [
-      "nada",
-      "um índice INVALID"
+      "um índice INVALID",
+      "nada, tudo é desfeito",
+      "um índice parcial válido"
      ],
-     1,
+     0,
      "DROP INDEX CONCURRENTLY e tente de novo."
     ],
     [
@@ -1799,10 +1817,11 @@ const CURSO={
     [
      "Renomear coluna em uso pela aplicação é…",
      [
-      "seguro, só catálogo",
-      "rápido no banco, mas quebra a aplicação antiga"
+      "rápido no banco, mas quebra a aplicação antiga",
+      "lento no banco, porque reescreve a tabela",
+      "rápido no banco e a aplicação segue igual"
      ],
-     1,
+     0,
      "Por isso, expandir e contrair."
     ]
    ]
@@ -1894,10 +1913,11 @@ const CURSO={
     [
      "SECURITY DEFINER sem search_path fixo é…",
      [
-      "mais rápido",
-      "risco de escalada de privilégio"
+      "risco de escalada de privilégio",
+      "impedido pelo próprio Postgres",
+      "igual a SECURITY INVOKER na prática"
      ],
-     1,
+     0,
      ""
     ],
     [
@@ -1912,10 +1932,11 @@ const CURSO={
     [
      "Buraco numa sequência indica…",
      [
-      "linha apagada, com certeza",
-      "nada de mais: rollback e conflito também gastam"
+      "nada de mais: rollback e conflito também gastam",
+      "alguém apagou linhas: vale abrir uma investigação",
+      "índice da chave corrompido: precisa de REINDEX"
      ],
-     1,
+     0,
      ""
     ]
    ]
@@ -2006,26 +2027,29 @@ const CURSO={
     [
      "RLS se aplica ao dono da tabela?",
      [
-      "Sim",
-      "Só com FORCE ROW LEVEL SECURITY"
+      "Só com FORCE ROW LEVEL SECURITY",
+      "Sempre, desde que haja uma policy",
+      "Nunca, nem com FORCE habilitado"
      ],
-     1,
+     0,
      ""
     ],
     [
      "Aplicação conectada como dona das tabelas:",
      [
-      "boa prática",
-      "permite DDL e ignora RLS"
+      "permite DDL e ignora RLS",
+      "é o que o RLS exige para funcionar",
+      "só muda a auditoria, não o acesso"
      ],
-     1,
+     0,
      ""
     ],
     [
      "Para ler tudo, sem dar superusuário:",
      [
       "pg_read_all_data",
-      "pg_monitor"
+      "pg_monitor",
+      "pg_read_server_files"
      ],
      0,
      "pg_monitor é para estatísticas."
@@ -2118,37 +2142,41 @@ const CURSO={
     [
      "Restaurar um banco do 16 no 18 com a cópia física:",
      [
-      "funciona",
-      "não funciona; use lógico ou pg_upgrade"
+      "não funciona; use lógico ou pg_upgrade",
+      "funciona, se o 18 fizer a recuperação do WAL",
+      "funciona, rodando REINDEX em tudo depois"
      ],
-     1,
+     0,
      ""
     ],
     [
      "Se o archive_command falha sempre…",
      [
-      "o Postgres descarta o WAL",
-      "o WAL acumula até encher o disco"
+      "o WAL acumula até encher o disco",
+      "o Postgres descarta o WAL no próximo checkpoint",
+      "o Postgres para de aceitar escrita após 3 falhas"
      ],
-     1,
+     0,
      ""
     ],
     [
      "pg_dump bloqueia escrita?",
      [
-      "Sim",
-      "Não, mas segura o snapshot e conflita com DDL"
+      "Não, mas segura o snapshot e conflita com DDL",
+      "Sim, usa lock de tabela até terminar cada uma",
+      "Não, e também não atrapalha o vacuum nem DDL"
      ],
-     1,
+     0,
      ""
     ],
     [
      "RPO é…",
      [
-      "tempo fora do ar",
-      "dado que se aceita perder"
+      "dado que se aceita perder",
+      "tempo máximo fora do ar",
+      "tempo entre dois backups"
      ],
-     1,
+     0,
      ""
     ]
    ]
@@ -2244,19 +2272,21 @@ const CURSO={
     [
      "synchronous_commit = on com réplica síncrona espera a réplica…",
      [
-      "aplicar",
-      "gravar o WAL em disco (flush)"
+      "gravar o WAL em disco (flush)",
+      "aplicar o WAL e já mostrar a linha",
+      "receber o WAL só na memória"
      ],
-     1,
+     0,
      "Aplicar é remote_apply."
     ],
     [
      "Slot de réplica desligada…",
      [
-      "expira sozinho",
-      "retém WAL até encher o disco, se não houver limite"
+      "retém WAL até encher o disco, se não houver limite",
+      "expira sozinho depois de wal_keep_size, em 24 horas",
+      "não guarda nada: a réplica volta e copia o banco de novo"
      ],
-     1,
+     0,
      ""
     ],
     [
@@ -2357,10 +2387,11 @@ const CURSO={
     [
      "Tabela sem chave primária, na lógica: UPDATE…",
      [
-      "funciona igual",
-      "falha, até definir REPLICA IDENTITY"
+      "falha, até definir REPLICA IDENTITY",
+      "funciona, usando o ctid para achar a linha",
+      "funciona, mas vira DELETE mais INSERT no destino"
      ],
-     1,
+     0,
      "O erro acontece na origem."
     ],
     [
@@ -2460,17 +2491,18 @@ const CURSO={
      "três coisas concretas que aprendi ou recuperei",
      "um incidente que hoje eu resolveria melhor",
      "três lacunas honestas",
-     "o que vou ensinar na Coders primeiro"
+     "o que vou ensinar primeiro"
     ]
    },
    "quiz": [
     [
      "8 CPUs, 600 conexões ativas ao mesmo tempo:",
      [
-      "vazão máxima",
-      "disputa; melhor um pooler com dezenas"
+      "disputa; melhor um pooler com dezenas",
+      "bom uso; cada CPU atende 75",
+      "falta max_connections; suba para mil"
      ],
-     1,
+     0,
      ""
     ],
     [
@@ -2494,19 +2526,21 @@ const CURSO={
     [
      "Continua sendo responsabilidade sua no RDS:",
      [
-      "trocar disco",
-      "índices, vacuum e consultas"
+      "índices, vacuum e consultas",
+      "troca de disco e do sistema",
+      "réplica Multi-AZ e failover"
      ],
-     1,
+     0,
      ""
     ],
     [
      "Ao assumir um servidor desconhecido, primeiro você…",
      [
-      "muda shared_buffers",
-      "vê configurações fora do padrão, versão e estado"
+      "vê configurações fora do padrão, versão e estado",
+      "aplica 25% da RAM em shared_buffers e reinicia",
+      "roda VACUUM FULL e REINDEX para partir do zero"
      ],
-     1,
+     0,
      ""
     ]
    ]
@@ -2801,7 +2835,7 @@ const CURSO={
   ],
   [
    "repl",
-   "Réplica desligada há 5 dias, com slot físico ativo na origem e sem limite configurado:",
+   "Réplica desligada há 5 dias, com o slot físico dela ainda na origem e sem limite configurado:",
    [
     "o slot expira",
     "o WAL se acumula na origem"
@@ -2836,27 +2870,31 @@ const CURSO={
    [
     "Plano: Nested Loop (rows=1) (actual rows=90000). Interno: Index Scan, loops=90000, 0,01 ms. O DBA quer criar outro índice no lado interno. Você:",
     [
-     "concorda",
-     "discorda: o índice já é usado, o erro é a estimativa do lado de fora"
+     "discorda: o índice já é usado, o erro é a estimativa do lado de fora",
+     "concorda: 90.000 acessos ao índice mostram que ele não é seletivo",
+     "concorda em parte: troca o B-tree por um Hash, mais rápido em igualdade",
+     "discorda: o problema é work_mem baixo no lado interno do join"
     ],
-    1,
+    0,
     "Corrigir a estimativa muda o tipo de join."
    ],
    [
     "Banco com 900 milhões de idade de xid e autovacuum rodando há dias na mesma tabela. Primeira providência:",
     [
-     "reiniciar o servidor",
      "ver o que segura o horizonte e dar mais orçamento de custo ao vacuum",
-     "VACUUM FULL"
+     "reiniciar o servidor para encerrar o autovacuum e começar de novo com mais memória",
+     "rodar VACUUM FULL na tabela, que congela tudo e ainda devolve espaço ao disco",
+     "aumentar autovacuum_freeze_max_age para o banco ganhar tempo e parar de insistir"
     ],
-    1,
+    0,
     "VACUUM FULL ainda bloquearia tudo."
    ],
    [
     "Tabela de filas: 50 mil inserções e remoções por minuto, sempre pequena, e a leitura ficando lenta. Causa provável:",
     [
      "versões mortas em tabela e índice, com autovacuum pouco frequente",
-     "falta de partições"
+     "falta de particionamento por hora, já que o volume diário passa de milhões de linhas",
+     "estatísticas velhas, que fazem o planejador superestimar uma tabela pequena"
     ],
     0,
     "Ajuste scale_factor e threshold só dessa tabela."
@@ -2864,28 +2902,34 @@ const CURSO={
    [
     "Checkpoints: num_requested = 900, num_timed = 40. Você ajusta:",
     [
+     "max_wal_size para mais",
      "checkpoint_timeout para menos",
-     "max_wal_size para mais"
+     "shared_buffers para mais",
+     "checkpoint_completion_target para menos"
     ],
-    1,
+    0,
     ""
    ],
    [
     "Duas transações READ COMMITTED leem saldo 100 e cada uma grava 100 − 30 calculado na aplicação. Saldo final:",
     [
+     "70",
      "40",
-     "70"
+     "100",
+     "erro de serialização"
     ],
-    1,
+    0,
     "Lost update. Faça o cálculo no UPDATE ou use FOR UPDATE."
    ],
    [
     "A sessão que bloqueia todas está \"idle in transaction\". pg_cancel_backend nela:",
     [
-     "resolve",
-     "não faz nada; use pg_terminate_backend"
+     "não faz nada; use pg_terminate_backend",
+     "encerra a transação e solta os locks",
+     "derruba a conexão, com rollback automático",
+     "só funciona se quem executa for o dono da sessão"
     ],
-    1,
+    0,
     "Não há comando em execução para cancelar."
    ]
   ],
@@ -2894,7 +2938,8 @@ const CURSO={
     "Query com WHERE cliente_id = 5 ORDER BY criado_em DESC LIMIT 10. Existe índice em (criado_em) e ela é lenta só para alguns clientes. Por quê?",
     [
      "O planejador percorre por data até achar 10 do cliente; para quem tem poucos, varre quase tudo",
-     "Falta work_mem"
+     "Os clientes com muitas linhas estouram work_mem no Sort, e o LIMIT só corta depois da ordenação em disco",
+     "O índice em criado_em está inchado nas páginas desses clientes, e só um REINDEX volta a equilibrar"
     ],
     0,
     "O índice certo é (cliente_id, criado_em)."
@@ -2902,18 +2947,21 @@ const CURSO={
    [
     "Depois de uma carga de 20 milhões de linhas, os planos pioraram. Antes de tudo:",
     [
-     "REINDEX",
      "ANALYZE nas tabelas carregadas",
-     "aumentar CPU"
+     "REINDEX nas tabelas carregadas",
+     "VACUUM FULL nas tabelas carregadas",
+     "aumentar default_statistics_target"
     ],
-    1,
+    0,
     ""
    ],
    [
     "Sort Method: external merge Disk: 900MB em um relatório noturno. Melhor ação:",
     [
      "work_mem alto só para a role do relatório",
-     "work_mem = 2GB para todos"
+     "work_mem = 2GB no postgresql.conf, já que há memória",
+     "índice em todas as colunas que o relatório seleciona",
+     "aumentar temp_buffers só para a role do relatório"
     ],
     0,
     ""
@@ -2922,7 +2970,9 @@ const CURSO={
     "Index Only Scan com Heap Fetches quase igual ao número de linhas:",
     [
      "falta VACUUM na tabela",
-     "índice errado"
+     "falta REINDEX no índice",
+     "falta uma coluna no INCLUDE",
+     "falta ANALYZE na tabela"
     ],
     0,
     "O mapa de visibilidade está desatualizado."
@@ -2930,17 +2980,21 @@ const CURSO={
    [
     "CPU a 100%, wait_event vazio na maioria das sessões, uma query com 40 milhões de chamadas por hora e 0,2 ms. Caminho:",
     [
-     "índice novo",
-     "reduzir chamadas: cache, lote ou N+1 na aplicação"
+     "reduzir chamadas: cache, lote ou N+1 na aplicação",
+     "criar um índice que cubra a query e baixe os 0,2 ms",
+     "aumentar shared_buffers para a query sair da memória",
+     "ligar paralelismo para dividir a query entre as CPUs"
     ],
-    1,
+    0,
     "Ela já é rápida; o problema é a quantidade."
    ],
    [
     "Dois índices: (a) e (a, b). Você pode remover:",
     [
      "(a), em geral",
-     "(a, b)"
+     "(a, b), em geral",
+     "nenhum dos dois",
+     "os dois, criando (b, a)"
     ],
     0,
     "O composto atende buscas por a."
@@ -2950,26 +3004,32 @@ const CURSO={
    [
     "Top 5 por cliente, 100 mil clientes, tabela de 1 bilhão de linhas, índice (cliente_id, valor DESC). Melhor forma:",
     [
-     "row_number() sobre a tabela toda",
-     "LATERAL com LIMIT 5 por cliente"
+     "LATERAL com LIMIT 5 por cliente",
+     "row_number() com PARTITION BY cliente_id e filtro <= 5",
+     "DISTINCT ON (cliente_id) com LIMIT 5",
+     "GROUP BY cliente_id com array_agg ordenado"
     ],
-    1,
+    0,
     ""
    ],
    [
     "Migração: coluna obrigatória nova em tabela de 800 milhões de linhas, com valor calculado. Ordem segura:",
     [
-     "ADD COLUMN NOT NULL DEFAULT função()",
-     "ADD COLUMN nula, preencher em lotes, NOT NULL em dois tempos"
+     "ADD COLUMN nula, preencher em lotes, NOT NULL em dois tempos",
+     "ADD COLUMN NOT NULL com DEFAULT da função, em uma transação só",
+     "ADD COLUMN nula, um UPDATE único de madrugada, SET NOT NULL direto",
+     "CREATE TABLE AS com a coluna nova e renomear no lugar da antiga"
     ],
-    1,
+    0,
     ""
    ],
    [
     "Tabela particionada por dia, 10 anos, consulta por cliente. O planejamento leva 300 ms. Causa:",
     [
      "partições demais e sem pruning",
-     "falta de estatística"
+     "estatísticas de cada partição velhas",
+     "falta de índice no cliente em cada partição",
+     "work_mem baixo para juntar as partições"
     ],
     0,
     ""
@@ -2977,26 +3037,32 @@ const CURSO={
    [
     "Índice de expressão sobre função marcada IMMUTABLE que lê uma tabela de parâmetros. Risco:",
     [
-     "lentidão",
-     "resultado errado e silencioso quando o parâmetro muda"
+     "resultado errado e silencioso quando o parâmetro muda",
+     "a criação do índice falha quando a tabela de parâmetros está vazia",
+     "cada INSERT relê a tabela de parâmetros e trava quem a altera",
+     "o índice é reconstruído sozinho a cada mudança de parâmetro"
     ],
-    1,
+    0,
     ""
    ],
    [
     "Script de Flyway com CREATE INDEX CONCURRENTLY falha com \"cannot run inside a transaction block\". Você:",
     [
-     "tira o CONCURRENTLY",
-     "configura esse script para rodar fora de transação"
+     "configura esse script para rodar fora de transação",
+     "tira o CONCURRENTLY e agenda o script para a madrugada",
+     "põe o CREATE INDEX dentro de um bloco DO com EXCEPTION",
+     "aumenta o lock_timeout para o script conseguir terminar"
     ],
-    1,
+    0,
     "executeInTransaction=false no arquivo de configuração do script."
    ],
    [
     "Dois processos fazem \"SELECT; se não existe, INSERT\" e dá duplicata. Correção:",
     [
      "UNIQUE + INSERT … ON CONFLICT",
-     "LOCK TABLE antes"
+     "SELECT … FOR UPDATE antes do INSERT",
+     "READ COMMITTED + nova leitura no fim",
+     "Um índice comum na coluna consultada"
     ],
     0,
     ""
@@ -3006,26 +3072,32 @@ const CURSO={
    [
     "Primário caiu, réplica promovida, e o antigo primário voltou sozinho aceitando conexões. O nome do problema e a prevenção:",
     [
-     "wraparound; vacuum",
-     "split-brain; isolar o antigo antes de promover"
+     "split-brain; isolar o antigo antes de promover",
+     "lag de replicação; usar synchronous_commit = remote_apply",
+     "wraparound; rodar vacuum freeze antes de promover",
+     "timeline perdida; guardar o WAL por mais tempo no arquivo"
     ],
-    1,
+    0,
     ""
    ],
    [
     "Upgrade por replicação lógica terminou, a aplicação foi apontada para o novo banco e os INSERTs falham com chave duplicada. Faltou:",
     [
-     "recriar índices",
-     "ajustar as sequências"
+     "ajustar as sequências",
+     "recriar os índices únicos",
+     "atualizar as estatísticas",
+     "definir REPLICA IDENTITY"
     ],
-    1,
+    0,
     ""
    ],
    [
     "Disco do primário crescendo 50 GB por dia em pg_wal. Você olha primeiro:",
     [
      "pg_replication_slots e pg_stat_archiver",
-     "pg_stat_user_tables"
+     "pg_stat_user_tables e pg_stat_database",
+     "pg_stat_activity e pg_locks",
+     "pg_stat_bgwriter e shared_buffers"
     ],
     0,
     ""
@@ -3033,29 +3105,34 @@ const CURSO={
    [
     "Relatório na réplica é cancelado com \"conflict with recovery\". Ligar hot_standby_feedback resolve, ao custo de:",
     [
-     "perder dados",
-     "bloat no primário"
+     "bloat no primário",
+     "mais lag na réplica",
+     "mais WAL na réplica",
+     "commits mais lentos"
     ],
-    1,
+    0,
     ""
    ],
    [
     "Cliente precisa de extensão em C própria e acesso ao sistema de arquivos:",
     [
-     "Aurora",
-     "RDS",
-     "servidor próprio ou EC2"
+     "servidor próprio ou EC2",
+     "Aurora, com um parameter group próprio",
+     "RDS, com um option group próprio",
+     "Cloud SQL, com flags do banco liberadas"
     ],
-    2,
+    0,
     ""
    ],
    [
     "O RTO combinado é de 30 minutos e a restauração do backup de 4 TB nunca foi testada. A resposta honesta:",
     [
-     "\"temos backup, está coberto\"",
-     "\"não sei se cumprimos; vamos ensaiar e medir\""
+     "\"não sei se cumprimos; vamos ensaiar e medir\"",
+     "\"temos backup diário e ele nunca falhou, está coberto\"",
+     "\"são 4 TB em disco rápido, dá uns 20 minutos com folga\"",
+     "\"a réplica cobre isso, então o RTO já está garantido\""
     ],
-    1,
+    0,
     ""
    ]
   ]
@@ -3086,7 +3163,7 @@ function junta(R){let mudou=false;if(!R||typeof R!=='object')return false;const 
     m.diag=!l.diag?r.diag||null:!r.diag?l.diag:(r.diag.d>l.diag.d||(r.diag.d===l.diag.d&&novo))?r.diag:l.diag;m.ini=[l.ini,r.ini].filter(Boolean).sort()[0]||null;m.u=Math.max(l.u||0,r.u||0);Object.assign(l,m)});
   mudou=antes!==JSON.stringify(S);if(mudou)local();return mudou}
 /* não redesenha no meio de um texto ou de um quiz */
-const redesenha=()=>{if(!digitando()&&!document.querySelector('.op'))rota()};
+const redesenha=()=>{if(!digitando()&&!document.querySelector('.rod'))rota()};
 async function nuvem(){if(FORA){gistSync();return}if(!self.claude?.use){sv('salvo neste aparelho');return}try{const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user){sv('salvo neste aparelho');return}
   const id=await user.id(), c=db.collection('data/users/'+id), r=await c.get(), R={};r.docs.forEach(d=>R[d.id]=JSON.parse(JSON.stringify(d.data())));const m=junta(R);col=c;
   Object.keys(S).forEach(k=>{if(JSON.stringify(S[k])!==JSON.stringify(R[k])&&S[k].u)fila[k]=1});if(m)redesenha();sv('salvo ✓');envia()}catch{sv('salvo neste aparelho')}}
@@ -3118,28 +3195,31 @@ function caixa(k,ok){const b=S.prog.box[k]||{n:0};b.n=ok?Math.min(4,b.n+1):0;con
 const vencidas=()=>Object.keys(S.prog.box).filter(k=>S.prog.box[k].d<=hoje()).sort((a,b)=>S.prog.box[a].n-S.prog.box[b].n);
 const quest=k=>{const [i,j]=k.split('.');return A.find(a=>a.id===i)?.quiz[j]};
 /* uma pergunta por vez; it=[{q:[p,opts,ok,ex],k}] */
-function rodada(it,fim,op={}){const box=h('div',{cls:'st'});let i=0,certas=0;const res=[];
-  const mostra=()=>{box.textContent='';if(i>=it.length){fim(certas,it.length,res,box);return}
+function rodada(it,fim,op={}){const box=h('div',{cls:'st rod'});let i=0,certas=0;const res=[];
+  const mostra=()=>{box.textContent='';if(i>=it.length){box.classList.remove('rod');fim(certas,it.length,res,box);return}
     const {q,k}=it[i], fb=h('div',{'aria-live':'polite'}), os=mix(q[1].map((t,j)=>({t,j})));if(op.naosei)os.push({t:'Não sei',j:-1});
     const bs=os.map(o=>h('button',{type:'button',onclick:e=>{const ok=o.j===q[2];if(ok)certas++;res.push([it[i].t||k,ok]);bs.forEach((b,n)=>{b.disabled=true;if(os[n].j===q[2]&&!op.cego)b.classList.add('c')});if(!ok&&!op.cego)e.currentTarget.classList.add('e');if(op.cego)e.currentTarget.classList.add('c');if(k){caixa(k,ok);grava('prog')}i++;
       if(!op.cego)fb.append(h('p',{cls:'fb'+(ok?'':' no')},h('b',null,ok?'Certo. ':'Não. '),h('span',{html:md(q[3]||'')})));const nx=btn(i>=it.length?'Ver resultado':'Próxima',mostra,'p');fb.append(h('div',{style:'margin-top:10px'},nx));nx.focus({preventScroll:true})}},h('span',{html:o.t})));
-    box.append(h('p',{cls:'dim sm'},`Pergunta ${i+1} de ${it.length}`),h('div',{cls:'bar'},h('i',{style:`width:${100*i/it.length}%`})),h('p',{style:'font-weight:500;font-size:18px',html:q[0]}),h('div',{cls:'op'},bs),fb)};
+    box.append(h('p',{cls:'dim sm'},`Pergunta ${i+1} de ${it.length}`),h('div',{cls:'bar'},h('i',{style:`width:${100*i/it.length}%`})),h('p',{style:'font-weight:500;font-size:18px',html:q[0]}));const ops=h('div',{cls:'op'},bs);if(op.cego||op.direto){box.append(ops,fb);return}
+    const inp=h('input',{type:'text',cls:'resp',autocomplete:'off',maxlength:'300','aria-label':'Sua resposta, antes das opções',placeholder:'Sua resposta, em poucas palavras',oninput:()=>ver.disabled=inp.value.trim().length<2,onkeydown:e=>{if(e.key==='Enter'&&!ver.disabled)abre(inp.value.trim())}});
+    const abre=t=>{lin.remove();if(t)box.append(h('p',{cls:'dim'},'Você respondeu: ',h('b',null,t)));box.append(ops,fb)};const ver=btn('Ver as opções',()=>abre(inp.value.trim()),'p');ver.disabled=true;
+    const lin=h('div',{cls:'st'},inp,h('div',{cls:'row'},ver,btn('Não lembro',()=>abre(''),'g')));box.append(lin);if(i)inp.focus({preventScroll:true})};
   mostra();return box}
 /* ---------- telas ---------- */
 const mapa=()=>{const n=prox()?.id, nm=['Por dentro do servidor','Performance','SQL e modelagem','Operação e nuvem'];return h('div',{cls:'pg'},[1,2,3,4].map(s=>h('div',{cls:'pgx'},h('b',null,'Semana '+s),h('small',null,nm[s-1]),A.filter(a=>a.s===s).map(a=>h('a',{href:'#aula-'+a.id,cls:'tp'+(feita(a.id)?' ok':a.id===n?' now':'')},h('span',null,a.id),h('span',null,a.t))))))};
 const pagina=(hero,...k)=>{const r=document.getElementById('app');r.textContent='';r.append(h('header',{cls:'hero'},h('div',{cls:'wrap'},hero)),h('main',null,h('div',{cls:'wrap'},k)))};
 function notaTema(t){const d=S.prog.diag;return d?d.t[t]:null}
-function selo(a){const n=notaTema(a.tema);return n==null?null:n>=3?h('span',{cls:'tag k'},'você domina: faça só o caso e o quiz'):n<=1?h('span',{cls:'tag'},'atenção: faça completa'):null}
+function selo(a){const n=notaTema(a.tema);return n==null?null:n>=3?h('span',{cls:'tag k'},'você já reconhece este tema: prove escrevendo o caso e a explicação; se saírem de primeira, pule a teoria'):n<=1?h('span',{cls:'tag'},'atenção: faça completa'):null}
 function vHoje(){const p=S.prog,a=prox(),n=Object.keys(p.ok).length,v=vencidas();
   pagina([h('h1',null,p.diag?(a?`Aula ${a.id}. ${a.t}`:'Curso completo'):'Comece pelo diagnóstico'),h('p',{style:'margin-top:10px'},p.diag?(a?`Hoje: ${a.meta}. Cerca de 30 minutos.`:'Agora mantenha a revisão em dia e faça o simulado final.'):'São 30 perguntas, uns 15 minutos. Responda sem consultar nada; "Não sei" é uma resposta útil.'),
     h('div',{cls:'row',style:'margin-top:16px'},p.diag?(a?btn(S['aula-'+a.id]?.caso?'Continuar a aula':'Abrir a aula',()=>location.hash='aula-'+a.id,'p'):btn('Fazer o simulado',()=>location.hash='provas','p')):btn('Fazer o diagnóstico',()=>location.hash='diagnostico','p')),mapa()],
    v.length?h('section',{cls:'z'},h('h2',null,'Aquecimento'),h('p',{cls:'dim'},`${Math.min(5,v.length)} perguntas de aulas passadas que estão na hora de voltar. O que você erra volta amanhã; o que acerta, cada vez mais longe.`),h('div',{id:'aq'},btn('Aquecer',()=>{const d=document.getElementById('aq');d.textContent='';d.append(rodada(v.slice(0,5).map(k=>({q:quest(k),k})),(c,t,_,b)=>{marcaDia();grava('prog');b.append(h('p',null,h('b',null,`${c} de ${t}.`),' Aquecimento feito.'))}))}))):null,
-   h('section',{cls:'sec'},h('h2',null,'A regra do curso'),P('**Escreva antes de olhar.** Cada aula abre com um caso, e a resposta só aparece depois da sua. No laboratório, você prevê o resultado antes de rodar. Errar a previsão é a parte que ensina.'),P('**Sem IA até terminar a aula.** Vale a documentação oficial. Travou por 10 minutos? Escreva exatamente o que não entendeu: metade das vezes a resposta aparece ao escrever.')),
+   h('section',{cls:'sec'},h('h2',null,'A regra do curso'),P('**Escreva antes de olhar.** Cada aula abre com um caso, e a resposta só aparece depois da sua. No quiz e nas provas, as opções também só aparecem depois que você responde de cabeça. No laboratório, você prevê o resultado antes de rodar. Errar a previsão é a parte que ensina.'),P('**Sem IA até terminar a aula.** Vale a documentação oficial. Travou por 10 minutos? Escreva exatamente o que não entendeu: metade das vezes a resposta aparece ao escrever.')),
    p.diag?h('section',{cls:'sec'},h('h2',null,'Seu diagnóstico'),h('p',{cls:'dim sm'},`Feito em ${p.diag.d.split('-').reverse().join('/')}: ${p.diag.c} de 30.`),Object.keys(T).map(t=>h('div',{cls:'th'},h('span',null,T[t]),h('div',{cls:'bar'},h('i',{style:`width:${100*p.diag.t[t]/3}%`})),h('span',null,p.diag.t[t]+'/3'))),h('div',null,btn('Refazer o diagnóstico',()=>location.hash='diagnostico','g'))):null,
    h('p',{cls:'dim sm'},`${n} de 20 aulas · ${Object.keys(p.dias).length} dias de estudo${p.ini?' · início em '+p.ini.split('-').reverse().join('/'):''} · `,h('a',{href:'#aparelhos',style:'color:var(--blue)'},FORA&&!G.id?'usar também no celular':'aparelhos e cópia do progresso')))}
 function vDiag(){pagina([h('h1',null,'Diagnóstico'),h('p',{style:'margin-top:10px'},'30 perguntas, 3 de cada tema. Sem consulta e sem chute: se não sabe, diga que não sabe. As respostas certas aparecem só no fim.')],
   rodada(mix(CURSO.diag).map(q=>({q:q.slice(1),t:q[0],qq:q})),(c,t,res,b)=>{const tt={};Object.keys(T).forEach(x=>tt[x]=0);res.forEach(([x,ok])=>{if(ok)tt[x]++});S.prog.diag={d:hoje(),c,t:tt};marcaDia();grava('prog');
-    const fr=Object.keys(T).filter(x=>tt[x]<=1);b.append(h('h2',null,`${c} de ${t}`),h('p',null,fr.length?'Mais atenção em: '+fr.map(x=>T[x]).join(', ')+'.':'Base sólida em todos os temas. O curso vai servir para aprofundar e explicar melhor.'),Object.keys(T).map(x=>h('div',{cls:'th'},h('span',null,T[x]),h('div',{cls:'bar'},h('i',{style:`width:${100*tt[x]/3}%`})),h('span',null,tt[x]+'/3'))),h('div',{cls:'row'},btn('Ir para a primeira aula',()=>location.hash='aula-'+(prox()?.id||1),'p')),h('details',null,h('summary',{style:'cursor:pointer;padding:10px 0'},'Ver o gabarito comentado'),h('div',{cls:'st'},CURSO.diag.map(q=>h('div',null,h('p',{style:'font-weight:500',html:q[1]}),h('p',{html:q[2][q[3]]+'. <span class="dim">'+(q[4]||'')+'</span>'}))))))},{naosei:true,cego:true}))}
+    const fr=Object.keys(T).filter(x=>tt[x]<=1);b.append(h('h2',null,`${c} de ${t}`),h('p',null,fr.length?'Mais atenção em: '+fr.map(x=>T[x]).join(', ')+'.':'Você reconhece bem as respostas em todos os temas. Agora falta o mais difícil: chegar nelas sem opções na tela. É isso que as aulas treinam.'),...Object.keys(T).map(x=>h('div',{cls:'th'},h('span',null,T[x]),h('div',{cls:'bar'},h('i',{style:`width:${100*tt[x]/3}%`})),h('span',null,tt[x]+'/3'))),h('div',{cls:'row'},btn('Ir para a primeira aula',()=>location.hash='aula-'+(prox()?.id||1),'p')),h('details',null,h('summary',{style:'cursor:pointer;padding:10px 0'},'Ver o gabarito comentado'),h('div',{cls:'st'},CURSO.diag.map(q=>h('div',null,h('p',{style:'font-weight:500',html:q[1]}),h('p',{html:q[2][q[3]]+'. <span class="dim">'+(q[4]||'')+'</span>'}))))))},{naosei:true,cego:true}))}
 function vCurso(){const nm=['Por dentro do servidor','Performance','SQL e modelagem','Operação e nuvem'];pagina([h('h1',null,'20 aulas, 4 semanas'),h('p',{style:'margin-top:10px'},'Uma por dia útil, 30 minutos. Em dia corrido, faça só o caso e o quiz e deixe o laboratório para depois. Nada fica trancado.')],
   [1,2,3,4].map(s=>h('section',{cls:'sec',style:'gap:4px'},h('h2',null,`Semana ${s}: ${nm[s-1]}`),A.filter(a=>a.s===s).map(a=>h('a',{href:'#aula-'+a.id,cls:'li'},h('span',{cls:'n'+(feita(a.id)?' ok':'')},feita(a.id)?'✓':a.id),h('span',null,h('b',null,a.t),h('span',{cls:'dim sm'},a.meta),feita(a.id)?null:selo(a)))))))}
 function campo(id,val,ph,onv,cls){return h('textarea',{id,cls,placeholder:ph,value:val||'',oninput:e=>onv(e.target.value)})}
@@ -3167,11 +3247,11 @@ function vAula(id){const a=A.find(x=>x.id===id);if(!a){location.hash='curso';ret
    sec('Explique com as suas palavras','4 min',fz),sec('Quiz','3 min',qz),
    h('div',{cls:'row',style:'justify-content:space-between'},i?btn('‹ '+A[i-1].t,()=>location.hash='aula-'+A[i-1].id,'g'):h('span'),i<19?btn(A[i+1].t+' ›',()=>location.hash='aula-'+A[i+1].id,'g'):null))}
 function vProvas(){const area=h('div',{cls:'st'}),nm=['Por dentro do servidor','Performance','SQL e modelagem','Operação e nuvem'];
-  const faz=(id,t,it,min)=>{area.textContent='';area.append(h('section',{cls:'z'},h('h2',null,t),rodada(it,(c,n,_,b)=>{const pc=Math.round(100*c/n),r=S.prog.provas[id]||{m:0,n:0};r.n++;r.m=Math.max(r.m,pc);r.d=hoje();S.prog.provas[id]=r;marcaDia();grava('prog');b.append(h('h3',null,`${pc}% · ${c} de ${n}`),h('p',null,pc>=min?'Aprovado.':`Ainda não: precisa de ${min}%. As erradas que vieram das aulas voltam no aquecimento.`),btn('Voltar às provas',vProvas))})));area.firstChild.scrollIntoView({block:'start',behavior:'smooth'})};
+  const faz=(id,t,it,min,op)=>{area.textContent='';area.append(h('section',{cls:'z'},h('h2',null,t),rodada(it,(c,n,_,b)=>{const pc=Math.round(100*c/n),r=S.prog.provas[id]||{m:0,n:0};r.n++;r.m=Math.max(r.m,pc);r.d=hoje();S.prog.provas[id]=r;marcaDia();grava('prog');b.append(h('h3',null,`${pc}% · ${c} de ${n}`),h('p',null,pc>=min?'Aprovado.':`Ainda não: precisa de ${min}%. As erradas que vieram das aulas voltam no aquecimento.`),btn('Voltar às provas',vProvas))},op)));area.firstChild.scrollIntoView({block:'start',behavior:'smooth'})};
   const ln=(id,t,s,f)=>{const r=S.prog.provas[id];return h('div',{cls:'li'},h('span',{cls:'n'+(r&&r.m>=80?' ok':'')},r&&r.m>=80?'✓':id),h('span',null,h('b',null,t),h('span',{cls:'dim sm'},s+(r?` · melhor nota ${r.m}% em ${r.n} tentativa${r.n>1?'s':''}`:''))),btn(r?'Refazer':'Começar',f))};
   pagina([h('h1',null,'Provas'),h('p',{style:'margin-top:10px'},'Casos mais difíceis que os do quiz. Uma por semana, no sábado ou quando sobrar meia hora. Aprovação com 80%.')],area,
    h('section',null,[1,2,3,4].map(s=>ln(s,`Semana ${s}: ${nm[s-1]}`,'6 casos novos e 6 perguntas das aulas',()=>faz(s,`Prova da semana ${s}`,[...CURSO.provas[s-1].map(q=>({q})),...mix(A.filter(a=>a.s===s).flatMap(a=>a.quiz.map((q,j)=>({q,k:a.id+'.'+j})))).slice(0,6)],80))),
-    ln('S','Simulado final','40 perguntas de tudo, sorteadas a cada vez',()=>faz('S','Simulado final',mix([...CURSO.provas.flat().map(q=>({q})),...A.flatMap(a=>a.quiz.map((q,j)=>({q,k:a.id+'.'+j})))]).slice(0,40),80))),
+    ln('S','Simulado final','40 perguntas de tudo, sorteadas a cada vez',()=>faz('S','Simulado final',mix([...CURSO.provas.flat().map(q=>({q})),...A.flatMap(a=>a.quiz.map((q,j)=>({q,k:a.id+'.'+j})))]).slice(0,40),80,{direto:true}))),
    h('section',{cls:'sec'},h('h2',null,'Certificação'),P('A referência do mercado é a da EDB, com dois níveis: <b>EDB Essentials for PostgreSQL</b> e <b>EDB Advanced for PostgreSQL</b>, este com foco em administração avançada. O curso cobre a base dos dois, mas não substitui o conteúdo programático oficial: confira os tópicos, a versão da prova e o preço antes de marcar.'),h('p',null,h('a',{href:'https://www.enterprisedb.com/training/certification-exams',style:'color:var(--blue)'},'Catálogo de exames da EDB'))))}
 function vLab(){const bl=(n,t)=>h('div',{cls:'st',style:'gap:6px'},h('h3',null,n),h('div',{cls:'cmd'},h('button',{type:'button',cls:'cp',onclick:e=>copiar(t,e.currentTarget)},'Copiar'),h('pre',{style:'max-height:320px;overflow:auto',tabindex:'0'},t)));
   pagina([h('h1',null,'Seu laboratório'),h('p',{style:'margin-top:10px'},'Um Postgres 18 em Docker, com um banco fictício de estacionamentos: 200 garagens, 50 mil clientes, 1 milhão de sessões e 200 mil eventos em JSON. Nunca use um banco do trabalho para treinar.')],
@@ -3193,7 +3273,7 @@ function vApar(){const msg=h('p',{'aria-live':'polite'}), diz=t=>msg.textContent
    h('section',{cls:'sec'},h('h2',null,'Levar o progresso à mão'),h('p',null,'Use para passar da versão de dentro do Claude para o app do GitHub, ou como cópia de segurança.'),h('div',null,btn('Copiar meu progresso',e=>copiar(JSON.stringify(S),e.currentTarget))),cola,h('div',null,traz),msg))}
 function vCad(){const tx=()=>A.filter(a=>S['aula-'+a.id]&&(S['aula-'+a.id].caso||S['aula-'+a.id].fala)).map(a=>{const E=S['aula-'+a.id];return `## Aula ${a.id}: ${a.t}\n\n**Caso**\n${E.caso||'-'}\n\n**${a.fala.q.replace(/<[^>]+>/g,'')}**\n${E.fala||'-'}\n`}).join('\n');
   const c=A.filter(a=>S['aula-'+a.id]&&(S['aula-'+a.id].caso||S['aula-'+a.id].fala));
-  pagina([h('h1',null,'Caderno'),h('p',{style:'margin-top:10px'},'Tudo o que você escreveu, em um lugar só. Serve de roteiro para aula na Coders e de treino para entrevista.')],
+  pagina([h('h1',null,'Caderno'),h('p',{style:'margin-top:10px'},'Tudo o que você escreveu, em um lugar só. Serve de roteiro para dar aula e de treino para entrevista.')],
    c.length?h('div',null,btn('Copiar tudo em Markdown',e=>copiar(tx(),e.currentTarget))):h('p',null,'Ainda vazio. Ele se enche quando você escreve o primeiro caso, na aula 1.'),
    c.map(a=>{const E=S['aula-'+a.id];return h('section',{cls:'sec stp'},h('h2',null,`${a.id}. ${a.t}`),E.caso?[h('p',{cls:'dim sm',html:a.caso}),h('p',{style:'white-space:pre-wrap'},E.caso)]:null,E.fala?[h('p',{cls:'dim sm',html:a.fala.q}),h('p',{style:'white-space:pre-wrap'},E.fala)]:null,h('div',null,btn('Abrir a aula',()=>location.hash='aula-'+a.id,'g')))}))}
 let ult='';
