@@ -31,8 +31,23 @@ nav a{flex:none;color:#fff;text-decoration:none;padding:14px 12px;font-weight:50
 @media(max-width:700px){nav{position:fixed;top:auto;bottom:0;left:0;right:0;padding-bottom:env(safe-area-inset-bottom,0px);border-top:1px solid #ffffff40}nav .wrap{padding-inline:4px;gap:0}nav a{flex:1 1 0;text-align:center;padding:15px 2px 13px;font-size:13px;border-bottom:0;border-top:3px solid transparent}nav .sv{display:none}main{padding-bottom:110px}}
 nav .sv{flex:none;margin-left:auto;align-self:center;font-size:13px;opacity:.85;white-space:nowrap;padding-left:12px}
 </style>
-<nav aria-label="Seções"><div class="wrap"><a href="#hoje">Hoje</a><a href="#curso">Aulas</a><a href="#provas">Provas</a><a href="#lab" aria-label="Laboratório">Lab</a><a href="#caderno">Caderno</a><span class="sv" id="sv" role="status"></span></div></nav>
+<nav aria-label="Seções"><div class="wrap"><a href="#hoje">Hoje</a><a href="#curso">Aulas</a><a href="#mapa" aria-label="Mapa da arquitetura">Mapa</a><a href="#provas">Provas</a><a href="#lab" aria-label="Laboratório">Lab</a><a href="#caderno">Caderno</a><span class="sv" id="sv" role="status"></span></div></nav>
 <style>
+.mapa{display:grid;gap:14px}.mapa svg{width:100%;height:auto;display:block;font-family:"IBM Plex Sans",system-ui,sans-serif}
+.mapa .g{fill:var(--zone);stroke:var(--line)}.mapa .g0{fill:none;stroke:var(--dim);stroke-dasharray:5 5}.mapa .gt{fill:var(--dim);font-weight:500}
+.mapa .no{cursor:pointer}.mapa .no rect{fill:var(--bg);stroke:var(--blue);stroke-width:1.3}.mapa .no text{fill:var(--ink);font-weight:500}
+.mapa .no:hover rect{stroke-width:2.6}.mapa .no:focus{outline:none}.mapa .no:focus-visible rect{stroke:var(--hot);stroke-width:3.5}
+.mapa .no.on rect.c{fill:var(--hotf);stroke:var(--hotf)}.mapa .no.on text{fill:#2b0f05}.mapa .no .bd{fill:var(--ink);stroke:none}.mapa .no.on text.bt,.mapa .no text.bt{fill:var(--bg);font-weight:700}
+.mapa .sel rect.c{stroke:var(--hot);stroke-width:3.5}
+.mapa .s{fill:none;stroke:var(--dim);stroke-width:1.5}.mapa .st{fill:var(--dim)}.mapa .s.on{stroke:var(--hot);stroke-width:3.2}.mapa .st.on{fill:var(--hot);font-weight:600}
+.mapa.cam .s:not(.on),.mapa.cam .st:not(.on){opacity:.3}.mapa.cam .no:not(.on) rect.c{stroke:var(--line)}.mapa.cam .no:not(.on) text{fill:var(--dim)}
+.esc{display:flex;flex-wrap:wrap;gap:8px}.esc .b[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+.pn.fx{position:sticky;bottom:12px;z-index:3}.pn{background:var(--bg);border:1px solid var(--blue);border-radius:10px;padding:14px 16px;display:grid;gap:10px;max-height:46vh;overflow:auto}
+@media(max-width:700px){.pn.fx{bottom:calc(66px + env(safe-area-inset-bottom,0px));max-height:40vh}.esc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px)}.esc .b{flex:none}}
+.psl{counter-reset:p;list-style:none;margin:0;padding:0;display:grid;gap:2px}.psl button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:30px 1fr;gap:12px;padding:10px 6px;border-radius:8px;width:100%}.psl button:hover{background:var(--zone)}.psl button:focus-visible{outline:3px solid var(--hotf)}.psl button[aria-pressed=true]{background:var(--zone)}
+.psl i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:600;font-size:14px}.psl button[aria-pressed=true] i{background:var(--hotf);color:#2b0f05}
+.teo{display:grid;gap:18px}.teo h3{font-size:19px;color:var(--blue);margin-bottom:4px}.teo p{font-size:17px;line-height:1.65}
+.wide{max-width:1240px}.rv{display:grid;gap:6px;padding:16px 0;border-bottom:1px solid var(--line)}.rv s{color:var(--dim)}
 .hero{background:var(--field);color:#fff;padding-block:calc(clamp(24px,4vw,44px) + env(safe-area-inset-top,0px)) clamp(24px,4vw,44px)}.hero p{opacity:.92}
 .pg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
 .pgx{border:2px solid #ffffff59;border-radius:6px;padding:10px;display:flex;flex-direction:column;gap:6px;background:#ffffff0d}
@@ -46,7 +61,7 @@ main{padding-block:28px 72px}main>.wrap,.sec{display:grid;gap:28px}
 .li{display:flex;gap:14px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none;min-height:56px}.li:hover b{color:var(--blue)}
 .n{flex:none;width:34px;height:34px;border-radius:6px;display:grid;place-items:center;border:1px solid var(--line);font-weight:600;font-size:14px}.n.ok{background:var(--blue);border-color:var(--blue);color:var(--bg)}
 .li span:nth-child(2){flex:1;display:grid}.tag{font-size:13px;color:var(--hot);font-weight:500}.tag.k{color:var(--ok)}
-.resp{width:100%;min-height:48px;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}.op{display:grid;gap:8px}.op button{min-height:46px;text-align:left;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer}.op button:hover:enabled{border-color:var(--blue)}
+#nv{position:fixed;z-index:9;left:12px;right:12px;bottom:calc(72px + env(safe-area-inset-bottom,0px));max-width:520px;margin:auto;display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--field);color:#fff;border:1px solid #ffffff59;border-radius:10px;padding:10px 12px 10px 16px}.resp{width:100%;min-height:48px;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}.op{display:grid;gap:8px}.op button{min-height:46px;text-align:left;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer}.op button:hover:enabled{border-color:var(--blue)}
 .op .c{border:2px solid var(--ok);font-weight:600}.op .e{border:2px solid var(--hot);text-decoration:line-through}.op button:disabled{cursor:default}
 .fb{padding-left:2px}.fb b{color:var(--ok)}.fb.no b{color:var(--hot)}
 .bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--blue)}
@@ -64,6 +79,1962 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px 6px;
 {const u=location.href.split(/[?#]/)[0].replace(/index\.html$/,''),l=document.createElement('link');l.rel='manifest';l.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify({id:u,name:'Curso de Postgres',short_name:'Postgres',start_url:u,scope:u,display:'standalone',background_color:'#1b4a6b',theme_color:'#1b4a6b',icons:[{src:"data:image/png;base64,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",sizes:'192x192',type:'image/png'},{src:"data:image/png;base64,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",sizes:'512x512',type:'image/png'}]}));if(/^http/.test(u))document.head.append(l)}
 // Conteúdo do curso. As saídas dos laboratórios foram geradas em um PostgreSQL 18.7 com os dados de sql/01_dados.sql
 const CURSO={
+ "mapa": {
+  "grupos": [
+   [
+    "Servidor PostgreSQL",
+    [
+     10,
+     86,
+     850,
+     640
+    ],
+    [
+     6,
+     66,
+     348,
+     800
+    ],
+    846
+   ],
+   [
+    "Backend: um processo por conexão",
+    [
+     200,
+     112,
+     648,
+     150
+    ],
+    [
+     16,
+     140,
+     328,
+     190
+    ]
+   ],
+   [
+    "Memória compartilhada",
+    [
+     24,
+     300,
+     824,
+     102
+    ],
+    [
+     34,
+     360,
+     292,
+     156
+    ]
+   ],
+   [
+    "Processos de apoio",
+    [
+     24,
+     440,
+     824,
+     126
+    ],
+    [
+     34,
+     548,
+     292,
+     176
+    ]
+   ],
+   [
+    "Disco (PGDATA)",
+    [
+     24,
+     640,
+     824,
+     78
+    ],
+    [
+     34,
+     764,
+     292,
+     96
+    ]
+   ]
+  ],
+  "nos": {
+   "app": {
+    "n": "Aplicação ou pooler",
+    "d": [
+     24,
+     14,
+     170,
+     50
+    ],
+    "m": [
+     34,
+     10,
+     292,
+     40
+    ],
+    "o": "Quem abre a conexão: seu sistema, o psql, o DBeaver ou um pooler como o PgBouncer. O Postgres só conversa com ela pela conexão, nunca lê arquivos do lado de cá.",
+    "q": "SELECT application_name, client_addr, count(*) FROM pg_stat_activity\nWHERE backend_type = 'client backend' GROUP BY 1, 2;",
+    "a": "20"
+   },
+   "pm": {
+    "n": "Postmaster",
+    "d": [
+     24,
+     140,
+     150,
+     56
+    ],
+    "m": [
+     34,
+     92,
+     292,
+     34
+    ],
+    "o": "O processo pai. Ouve a porta, cria um backend para cada conexão aceita e mantém vivos os processos de apoio. Ele não executa queries.",
+    "q": "SELECT pg_postmaster_start_time();",
+    "a": "1"
+   },
+   "parse": {
+    "n": "Parse",
+    "d": [
+     212,
+     138,
+     112,
+     44
+    ],
+    "m": [
+     26,
+     166,
+     96,
+     36
+    ],
+    "o": "Confere se o texto é SQL válido e monta uma árvore. Ainda não sabe se as tabelas existem.",
+    "q": "SELEC 1;  -- erro de sintaxe: parou aqui",
+    "a": "1"
+   },
+   "ana": {
+    "n": "Análise",
+    "d": [
+     338,
+     138,
+     112,
+     44
+    ],
+    "m": [
+     132,
+     166,
+     96,
+     36
+    ],
+    "o": "Procura tabelas, colunas e tipos no catálogo. É aqui que surge \"relation does not exist\" e que o lock da tabela é pedido.",
+    "q": "SELECT * FROM nao_existe;  -- sintaxe certa, parou na análise",
+    "a": "1"
+   },
+   "rew": {
+    "n": "Reescrita",
+    "d": [
+     464,
+     138,
+     112,
+     44
+    ],
+    "m": [
+     238,
+     166,
+     96,
+     36
+    ],
+    "o": "Troca a view pela definição dela e aplica regras e políticas de RLS.",
+    "q": "SELECT definition FROM pg_views WHERE viewname = 'pg_stat_activity';",
+    "a": "1"
+   },
+   "plan": {
+    "n": "Planejador",
+    "d": [
+     590,
+     138,
+     112,
+     44
+    ],
+    "m": [
+     26,
+     220,
+     148,
+     36
+    ],
+    "o": "Compara caminhos possíveis e escolhe o de menor custo estimado, usando as estatísticas do ANALYZE. Não olha os dados.",
+    "q": "EXPLAIN SELECT * FROM sessao WHERE id = 10;",
+    "a": "6"
+   },
+   "exec": {
+    "n": "Executor",
+    "d": [
+     716,
+     138,
+     120,
+     44
+    ],
+    "m": [
+     186,
+     220,
+     148,
+     36
+    ],
+    "o": "Roda o plano nó por nó, pedindo páginas à memória compartilhada e devolvendo linhas.",
+    "q": "EXPLAIN ANALYZE SELECT * FROM sessao WHERE id = 10;",
+    "a": "6"
+   },
+   "priv": {
+    "n": "Memória só dele: work_mem, catálogo, planos",
+    "d": [
+     212,
+     206,
+     624,
+     40
+    ],
+    "m": [
+     26,
+     280,
+     308,
+     38
+    ],
+    "o": "Cada backend tem a sua: work_mem (por operação de sort ou hash), temp_buffers, cache do catálogo e planos preparados. É por isso que conexões demais consomem memória.",
+    "q": "SELECT name, pg_size_pretty(total_bytes) FROM pg_backend_memory_contexts\nORDER BY total_bytes DESC LIMIT 5;",
+    "a": "9"
+   },
+   "sb": {
+    "n": "shared_buffers",
+    "d": [
+     38,
+     330,
+     250,
+     58
+    ],
+    "m": [
+     44,
+     452,
+     166,
+     54
+    ],
+    "o": "Cópia em memória das páginas de 8 kB de tabelas e índices. Toda leitura e toda escrita de dados passam por aqui. Página alterada e ainda não gravada é uma página suja.",
+    "q": "SELECT * FROM pg_buffercache_summary();",
+    "a": "1"
+   },
+   "wb": {
+    "n": "Buffers de WAL",
+    "d": [
+     302,
+     330,
+     134,
+     58
+    ],
+    "m": [
+     220,
+     452,
+     96,
+     54
+    ],
+    "o": "Onde os registros de WAL esperam antes de ir para o disco. É pequeno e esvaziado o tempo todo.",
+    "q": "SELECT wal_records, wal_bytes, wal_buffers_full FROM pg_stat_wal;",
+    "a": "4"
+   },
+   "lock": {
+    "n": "Locks",
+    "d": [
+     450,
+     330,
+     118,
+     58
+    ],
+    "m": [
+     44,
+     388,
+     86,
+     48
+    ],
+    "o": "Tabela com quem tem e quem espera cada lock de tabela. Locks de linha não ficam aqui: ficam na própria linha, no xmax.",
+    "q": "SELECT locktype, relation::regclass, mode, granted FROM pg_locks;",
+    "a": "5"
+   },
+   "proc": {
+    "n": "Transações em curso",
+    "d": [
+     580,
+     330,
+     124,
+     58
+    ],
+    "m": [
+     137,
+     388,
+     86,
+     48
+    ],
+    "o": "Quem está ativo agora. É daqui que sai o snapshot, que decide o que cada um enxerga, e o horizonte, que decide o que o VACUUM pode limpar.",
+    "q": "SELECT pg_current_snapshot();",
+    "a": "2"
+   },
+   "stat": {
+    "n": "Status das transações",
+    "d": [
+     716,
+     330,
+     120,
+     58
+    ],
+    "m": [
+     230,
+     388,
+     86,
+     48
+    ],
+    "o": "Diz se cada transação confirmou ou abortou. Cache das páginas de pg_xact. É ele que torna o ROLLBACK quase instantâneo.",
+    "q": "SELECT pg_xact_status(pg_current_xact_id());",
+    "a": "2"
+   },
+   "av": {
+    "n": "Autovacuum",
+    "d": [
+     38,
+     468,
+     120,
+     40
+    ],
+    "m": [
+     42,
+     576,
+     80,
+     40
+    ],
+    "o": "O launcher decide quando, e os workers fazem VACUUM e ANALYZE nas tabelas que passaram do limiar.",
+    "q": "SELECT relname, n_dead_tup, last_autovacuum FROM pg_stat_user_tables\nORDER BY n_dead_tup DESC;",
+    "a": "3"
+   },
+   "io": {
+    "n": "I/O workers",
+    "d": [
+     168,
+     468,
+     120,
+     40
+    ],
+    "m": [
+     126,
+     576,
+     86,
+     40
+    ],
+    "o": "Novos no 18: fazem leituras em nome dos backends, em varreduras sequenciais, bitmap e VACUUM. Uma busca comum por índice, página a página, o próprio backend lê.",
+    "q": "SHOW io_method;\nSELECT count(*) FROM pg_stat_activity WHERE backend_type = 'io worker';",
+    "a": "1"
+   },
+   "bg": {
+    "n": "Background writer",
+    "d": [
+     38,
+     516,
+     120,
+     40
+    ],
+    "m": [
+     42,
+     624,
+     80,
+     40
+    ],
+    "o": "Grava páginas sujas aos poucos, para que os backends encontrem espaço livre sem ter de gravar eles mesmos.",
+    "q": "SELECT buffers_clean, maxwritten_clean, buffers_alloc FROM pg_stat_bgwriter;",
+    "a": "4"
+   },
+   "ck": {
+    "n": "Checkpointer",
+    "d": [
+     168,
+     516,
+     120,
+     40
+    ],
+    "m": [
+     126,
+     624,
+     86,
+     40
+    ],
+    "o": "De tempos em tempos grava todas as páginas sujas e marca no WAL de onde a recuperação pode começar.",
+    "q": "SELECT num_timed, num_requested, num_done, buffers_written FROM pg_stat_checkpointer;",
+    "a": "4"
+   },
+   "ww": {
+    "n": "WAL writer",
+    "d": [
+     302,
+     468,
+     134,
+     40
+    ],
+    "m": [
+     220,
+     576,
+     96,
+     40
+    ],
+    "o": "Grava o WAL em segundo plano. No COMMIT normal quem grava e espera é o próprio backend; ele é essencial com synchronous_commit = off.",
+    "q": "SELECT backend_type, context, writes, fsyncs FROM pg_stat_io\nWHERE object = 'wal' AND writes > 0;",
+    "a": "4"
+   },
+   "out": {
+    "n": "Logger, replicação lógica",
+    "d": [
+     450,
+     468,
+     170,
+     40
+    ],
+    "m": [
+     44,
+     672,
+     166,
+     40
+    ],
+    "o": "Outros processos que você pode ver: o que escreve o log (se ligado), o launcher da replicação lógica e, se habilitado, o que resume o WAL para backup incremental.",
+    "q": "SELECT backend_type, count(*) FROM pg_stat_activity GROUP BY 1 ORDER BY 1;",
+    "a": "19"
+   },
+   "ws": {
+    "n": "WAL sender",
+    "d": [
+     690,
+     468,
+     146,
+     40
+    ],
+    "m": [
+     220,
+     624,
+     96,
+     40
+    ],
+    "o": "Um para cada réplica conectada. Envia o WAL que o primário já gravou em disco.",
+    "q": "SELECT application_name, state, sent_lsn, replay_lsn FROM pg_stat_replication;",
+    "a": "18"
+   },
+   "ar": {
+    "n": "Archiver",
+    "d": [
+     690,
+     516,
+     146,
+     40
+    ],
+    "m": [
+     220,
+     672,
+     96,
+     40
+    ],
+    "o": "Copia cada segmento de WAL completo (16 MB) para outro lugar, com o archive_command. É o que permite voltar no tempo.",
+    "q": "SELECT archived_count, failed_count, last_archived_wal FROM pg_stat_archiver;",
+    "a": "17"
+   },
+   "so": {
+    "n": "Cache de arquivos do sistema operacional",
+    "d": [
+     24,
+     586,
+     824,
+     36
+    ],
+    "m": [
+     34,
+     732,
+     292,
+     28
+    ],
+    "o": "Memória do Linux, fora do controle do Postgres. Um \"read\" do EXPLAIN pode ter vindo daqui, sem tocar o disco. O fsync é a ordem para o dado sair daqui e ir de verdade ao disco.",
+    "q": "SELECT backend_type, object, reads, read_time FROM pg_stat_io WHERE reads > 0;",
+    "a": "1"
+   },
+   "dat": {
+    "n": "Tabelas e índices",
+    "d": [
+     38,
+     666,
+     250,
+     42
+    ],
+    "m": [
+     44,
+     786,
+     166,
+     32
+    ],
+    "o": "Arquivos divididos em páginas de 8 kB. Junto deles ficam o mapa de espaço livre (FSM), o de visibilidade (VM) e o TOAST.",
+    "q": "SELECT pg_relation_filepath('sessao'), pg_size_pretty(pg_relation_size('sessao'));",
+    "a": "1"
+   },
+   "wal": {
+    "n": "pg_wal",
+    "d": [
+     302,
+     666,
+     134,
+     42
+    ],
+    "m": [
+     220,
+     786,
+     96,
+     32
+    ],
+    "o": "A sequência de tudo o que mudou. Se o servidor cair, é daqui que os dados são refeitos.",
+    "q": "SELECT count(*), pg_size_pretty(sum(size)) FROM pg_ls_waldir();",
+    "a": "4"
+   },
+   "tmp": {
+    "n": "Temporários",
+    "d": [
+     450,
+     666,
+     118,
+     42
+    ],
+    "m": [
+     44,
+     824,
+     86,
+     30
+    ],
+    "o": "Onde vai parar o sort ou o hash que não coube em work_mem. Some no fim da query.",
+    "q": "SELECT temp_files, pg_size_pretty(temp_bytes) FROM pg_stat_database\nWHERE datname = current_database();",
+    "a": "9"
+   },
+   "xact": {
+    "n": "pg_xact",
+    "d": [
+     580,
+     666,
+     124,
+     42
+    ],
+    "m": [
+     137,
+     824,
+     86,
+     30
+    ],
+    "o": "O status das transações em disco: 2 bits para cada uma. O VACUUM congela linhas antigas para poder descartar a parte velha.",
+    "q": "SELECT * FROM pg_ls_dir('pg_xact');",
+    "a": "3"
+   },
+   "ctl": {
+    "n": "pg_control",
+    "d": [
+     716,
+     666,
+     120,
+     42
+    ],
+    "m": [
+     230,
+     824,
+     86,
+     30
+    ],
+    "o": "Arquivo pequeno e vital: guarda a posição do último checkpoint. É a primeira coisa lida ao ligar o servidor.",
+    "q": "SELECT checkpoint_lsn, redo_lsn, checkpoint_time FROM pg_control_checkpoint();",
+    "a": "4"
+   },
+   "rep": {
+    "n": "Réplica física",
+    "d": [
+     900,
+     460,
+     160,
+     56
+    ],
+    "m": [
+     190,
+     884,
+     136,
+     44
+    ],
+    "o": "Outro servidor. O processo WAL receiver recebe o WAL e o processo startup reaplica as mudanças, página a página.",
+    "q": "-- na réplica:\nSELECT pg_is_in_recovery(), pg_last_wal_replay_lsn();",
+    "a": "18"
+   },
+   "arq": {
+    "n": "Arquivo de WAL",
+    "d": [
+     900,
+     524,
+     160,
+     56
+    ],
+    "m": [
+     34,
+     884,
+     136,
+     44
+    ],
+    "o": "Outro disco ou um bucket. Com um backup físico mais estes arquivos, você restaura até o segundo que escolher.",
+    "q": "SHOW archive_command;",
+    "a": "17"
+   }
+  },
+  "setas": {
+   "con": [
+    "conecta",
+    [
+     [
+      70,
+      64
+     ],
+     [
+      70,
+      140
+     ]
+    ],
+    [
+     78,
+     104,
+     "start"
+    ],
+    [
+     [
+      180,
+      50
+     ],
+     [
+      180,
+      92
+     ]
+    ],
+    [
+     188,
+     62,
+     "start"
+    ]
+   ],
+   "cria": [
+    "cria",
+    [
+     [
+      174,
+      168
+     ],
+     [
+      200,
+      168
+     ]
+    ],
+    [
+     187,
+     160,
+     "middle"
+    ],
+    [
+     [
+      180,
+      126
+     ],
+     [
+      180,
+      140
+     ]
+    ],
+    null
+   ],
+   "e1": [
+    "",
+    [
+     [
+      324,
+      160
+     ],
+     [
+      338,
+      160
+     ]
+    ],
+    null,
+    [
+     [
+      122,
+      184
+     ],
+     [
+      132,
+      184
+     ]
+    ],
+    null
+   ],
+   "e2": [
+    "",
+    [
+     [
+      450,
+      160
+     ],
+     [
+      464,
+      160
+     ]
+    ],
+    null,
+    [
+     [
+      228,
+      184
+     ],
+     [
+      238,
+      184
+     ]
+    ],
+    null
+   ],
+   "e3": [
+    "",
+    [
+     [
+      576,
+      160
+     ],
+     [
+      590,
+      160
+     ]
+    ],
+    null,
+    [
+     [
+      286,
+      202
+     ],
+     [
+      286,
+      211
+     ],
+     [
+      100,
+      211
+     ],
+     [
+      100,
+      220
+     ]
+    ],
+    null
+   ],
+   "e4": [
+    "",
+    [
+     [
+      702,
+      160
+     ],
+     [
+      716,
+      160
+     ]
+    ],
+    null,
+    [
+     [
+      174,
+      238
+     ],
+     [
+      186,
+      238
+     ]
+    ],
+    null
+   ],
+   "res": [
+    "responde",
+    [
+     [
+      776,
+      138
+     ],
+     [
+      776,
+      39
+     ],
+     [
+      194,
+      39
+     ]
+    ],
+    [
+     485,
+     31,
+     "middle"
+    ],
+    [
+     [
+      334,
+      238
+     ],
+     [
+      350,
+      238
+     ],
+     [
+      350,
+      30
+     ],
+     [
+      326,
+      30
+     ]
+    ],
+    null
+   ],
+   "pag": [
+    "lê e altera páginas",
+    [
+     [
+      212,
+      262
+     ],
+     [
+      212,
+      330
+     ]
+    ],
+    [
+     220,
+     284,
+     "start"
+    ],
+    [
+     [
+      24,
+      330
+     ],
+     [
+      24,
+      479
+     ],
+     [
+      44,
+      479
+     ]
+    ],
+    null
+   ],
+   "wins": [
+    "anota no WAL",
+    [
+     [
+      369,
+      262
+     ],
+     [
+      369,
+      330
+     ]
+    ],
+    [
+     377,
+     284,
+     "start"
+    ],
+    [
+     [
+      340,
+      330
+     ],
+     [
+      340,
+      479
+     ],
+     [
+      316,
+      479
+     ]
+    ],
+    null
+   ],
+   "ctrl": [
+    "consulta e atualiza",
+    [
+     [
+      643,
+      262
+     ],
+     [
+      643,
+      330
+     ]
+    ],
+    [
+     651,
+     284,
+     "start"
+    ],
+    [
+     [
+      212,
+      330
+     ],
+     [
+      212,
+      388
+     ]
+    ],
+    [
+     219,
+     349,
+     "start",
+     "consulta"
+    ]
+   ],
+   "suja": [
+    "grava páginas sujas",
+    [
+     [
+      98,
+      388
+     ],
+     [
+      98,
+      430
+     ],
+     [
+      31,
+      430
+     ],
+     [
+      31,
+      536
+     ],
+     [
+      38,
+      536
+     ]
+    ],
+    [
+     106,
+     424,
+     "start"
+    ],
+    [
+     [
+      84,
+      506
+     ],
+     [
+      84,
+      540
+     ],
+     [
+      37,
+      540
+     ],
+     [
+      37,
+      644
+     ],
+     [
+      42,
+      644
+     ]
+    ],
+    [
+     92,
+     533,
+     "start"
+    ]
+   ],
+   "gso": [
+    "",
+    [
+     [
+      163,
+      556
+     ],
+     [
+      163,
+      586
+     ]
+    ],
+    null,
+    [
+     [
+      169,
+      664
+     ],
+     [
+      169,
+      668
+     ],
+     [
+      214,
+      668
+     ],
+     [
+      214,
+      732
+     ]
+    ],
+    null
+   ],
+   "le": [
+    "lê",
+    [
+     [
+      293,
+      586
+     ],
+     [
+      293,
+      359
+     ],
+     [
+      288,
+      359
+     ]
+    ],
+    [
+     298,
+     424,
+     "start"
+    ],
+    [
+     [
+      214,
+      732
+     ],
+     [
+      214,
+      479
+     ],
+     [
+      210,
+      479
+     ]
+    ],
+    null
+   ],
+   "fl": [
+    "COMMIT: grava e espera",
+    [
+     [
+      436,
+      359
+     ],
+     [
+      443,
+      359
+     ],
+     [
+      443,
+      586
+     ]
+    ],
+    [
+     450,
+     424,
+     "start"
+    ],
+    [
+     [
+      316,
+      496
+     ],
+     [
+      330,
+      496
+     ],
+     [
+      330,
+      746
+     ],
+     [
+      326,
+      746
+     ]
+    ],
+    null
+   ],
+   "wwr": [
+    "",
+    [
+     [
+      369,
+      388
+     ],
+     [
+      369,
+      468
+     ]
+    ],
+    null,
+    [
+     [
+      268,
+      506
+     ],
+     [
+      268,
+      576
+     ]
+    ],
+    null
+   ],
+   "sod": [
+    "",
+    [
+     [
+      163,
+      622
+     ],
+     [
+      163,
+      666
+     ]
+    ],
+    null,
+    [
+     [
+      185,
+      760
+     ],
+     [
+      185,
+      786
+     ]
+    ],
+    null
+   ],
+   "sow": [
+    "fsync",
+    [
+     [
+      369,
+      622
+     ],
+     [
+      369,
+      666
+     ]
+    ],
+    [
+     377,
+     636,
+     "start"
+    ],
+    [
+     [
+      268,
+      760
+     ],
+     [
+      268,
+      786
+     ]
+    ],
+    null
+   ],
+   "tmpw": [
+    "não coube em work_mem",
+    [
+     [
+      643,
+      586
+     ],
+     [
+      509,
+      640
+     ],
+     [
+      509,
+      666
+     ]
+    ],
+    null,
+    null,
+    null
+   ],
+   "lew": [
+    "",
+    [
+     [
+      436,
+      687
+     ],
+     [
+      443,
+      687
+     ],
+     [
+      443,
+      632
+     ],
+     [
+      676,
+      632
+     ],
+     [
+      676,
+      488
+     ],
+     [
+      690,
+      488
+     ]
+    ],
+    null,
+    [
+     [
+      316,
+      802
+     ],
+     [
+      339,
+      802
+     ],
+     [
+      339,
+      637
+     ],
+     [
+      316,
+      637
+     ]
+    ],
+    null
+   ],
+   "lea": [
+    "",
+    [
+     [
+      676,
+      536
+     ],
+     [
+      690,
+      536
+     ]
+    ],
+    null,
+    [
+     [
+      339,
+      692
+     ],
+     [
+      316,
+      692
+     ]
+    ],
+    null
+   ],
+   "env": [
+    "envia WAL",
+    [
+     [
+      836,
+      488
+     ],
+     [
+      900,
+      488
+     ]
+    ],
+    [
+     874,
+     480,
+     "middle"
+    ],
+    [
+     [
+      316,
+      653
+     ],
+     [
+      347,
+      653
+     ],
+     [
+      347,
+      874
+     ],
+     [
+      258,
+      874
+     ],
+     [
+      258,
+      884
+     ]
+    ],
+    null
+   ],
+   "cop": [
+    "copia",
+    [
+     [
+      836,
+      536
+     ],
+     [
+      900,
+      552
+     ]
+    ],
+    [
+     874,
+     566,
+     "middle"
+    ],
+    [
+     [
+      268,
+      712
+     ],
+     [
+      268,
+      718
+     ],
+     [
+      27,
+      718
+     ],
+     [
+      27,
+      906
+     ],
+     [
+      34,
+      906
+     ]
+    ],
+    null
+   ]
+  },
+  "base": [
+   "con",
+   "cria",
+   "e1",
+   "e2",
+   "e3",
+   "e4",
+   "res",
+   "pag",
+   "wins",
+   "ctrl",
+   "suja",
+   "gso",
+   "le",
+   "fl",
+   "wwr",
+   "sod",
+   "sow",
+   "lew",
+   "lea",
+   "env",
+   "cop"
+  ],
+  "caminhos": {
+   "select": {
+    "t": "Um SELECT",
+    "r": "Do texto da query até as linhas voltarem para a aplicação.",
+    "p": [
+     [
+      [
+       "app",
+       "pm"
+      ],
+      [
+       "con",
+       "cria"
+      ],
+      "A aplicação já tinha conectado: o postmaster criou um backend só para ela. O SQL chega direto a esse backend."
+     ],
+     [
+      [
+       "parse",
+       "ana",
+       "rew"
+      ],
+      [
+       "e1",
+       "e2"
+      ],
+      "O texto vira árvore, os nomes são conferidos no catálogo, a tabela recebe o lock mais fraco (ACCESS SHARE) e as views são expandidas."
+     ],
+     [
+      [
+       "plan"
+      ],
+      [
+       "e3"
+      ],
+      "O planejador estima custos com as estatísticas e escolhe o caminho."
+     ],
+     [
+      [
+       "exec",
+       "proc"
+      ],
+      [
+       "e4",
+       "ctrl"
+      ],
+      "A execução usa um snapshot: a lista de quais transações já valiam naquele momento. É ele que decide quais versões de linha você vê."
+     ],
+     [
+      [
+       "sb"
+      ],
+      [
+       "pag"
+      ],
+      "O executor pede as páginas do índice e da tabela. Se estão em shared_buffers, é um <b>hit<\/b>."
+     ],
+     [
+      [
+       "so",
+       "dat",
+       "io"
+      ],
+      [
+       "le",
+       "sod"
+      ],
+      "Se não estão, é um <b>read<\/b>: o pedido vai ao sistema operacional, que pode ter a página no cache dele ou buscá-la no disco. Em varreduras grandes, os I/O workers fazem essa leitura."
+     ],
+     [
+      [
+       "priv",
+       "tmp"
+      ],
+      [],
+      "Sort e hash usam a work_mem do próprio backend. O que não cabe vira arquivo temporário."
+     ],
+     [
+      [
+       "app"
+      ],
+      [
+       "res"
+      ],
+      "As linhas voltam pela conexão."
+     ]
+    ]
+   },
+   "update": {
+    "t": "Um UPDATE com COMMIT",
+    "r": "Por que o COMMIT é rápido e, mesmo assim, o dado não se perde.",
+    "p": [
+     [
+      [
+       "exec",
+       "lock"
+      ],
+      [
+       "ctrl"
+      ],
+      "O backend pega ROW EXCLUSIVE na tabela e recebe um número de transação (xid)."
+     ],
+     [
+      [
+       "sb",
+       "dat"
+      ],
+      [
+       "pag",
+       "le"
+      ],
+      "A página da linha vem para shared_buffers, se ainda não estava lá."
+     ],
+     [
+      [
+       "sb",
+       "wb"
+      ],
+      [
+       "pag",
+       "wins"
+      ],
+      "Na memória, grava a versão nova da linha, marca a antiga com xmax e anota a mudança nos buffers de WAL. A página agora está suja."
+     ],
+     [
+      [
+       "wal",
+       "wb"
+      ],
+      [
+       "fl",
+       "sow"
+      ],
+      "No COMMIT, o próprio backend grava o WAL em pg_wal e espera o fsync. <b>Só isso<\/b> precisa chegar ao disco."
+     ],
+     [
+      [
+       "stat",
+       "app"
+      ],
+      [
+       "ctrl",
+       "res"
+      ],
+      "A transação é marcada como confirmada, os locks são soltos e a aplicação recebe o \"COMMIT\"."
+     ],
+     [
+      [
+       "bg",
+       "ck",
+       "dat"
+      ],
+      [
+       "suja",
+       "gso",
+       "sod"
+      ],
+      "Mais tarde, o background writer ou o checkpointer grava a página suja no arquivo da tabela."
+     ],
+     [
+      [
+       "av"
+      ],
+      [],
+      "Mais tarde ainda, o autovacuum remove a versão antiga, quando ninguém mais puder enxergá-la."
+     ]
+    ]
+   },
+   "checkpoint": {
+    "t": "Um checkpoint",
+    "r": "O que limita o tempo de recuperação e por que gera I/O.",
+    "p": [
+     [
+      [
+       "ck"
+      ],
+      [],
+      "O checkpointer acorda por tempo (checkpoint_timeout) ou por volume de WAL (max_wal_size)."
+     ],
+     [
+      [
+       "wal"
+      ],
+      [],
+      "Anota a posição atual do WAL: é o ponto de onde uma recuperação começaria (redo)."
+     ],
+     [
+      [
+       "sb",
+       "ck",
+       "so"
+      ],
+      [
+       "suja",
+       "gso"
+      ],
+      "Grava as páginas que estavam sujas, espalhando o trabalho por cerca de 90% do intervalo."
+     ],
+     [
+      [
+       "so",
+       "dat"
+      ],
+      [
+       "sod"
+      ],
+      "Pede fsync dos arquivos, para garantir que tudo saiu do cache do sistema operacional."
+     ],
+     [
+      [
+       "wal",
+       "ctl"
+      ],
+      [
+       "sow"
+      ],
+      "Registra o checkpoint no WAL e atualiza o pg_control."
+     ],
+     [
+      [
+       "wal"
+      ],
+      [],
+      "Recicla o WAL antigo que ninguém mais precisa. Slot parado ou arquivamento falhando impedem isso, e o disco enche."
+     ]
+    ]
+   },
+   "vacuum": {
+    "t": "O VACUUM",
+    "r": "Quem limpa as versões mortas e o que pode impedir.",
+    "p": [
+     [
+      [
+       "av"
+      ],
+      [],
+      "O launcher vê que uma tabela passou do limiar (50 + 20% de linhas mortas) e chama um worker."
+     ],
+     [
+      [
+       "proc"
+      ],
+      [],
+      "O worker calcula o horizonte: a transação mais antiga que ainda pode enxergar versões velhas. Mais novo que isso, ele não remove."
+     ],
+     [
+      [
+       "dat",
+       "sb",
+       "io"
+      ],
+      [
+       "le",
+       "sod"
+      ],
+      "Lê só as páginas que o mapa de visibilidade não marca como limpas, passando por shared_buffers."
+     ],
+     [
+      [
+       "sb",
+       "wb"
+      ],
+      [
+       "wwr"
+      ],
+      "Remove as entradas dos índices e as versões mortas, congela linhas antigas e registra tudo no WAL."
+     ],
+     [
+      [
+       "dat"
+      ],
+      [],
+      "Atualiza o mapa de espaço livre (para reuso) e o de visibilidade (para o Index Only Scan). Só devolve ao sistema as páginas vazias do fim do arquivo."
+     ]
+    ]
+   },
+   "replica": {
+    "t": "Réplica e arquivo",
+    "r": "O mesmo WAL serve para a réplica e para voltar no tempo.",
+    "p": [
+     [
+      [
+       "wal"
+      ],
+      [
+       "fl",
+       "sow"
+      ],
+      "Toda mudança já está em pg_wal, gravada antes do COMMIT responder."
+     ],
+     [
+      [
+       "ws",
+       "rep"
+      ],
+      [
+       "lew",
+       "env"
+      ],
+      "O WAL sender transmite o que o primário já gravou em disco."
+     ],
+     [
+      [
+       "rep"
+      ],
+      [],
+      "Na réplica, o WAL receiver grava e o processo startup reaplica nas páginas. O atraso que o leitor sente é até esta etapa."
+     ],
+     [
+      [
+       "ar",
+       "arq"
+      ],
+      [
+       "lea",
+       "cop"
+      ],
+      "O archiver copia cada segmento completo de 16 MB para o arquivo, que serve ao PITR."
+     ],
+     [
+      [
+       "wal"
+      ],
+      [],
+      "Um slot segura o WAL até a réplica consumir. Se ela sumir, o WAL se acumula aqui."
+     ]
+    ]
+   },
+   "queda": {
+    "t": "Queda e volta",
+    "r": "O que acontece quando falta energia e o servidor religa.",
+    "p": [
+     [
+      [
+       "sb",
+       "wb",
+       "lock",
+       "proc",
+       "stat"
+      ],
+      [],
+      "Tudo o que estava em memória some, inclusive as páginas sujas."
+     ],
+     [
+      [
+       "pm",
+       "ctl"
+      ],
+      [],
+      "Ao ligar, o servidor lê o pg_control e descobre onde está o último checkpoint."
+     ],
+     [
+      [
+       "wal",
+       "sb"
+      ],
+      [],
+      "O processo startup reaplica o WAL desse ponto até o fim, refazendo as páginas em memória."
+     ],
+     [
+      [
+       "ck",
+       "dat"
+      ],
+      [
+       "suja",
+       "gso",
+       "sod"
+      ],
+      "Um checkpoint grava o resultado."
+     ],
+     [
+      [
+       "stat",
+       "xact"
+      ],
+      [],
+      "Transação sem registro de COMMIT no WAL conta como abortada. Não há nada para desfazer: as versões dela são ignoradas e o VACUUM as remove depois."
+     ],
+     [
+      [
+       "pm",
+       "app"
+      ],
+      [
+       "con"
+      ],
+      "O banco volta a aceitar conexões."
+     ]
+    ]
+   }
+  },
+  "aulas": {
+   "1": "select",
+   "2": "update",
+   "3": "vacuum",
+   "4": "checkpoint",
+   "5": "update",
+   "6": "select",
+   "9": "select",
+   "17": "replica",
+   "18": "replica"
+  }
+ },
+ "rev": {
+  "corrigido": [
+   [
+    "1",
+    "As páginas a mais da primeira busca vinham de \"a conexão conhecer o índice\".",
+    "Vêm da comparação entre bigint e integer, consultada uma vez no catálogo.",
+    "Teste: com <code>10::bigint<\/code> a primeira busca já lê 4 páginas."
+   ],
+   [
+    "1",
+    "TOAST age em valores acima de 2 kB.",
+    "Age quando a linha passa de cerca de 2 kB, mesmo que nenhum valor passe.",
+    "Teste: três colunas de 900 bytes foram para o TOAST; uma de 1.500 não foi."
+   ],
+   [
+    "1",
+    "No Aurora, shared_buffers vem em 75%.",
+    "O padrão fica entre 50% e 75%, conforme a classe da instância.",
+    "Documentação da AWS."
+   ],
+   [
+    "2",
+    "Um BEGIN esquecido segura a limpeza do banco inteiro.",
+    "Só segura se escreveu, usa REPEATABLE READ ou tem cursor aberto; e só as tabelas do mesmo banco.",
+    "Teste com 7 tipos de sessão parada, olhando o que o VACUUM conseguia remover."
+   ],
+   [
+    "2",
+    "A réplica do Aurora segura a limpeza porque o armazenamento é compartilhado.",
+    "Porque o hot_standby_feedback vem ligado e não pode ser desligado.",
+    "Documentação da AWS."
+   ],
+   [
+    "4",
+    "O WAL de uma carga é \"um pouco maior\" que a tabela.",
+    "Foi um terço maior no laboratório e passou de 60% com linhas mais curtas.",
+    "Medição com pg_walinspect."
+   ],
+   [
+    "6",
+    "O nó mais recuado do plano \"roda primeiro\".",
+    "As linhas sobem de dentro para fora, mas quem comanda é o nó de cima, que as pede uma a uma.",
+    "Funcionamento do executor; é por isso que o LIMIT para cedo."
+   ],
+   [
+    "7",
+    "Depois do primeiro intervalo, as outras colunas só filtram.",
+    "Em geral. No 18, o skip scan reduz o trecho se a coluna do intervalo tem poucos valores.",
+    "Teste: 11 buscas no índice em vez de percorrer o intervalo."
+   ],
+   [
+    "9",
+    "O sort em disco ganhou por causa do cache da CPU.",
+    "Foi praticamente empate. O arquivo temporário provavelmente coube no cache do sistema operacional.",
+    "Cinco execuções de cada: 646 a 673 ms em memória, 671 a 703 ms com arquivo."
+   ],
+   [
+    "10",
+    "wait_event vazio é CPU.",
+    "É \"nenhuma espera registrada\". Em geral é CPU.",
+    "Definição da coluna na documentação."
+   ],
+   [
+    "12",
+    "BRIN só serve com dados em ordem física.",
+    "Vale para o modo padrão; minmax-multi e bloom toleram alguma desordem.",
+    "Documentação do BRIN."
+   ],
+   [
+    "14",
+    "Blue/Green é replicação lógica.",
+    "No RDS é física por padrão e lógica em upgrade de versão principal; no Aurora é lógica.",
+    "Documentação da AWS."
+   ],
+   [
+    "15",
+    "EXCEPTION em laço consome xid.",
+    "Só quando o bloco escreve.",
+    "Teste: mil blocos sem escrita não gastaram xid; mil com escrita gastaram mil."
+   ],
+   [
+    "16",
+    "pg_read_all_data atende o pedido do BI.",
+    "Atende, mas lê todos os schemas, mais do que o caso pede.",
+    "Definição da role na documentação."
+   ],
+   [
+    "20",
+    "No PgBouncer em modo transação, SET não funciona.",
+    "Não é confiável: as versões recentes acompanham alguns parâmetros.",
+    "Documentação do PgBouncer."
+   ]
+  ],
+  "fontes": {
+   "1": [
+    "overview",
+    "storage"
+   ],
+   "2": [
+    "mvcc",
+    "storage"
+   ],
+   "3": [
+    "maintenance"
+   ],
+   "4": [
+    "wal"
+   ],
+   "5": [
+    "mvcc"
+   ],
+   "6": [
+    "performance-tips"
+   ],
+   "7": [
+    "indexes",
+    "indextypes"
+   ],
+   "8": [
+    "performance-tips",
+    "planner-stats-details"
+   ],
+   "9": [
+    "performance-tips",
+    "runtime-config"
+   ],
+   "10": [
+    "monitoring"
+   ],
+   "11": [
+    "tutorial-advanced",
+    "queries"
+   ],
+   "12": [
+    "indexes",
+    "indextypes"
+   ],
+   "13": [
+    "ddl"
+   ],
+   "14": [
+    "ddl",
+    "sql-commands"
+   ],
+   "15": [
+    "plpgsql",
+    "extend"
+   ],
+   "16": [
+    "user-manag",
+    "ddl"
+   ],
+   "17": [
+    "backup"
+   ],
+   "18": [
+    "high-availability"
+   ],
+   "19": [
+    "logical-replication"
+   ],
+   "20": [
+    "runtime-config",
+    "monitoring"
+   ]
+  },
+  "nomes": {
+   "overview": "Como o Postgres funciona por dentro",
+   "storage": "Armazenamento físico",
+   "mvcc": "Controle de concorrência",
+   "maintenance": "Manutenção de rotina",
+   "wal": "Confiabilidade e WAL",
+   "performance-tips": "Dicas de performance",
+   "indexes": "Índices",
+   "indextypes": "Métodos de acesso dos índices",
+   "planner-stats-details": "Como o planejador usa estatísticas",
+   "runtime-config": "Configuração do servidor",
+   "monitoring": "Monitoramento",
+   "tutorial-advanced": "Recursos avançados",
+   "queries": "Consultas",
+   "ddl": "Definição de dados",
+   "sql-commands": "Comandos SQL",
+   "plpgsql": "PL/pgSQL",
+   "extend": "Estender o SQL",
+   "user-manag": "Roles",
+   "backup": "Backup e restauração",
+   "high-availability": "Alta disponibilidade",
+   "logical-replication": "Replicação lógica"
+  }
+ },
  "temas": {
   "arq": "Arquitetura e WAL",
   "mvcc": "MVCC e vacuum",
@@ -90,7 +2061,7 @@ const CURSO={
     "**Tudo é página de 8 kB.** Tabela (heap) e índice são arquivos divididos em páginas. A linha é uma tupla dentro da página, localizada pelo <code>ctid<\/code> (página, posição). Quem escreve muda a página em memória e marca como suja; background writer e checkpointer levam ao disco depois.",
     "**Etapas da query:** parse → análise → reescrita → plano → execução. Ler o plano é ler a decisão da quarta etapa.",
     "**Dois caches.** O Postgres usa o cache do sistema operacional além do dele. \"read\" no EXPLAIN quer dizer \"não estava em shared_buffers\", e não \"foi ao disco\". <code>effective_cache_size<\/code> não reserva memória: só conta ao planejador quanto cache existe somando os dois.",
-    "**Linha grande** vai para o TOAST: valores acima de cerca de 2 kB são comprimidos ou guardados fora da página. É por isso que <code>SELECT *<\/code> com jsonb grande custa mais do que parece."
+    "**Linha grande** vai para o TOAST: quando a <b>linha<\/b> passa de cerca de 2 kB, os maiores valores dela são comprimidos ou guardados fora da página. Três colunas de 900 bytes já bastam. É por isso que <code>SELECT *<\/code> com jsonb grande custa mais do que parece."
    ],
    "lab": [
     {
@@ -122,7 +2093,7 @@ const CURSO={
      "cmd": "EXPLAIN (ANALYZE, COSTS OFF) SELECT * FROM sessao WHERE id = 10;\nEXPLAIN (ANALYZE, COSTS OFF) SELECT * FROM sessao WHERE id = 10;",
      "sh": false,
      "ses": "",
-     "x": "Quatro: três do índice (raiz, intermediária, folha) e uma da tabela. Na primeira vez de cada conexão aparecem alguns a mais, porque o backend ainda está conhecendo o índice. É por isso que vale rodar duas vezes antes de concluir.",
+     "x": "Quatro, **neste caso**: três do índice (raiz, intermediária, folha) e uma da tabela. O número acompanha a altura do índice: em <code>cliente<\/code>, que é menor, são 3; em <code>garagem<\/code>, 2. As três páginas a mais da primeira execução são consultas ao catálogo: <code>id<\/code> é bigint e o 10 é integer, então a conexão procura uma vez como comparar os dois tipos e guarda. Numa conexão nova, <code>WHERE id = 10::bigint<\/code> já começa em 4. Por isso vale rodar duas vezes, sem jogar a primeira fora: é nela que aparece o custo do cache frio.",
      "out": "                                     QUERY PLAN\n-------------------------------------------------------------------------------------\n Index Scan using sessao_pkey on sessao (actual time=0.037..0.038 rows=1.00 loops=1)\n   Index Cond: (id = 10)\n   Index Searches: 1\n   Buffers: shared hit=7\n Planning:\n   Buffers: shared hit=26\n Planning Time: 0.132 ms\n Execution Time: 0.055 ms\n(8 rows)\n\n                                     QUERY PLAN\n-------------------------------------------------------------------------------------\n Index Scan using sessao_pkey on sessao (actual time=0.016..0.017 rows=1.00 loops=1)\n   Index Cond: (id = 10)\n   Index Searches: 1\n   Buffers: shared hit=4\n Planning Time: 0.050 ms\n Execution Time: 0.030 ms\n(6 rows)"
     },
     {
@@ -135,7 +2106,7 @@ const CURSO={
     }
    ],
    "cuidado": "Aumentar <code>shared_buffers<\/code> não é \"quanto mais, melhor\". O ponto de partida comum é 25% da RAM, porque o sistema operacional também faz cache.",
-   "nuvem": "No RDS, <code>shared_buffers<\/code> vem em 25% da memória. No Aurora vem em torno de 75%, porque o armazenamento é outro e não há cache de página do sistema operacional entre ele e o disco. A mesma instância se comporta de outro jeito.",
+   "nuvem": "No RDS, <code>shared_buffers<\/code> vem em 25% da memória. No Aurora o padrão fica entre 50% e 75%, conforme a classe da instância, porque o armazenamento é outro e não há cache de página do sistema operacional entre ele e o disco. A mesma instância se comporta de outro jeito.",
    "fala": {
     "q": "Explique para um aluno, em 5 frases, por que abrir 2.000 conexões diretas no Postgres é má ideia.",
     "pts": [
@@ -212,7 +2183,7 @@ const CURSO={
     "**INSERT** grava versão nova. **DELETE** só preenche xmax. **UPDATE** é os dois juntos: versão nova mais xmax na antiga. Daí vem o lema: leitura não bloqueia escrita e escrita não bloqueia leitura.",
     "**Snapshot** é a lista de quais transações já tinham terminado. Em READ COMMITTED há um snapshot por comando; em REPEATABLE READ, um para a transação toda.",
     "**HOT update.** Se nenhuma coluna indexada mudou e a nova versão coube na mesma página, os índices não precisam de entrada nova. É muito mais barato. <code>fillfactor<\/code> menor deixa espaço para isso. Índice demais mata o HOT.",
-    "**O preço:** versões mortas ocupam espaço e precisam ser limpas. Uma transação antiga aberta impede a limpeza no banco inteiro, porque ela ainda poderia precisar das versões."
+    "**O preço:** versões mortas ocupam espaço e precisam ser limpas. Uma transação aberta que ainda tem snapshot, ou que já escreveu algo, impede a limpeza em todas as tabelas do mesmo banco, porque alguém ainda poderia precisar daquelas versões."
    ],
    "lab": [
     {
@@ -265,8 +2236,8 @@ const CURSO={
     }
    ],
    "limpa": "DROP TABLE vaga;",
-   "cuidado": "\"idle in transaction\" é o vilão silencioso: um BEGIN esquecido segura a limpeza de todas as tabelas do banco. Configure <code>idle_in_transaction_session_timeout<\/code>.",
-   "nuvem": "No Aurora, uma consulta longa numa réplica também segura a limpeza no primário, porque o armazenamento é compartilhado. Em réplica comum isso só acontece com <code>hot_standby_feedback<\/code> ligado.",
+   "cuidado": "\"idle in transaction\" é o vilão silencioso: se a transação esquecida escreveu algo, usa REPEATABLE READ ou tem cursor aberto, ela segura a limpeza de todas as tabelas do banco, além dos locks que pegou. Só BEGIN e SELECT em READ COMMITTED não seguram: o snapshot é solto no fim de cada comando. Configure <code>idle_in_transaction_session_timeout<\/code>.",
+   "nuvem": "No Aurora, uma consulta longa numa réplica também segura a limpeza no primário, porque o hot_standby_feedback vem ligado e não pode ser desligado. Em réplica comum isso só acontece com <code>hot_standby_feedback<\/code> ligado.",
    "fala": {
     "q": "Em entrevista: \"O que é MVCC e qual é o custo dele no Postgres?\"",
     "pts": [
@@ -342,7 +2313,7 @@ const CURSO={
     "**Quando o autovacuum dispara:** mortas > 50 + 20% da tabela. Em tabela de 500 milhões de linhas, são 100 milhões de mortas. Por isso se ajusta por tabela: <code>autovacuum_vacuum_scale_factor = 0.01<\/code>. A partir do 18 há também um teto, <code>autovacuum_vacuum_max_threshold<\/code> (100 milhões).",
     "**Se ele está lento,** o freio é o custo: <code>autovacuum_vacuum_cost_limit<\/code> e <code>cost_delay<\/code>. Mais workers sem mais limite dividem o mesmo orçamento.",
     "**Wraparound.** O id de transação tem 32 bits e a comparação é circular: cerca de 2 bilhões para trás é passado. Linha velha precisa ser congelada antes disso. Com <code>autovacuum_freeze_max_age<\/code> (200 milhões) o vacuum roda à força; se a idade se aproxima do limite, o banco para de aceitar escrita.",
-    "**Quem segura o horizonte:** <code>backend_xmin<\/code> em pg_stat_activity, <code>xmin<\/code> e <code>catalog_xmin<\/code> em pg_replication_slots, pg_prepared_xacts. Decore esses três lugares."
+    "**Quem segura o horizonte:** <code>backend_xmin<\/code> em pg_stat_activity, <code>xmin<\/code> e <code>catalog_xmin<\/code> em pg_replication_slots, pg_prepared_xacts. Decore esses três lugares. Em pg_stat_activity olhe também <code>backend_xid<\/code>: quem já escreveu segura a limpeza mesmo com <code>backend_xmin<\/code> vazio."
    ],
    "lab": [
     {
@@ -490,7 +2461,7 @@ const CURSO={
      "cmd": "CREATE TABLE t_wal (id int, txt text);\nSELECT pg_current_wal_lsn() AS antes \\gset\nINSERT INTO t_wal SELECT g, repeat('a', 50) FROM generate_series(1, 100000) g;\nSELECT pg_size_pretty(pg_wal_lsn_diff(pg_current_wal_lsn(), :'antes')) AS wal,\n       pg_size_pretty(pg_relation_size('t_wal')) AS tabela;",
      "sh": false,
      "ses": "",
-     "x": "Um pouco mais que a tabela: cada linha tem cabeçalho no WAL.",
+     "x": "Cerca de um terço a mais que a tabela: 11 MB contra 8 MB. Cada linha vira um registro próprio, com cabeçalho. Quanto menor a linha, maior a diferença: num teste com linhas mais curtas, passou de 60%.",
      "out": "  wal  | tabela\n-------+---------\n 11 MB | 8248 kB\n(1 row)"
     },
     {
@@ -723,7 +2694,7 @@ const CURSO={
    "caso": "Um plano mostra: <code>Nested Loop (rows=1) (actual rows=48000)<\/code>, com um Index Scan interno em <code>loops=48000<\/code>, de 0,02 ms cada. O que está errado, quanto tempo o nó interno gastou e qual é a causa raiz provável?",
    "resp": "O nó interno gastou cerca de 0,02 × 48.000 ≈ 960 ms, porque o tempo mostrado é por loop. A causa raiz não é o índice: é a estimativa (1 contra 48.000). Acreditando em 1 linha, o planejador escolheu Nested Loop. Corrija a estimativa (estatística, condição correlacionada, função na coluna) e ele provavelmente muda para Hash Join.",
    "teoria": [
-    "**Leia de dentro para fora.** O nó mais recuado roda primeiro e alimenta o de cima. \"cost\" é unidade abstrata do planejador; \"actual time\" é milissegundo, com o formato primeira linha..última linha.",
+    "**Leia de dentro para fora.** As linhas nascem nos nós mais recuados e sobem. Quem comanda é o nó de cima, que pede uma linha por vez ao de baixo; por isso um LIMIT consegue parar tudo cedo. \"cost\" é unidade abstrata do planejador; \"actual time\" é milissegundo, com o formato primeira linha..última linha.",
     "**Multiplique por loops.** actual time e rows são médias por execução. É o erro de leitura mais comum em entrevista.",
     "**Compare rows estimado com real em cada nó.** O primeiro nó, de baixo para cima, em que eles divergem 10 vezes ou mais é quase sempre a causa raiz. O resto é consequência.",
     "**Conte buffers, não só tempo.** Tempo varia com cache e carga; buffers são o trabalho feito. <code>Rows Removed by Filter<\/code> alto indica que se leu muito para aproveitar pouco: falta índice ou o índice está na ordem errada.",
@@ -768,7 +2739,7 @@ const CURSO={
      "cmd": "EXPLAIN (ANALYZE, COSTS OFF)\nSELECT c.plano, count(*), sum(s.valor)\nFROM sessao s JOIN cliente c ON c.id = s.cliente_id\nWHERE s.entrada >= '2026-05-10' AND s.entrada < '2026-05-11'\nGROUP BY 1;",
      "sh": false,
      "ses": "",
-     "x": "Escolheu Nested Loop: 2.787 buscas no índice de cliente, com 3 buffers cada (8.361). Um Hash Join leria a tabela cliente inteira, com cerca de 560 páginas. Pense: por que ele achou melhor assim, e a partir de quantas linhas mudaria?",
+     "x": "Escolheu Nested Loop: 2.787 buscas no índice de cliente, com 3 buffers cada (8.361). Um Hash Join leria a tabela cliente inteira, com cerca de 560 páginas. Por que ele achou melhor assim? Os custos quase empataram (1.755 contra 1.788 no meu servidor), porque ele conta com páginas em cache. Com <code>SET enable_nestloop = off<\/code> o Hash Join leu 14 vezes menos páginas. Teste os dois no seu.",
      "out": "                                                                           QUERY PLAN\n----------------------------------------------------------------------------------------------------------------------------------------------------------------\n HashAggregate (actual time=5.865..5.867 rows=3.00 loops=1)\n   Group Key: c.plano\n   Batches: 1  Memory Usage: 32kB\n   Buffers: shared hit=8400\n   ->  Nested Loop (actual time=0.028..5.195 rows=2787.00 loops=1)\n         Buffers: shared hit=8400\n         ->  Index Scan using sessao_entrada on sessao s (actual time=0.014..0.469 rows=2787.00 loops=1)\n               Index Cond: ((entrada >= '2026-05-10 00:00:00-03'::timestamp with time zone) AND (entrada < '2026-05-11 00:00:00-03'::timestamp with time zone))\n               Index Searches: 1\n               Buffers: shared hit=39\n         ->  Index Scan using cliente_pkey on cliente c (actual time=0.001..0.001 rows=1.00 loops=2787)\n               Index Cond: (id = s.cliente_id)\n               Index Searches: 2787\n               Buffers: shared hit=8361\n Planning:\n   Buffers: shared hit=168 read=3\n   I/O Timings: shared read=0.023\n Planning Time: 0.455 ms\n Execution Time: 5.905 ms\n(19 rows)"
     }
    ],
@@ -848,7 +2819,7 @@ const CURSO={
    "resp": "(garagem_id, status, entrada): igualdades primeiro, depois a coluna de intervalo, que também entrega a ordem pronta, de trás para frente, e o LIMIT para cedo. Como contestada é 1% das linhas, um índice parcial é muito menor: ON sessao (garagem_id, entrada) WHERE status = 'contestada'.",
    "teoria": [
     "**B-tree é uma lista ordenada.** Com (a, b, c), as linhas estão ordenadas por a, depois b, depois c. Pense numa lista telefônica: serve para achar por sobrenome, não por primeiro nome.",
-    "**Regra de ordem:** igualdade → ordenação ou intervalo → o resto. Depois do primeiro intervalo, as colunas seguintes só filtram; não reduzem o trecho percorrido.",
+    "**Regra de ordem:** igualdade → ordenação ou intervalo → o resto. Depois do primeiro intervalo, as colunas seguintes em geral só filtram, sem reduzir o trecho percorrido. A exceção é o skip scan do 18, quando a coluna do intervalo tem poucos valores distintos.",
     "**Skip scan (18).** Se a primeira coluna tem poucos valores distintos e não está no WHERE, o B-tree pode saltar de valor em valor. Ajuda, mas não substitui o índice certo.",
     "**Index Only Scan** responde sem ir à tabela, se todas as colunas estão no índice e a página está marcada como visível para todos (trabalho do VACUUM). <code>INCLUDE (col)<\/code> acrescenta colunas sem entrar na ordenação.",
     "**Parcial e de expressão:** <code>WHERE status = 'aberta'<\/code> deixa o índice minúsculo; <code>(lower(email))<\/code> atende a condição escrita do mesmo jeito.",
@@ -1122,7 +3093,7 @@ const CURSO={
      "cmd": "SET work_mem = '128MB';\nEXPLAIN (ANALYZE, COSTS OFF, BUFFERS OFF) SELECT id, valor FROM sessao ORDER BY valor;",
      "sh": false,
      "ses": "",
-     "x": "quicksort em memória, com o dobro do espaço que ocupava em disco. E surpresa: no meu servidor ficou até um pouco mais lento, porque o disco local é rápido e o merge aproveita melhor o cache da CPU. Em nuvem, com disco de rede, o resultado costuma se inverter. Meça sempre.",
+     "x": "quicksort em memória, com o dobro do espaço que ocupava em disco. E surpresa: quase não ficou mais rápido. Nesta execução perdeu por pouco; em outras cinco, ganhou por pouco. A explicação provável é que um arquivo temporário deste tamanho cabe no cache do sistema operacional e nem espera o disco. Com pouca RAM livre ou disco lento, a diferença aparece. Meça sempre.",
      "out": "                                  QUERY PLAN\n------------------------------------------------------------------------------\n Sort (actual time=422.174..585.112 rows=1000000.00 loops=1)\n   Sort Key: valor\n   Sort Method: quicksort  Memory: 55711kB\n   ->  Seq Scan on sessao (actual time=0.013..83.729 rows=1000000.00 loops=1)\n Planning Time: 0.054 ms\n Execution Time: 620.708 ms\n(6 rows)"
     },
     {
@@ -1215,7 +3186,7 @@ const CURSO={
    "resp": "1) O que mudou às 10h: deploy, carga, plano. 2) O que as sessões ativas esperam agora (wait events): CPU, IO, Lock ou Client. Isso já divide o problema. 3) pg_stat_statements: qual query consome mais tempo total e se a média ou o número de chamadas mudou. 4) O plano dessa query. Só então mexer, uma mudança por vez, com medida antes e depois.",
    "teoria": [
     "**Tempo total manda.** Em pg_stat_statements, ordene por <code>total_exec_time<\/code>. Uma query de 2 ms chamada 5 milhões de vezes pesa mais que o relatório de 40 s.",
-    "**Pergunte o que está esperando.** <code>wait_event_type<\/code>: vazio = CPU; IO = leitura ou escrita; Lock = outra transação; LWLock = estrutura interna disputada; Client = esperando a aplicação (não é problema do banco).",
+    "**Pergunte o que está esperando.** <code>wait_event_type<\/code>: vazio = não está esperando nada que o Postgres registre, em geral CPU; IO = leitura ou escrita; Lock = outra transação; LWLock = estrutura interna disputada; Client = esperando a aplicação (não é problema do banco).",
     "**Taxa, não acumulado.** As views acumulam desde o último reset. Tire duas fotos e compare a diferença.",
     "**Uma hipótese por vez.** Escreva: \"acho que é X, porque Y; se for, vou ver Z\". Se não vir Z, descarte. É esse músculo que atrofia quando a resposta vem pronta.",
     "**Configuração vem por último.** A ordem de ganho costuma ser: query e índice, modelo, configuração, máquina maior.",
@@ -1301,12 +3272,12 @@ const CURSO={
     [
      "wait_event_type vazio em sessão ativa indica…",
      [
-      "CPU",
-      "lock",
-      "rede"
+      "CPU, em geral",
+      "lock de linha",
+      "rede lenta"
      ],
      0,
-     ""
+     "Vazio quer dizer que não há espera registrada. Quase sempre é CPU."
     ],
     [
      "A mesma query ficou 50× mais lenta sem mudar o texto. Primeira suspeita:",
@@ -1462,7 +3433,7 @@ const CURSO={
    "teoria": [
     "**GIN:** índice invertido, do elemento para as linhas. Para jsonb (<code>@><\/code>), arrays, texto (<code>tsvector<\/code>, <code>pg_trgm<\/code>). Leitura ótima, escrita cara, suavizada pela lista pendente.",
     "**jsonb_ops x jsonb_path_ops:** o segundo só atende <code>@><\/code> e jsonpath, mas é menor e mais rápido.",
-    "**BRIN:** guarda mínimo e máximo por faixa de 128 páginas. Minúsculo. Só serve se os dados estão fisicamente ordenados pela coluna.",
+    "**BRIN:** guarda mínimo e máximo por faixa de 128 páginas. Minúsculo. No modo padrão (minmax), só serve se os dados estão fisicamente ordenados pela coluna. Há variações (minmax-multi e bloom) que toleram alguma desordem.",
     "**GiST:** sobreposição e proximidade: faixas, geometria, exclusão (\"não pode haver duas reservas da mesma vaga no mesmo período\"). No 18, <code>WITHOUT OVERLAPS<\/code> faz isso na própria chave.",
     "**Hash:** só igualdade; vale para chaves longas. **Bloom, SP-GiST:** nichos. Para vetores, HNSW do pgvector.",
     "**Bitmap scan** combina índices: monta um mapa de páginas e as lê em ordem. Por isso dois índices simples às vezes resolvem um AND ou um OR.",
@@ -1763,7 +3734,7 @@ const CURSO={
    ],
    "limpa": "DROP TABLE mig;",
    "cuidado": "O rollback também precisa ser planejado. Se o script não tem volta segura, ele não está pronto.",
-   "nuvem": "RDS e Aurora têm Blue/Green Deployments: a cópia verde recebe a mudança e a troca leva segundos. Por baixo é replicação lógica, com os limites dela: DDL não replica e toda tabela precisa de chave.",
+   "nuvem": "RDS e Aurora têm Blue/Green Deployments: a cópia verde recebe a mudança e a troca leva segundos. O que há por baixo muda: no RDS a cópia é física por padrão e só usa replicação lógica em upgrade de versão principal; no Aurora é lógica. Com a lógica vêm os limites dela: DDL não replica e toda tabela precisa de chave. Com a física, a cópia verde é só leitura.",
    "fala": {
     "q": "Escreva o checklist de revisão de migração que você usaria com o seu time.",
     "pts": [
@@ -1841,7 +3812,7 @@ const CURSO={
     "**Laço linha a linha** é o antipadrão clássico. Quase sempre existe uma instrução única equivalente, mais rápida e mais simples.",
     "**Triggers:** BEFORE altera a linha, AFTER reage. FOR EACH STATEMENT com tabelas de transição (<code>REFERENCING NEW TABLE<\/code>) audita lote de uma vez. Trigger esconde lógica: documente.",
     "**SECURITY DEFINER** roda com o poder do dono. Sempre com <code>SET search_path<\/code> fixo, ou vira brecha.",
-    "**EXCEPTION** abre subtransação a cada passagem. Em laço de milhões, custa caro e consome xid."
+    "**EXCEPTION** abre subtransação a cada passagem. Em laço de milhões, custa caro; e, se o bloco escreve, cada passagem consome um xid."
    ],
    "lab": [
     {
@@ -1879,7 +3850,7 @@ const CURSO={
    ],
    "limpa": "DROP TABLE cli2, cli2_log, contador;\nDROP FUNCTION alvo_v, alvo_s, audita;",
    "cuidado": "ON CONFLICT gasta um valor da sequência mesmo quando atualiza. Buraco em id é normal e não é perda de dado.",
-   "nuvem": "Nas nuvens gerenciadas não há superusuário: linguagens não confiáveis (plpython3u, C próprio) não estão disponíveis. O caminho são as extensões da lista do provedor e o pg_tle na AWS.",
+   "nuvem": "Nas nuvens gerenciadas não há superusuário: linguagens não confiáveis (plpython3u, C próprio) em geral não estão disponíveis; confira a lista do seu provedor. O caminho são as extensões da lista do provedor e o pg_tle na AWS.",
    "fala": {
     "q": "Regra de negócio no banco ou na aplicação? Defenda a sua posição com dois exemplos de cada lado.",
     "pts": [
@@ -1948,7 +3919,7 @@ const CURSO={
    "t": "Roles, privilégios e RLS",
    "meta": "montar um modelo de acesso que alguém consiga auditar",
    "caso": "O time de BI precisa ler todas as tabelas do schema público, inclusive as que ainda serão criadas, e nada mais. Escreva os comandos de cabeça. Onde quase todo mundo erra?",
-   "resp": "CREATE ROLE leitura NOLOGIN; GRANT CONNECT no banco; GRANT USAGE ON SCHEMA; GRANT SELECT ON ALL TABLES; e ALTER DEFAULT PRIVILEGES … GRANT SELECT para as futuras. Depois GRANT leitura TO usuario. O erro clássico: ALTER DEFAULT PRIVILEGES só vale para objetos criados pela role que executou (ou pela indicada em FOR ROLE). Se outra role cria a tabela, o BI não enxerga. Alternativa pronta: pg_read_all_data.",
+   "resp": "CREATE ROLE leitura NOLOGIN; GRANT CONNECT no banco; GRANT USAGE ON SCHEMA; GRANT SELECT ON ALL TABLES; e ALTER DEFAULT PRIVILEGES … GRANT SELECT para as futuras. Depois GRANT leitura TO usuario. O erro clássico: ALTER DEFAULT PRIVILEGES só vale para objetos criados pela role que executou (ou pela indicada em FOR ROLE). Se outra role cria a tabela, o BI não enxerga. Alternativa pronta: pg_read_all_data, que cobre as futuras mas lê <b>todos<\/b> os schemas, mais do que o caso pede.",
    "teoria": [
     "**Role é usuário e grupo.** Padrão recomendado: roles de função sem login (leitura, escrita, dono) e roles de pessoa ou aplicação com login, que as herdam.",
     "**Camadas:** pg_hba.conf (de onde e como entra) → CONNECT no banco → USAGE no schema → privilégio no objeto → RLS na linha. Erro de permissão se investiga nessa ordem.",
@@ -2442,9 +4413,9 @@ const CURSO={
    "resp": "1) Precisa de superusuário, extensão própria ou acesso ao sistema? → EC2. 2) Quantas réplicas de leitura e que atraso tolera? Muitas e baixo → Aurora. 3) Como é o I/O? Intenso → Aurora I/O-Optimized ou RDS com disco provisionado; compare a conta. 4) RTO de troca? Dezenas de segundos → Aurora ou Multi-AZ cluster. 5) Quem opera? Time pequeno → gerenciado. Carga comum e previsível: RDS costuma ser o mais simples e barato.",
    "teoria": [
     "**Conexões.** O ponto ótimo de sessões ativas fica perto de poucas vezes o número de CPUs. Acima disso, fila no pooler é melhor do que fila no banco.",
-    "**PgBouncer:** modo sessão (compatível, pouco ganho), transação (o usual) e statement. Em modo transação, SET de sessão, LISTEN e advisory lock de sessão não funcionam; prepared statements, só do PgBouncer 1.21 em diante.",
+    "**PgBouncer:** modo sessão (compatível, pouco ganho), transação (o usual) e statement. Em modo transação, LISTEN e advisory lock de sessão não funcionam; SET de sessão também não é confiável (as versões recentes acompanham só os parâmetros que o servidor informa ao cliente); prepared statements, só do PgBouncer 1.21 em diante.",
     "**RDS:** Postgres comum em EBS. **Aurora:** compute separado, armazenamento distribuído em 6 cópias e 3 zonas; o banco manda só WAL. **Cloud SQL:** parecido com RDS. **AlloyDB:** ideia próxima à do Aurora, com motor colunar. **Azure Flexible Server:** Postgres comum com standby por zona.",
-    "**Aurora muda a intuição:** sem checkpoint, shared_buffers em 75%, réplica no mesmo volume, clone quase instantâneo e cobrança por I/O na configuração padrão.",
+    "**Aurora muda a intuição:** sem checkpoint, shared_buffers entre 50% e 75%, réplica no mesmo volume, clone quase instantâneo e cobrança por I/O na configuração padrão.",
     "**O que continua seu em qualquer nuvem:** modelo, índices, queries, vacuum, conexões, versão, custo e teste de restauração.",
     "**Os 8 alarmes:** idade de xid, transação mais longa, slot inativo, atraso de réplica, disco livre, conexões, falha de arquivamento ou backup e tempo das queries principais.",
     "**Novidades do 19 (nov/2026):** REPACK CONCURRENTLY, vacuum paralelo de índices no autovacuum, pg_plan_advice, WAIT FOR LSN, pg_stat_lock. Os provedores levam meses para oferecer."
@@ -3207,6 +5178,38 @@ function rodada(it,fim,op={}){const box=h('div',{cls:'st rod'});let i=0,certas=0
   mostra();return box}
 /* ---------- telas ---------- */
 const mapa=()=>{const n=prox()?.id, nm=['Por dentro do servidor','Performance','SQL e modelagem','Operação e nuvem'];return h('div',{cls:'pg'},[1,2,3,4].map(s=>h('div',{cls:'pgx'},h('b',null,'Semana '+s),h('small',null,nm[s-1]),A.filter(a=>a.s===s).map(a=>h('a',{href:'#aula-'+a.id,cls:'tp'+(feita(a.id)?' ok':a.id===n?' now':'')},h('span',null,a.id),h('span',null,a.t))))))};
+/* ---------- diagrama da arquitetura ---------- */
+const NS='http://www.w3.org/2000/svg', M=CURSO.mapa, estreita=matchMedia('(max-width:760px)');
+const sv_=(t,a,...k)=>{const e=document.createElementNS(NS,t);for(const x in a)if(a[x]!=null)e.setAttribute(x,a[x]);k.flat().forEach(c=>c!=null&&e.append(c));return e};
+const quebra=(t,n)=>{const l=[''];t.split(' ').forEach(w=>{const c=l[l.length-1];if(c&&(c+' '+w).length>n)l.push(w);else l[l.length-1]=c?c+' '+w:w});return l};
+let mid=0;
+function mapaEl(ini,op={}){let cam=ini||null,passo=null,no=null;const raiz=h('div',{cls:'mapa'}),fig=h('figure',{style:'margin:0'}),pn=h('div',{cls:'pn','aria-live':'polite'}),lista=h('div'),esc=h('div',{cls:'esc',role:'group','aria-label':'Caminhos'});const id='mp'+(++mid);
+  const desenha=()=>{const cel=estreita.matches,k=cel?'m':'d',W=cel?360:1080,H=cel?940:732,fs=cel?12.5:14.5;raiz.classList.toggle('cam',!!cam);
+    const P=cam?M.caminhos[cam].p:[],foco=passo==null?P.map((_,i)=>i):[passo],nums={},st=new Set();foco.forEach(i=>{P[i][0].forEach(n=>(nums[n]=nums[n]||[]).push(i+1));P[i][1].forEach(s=>st.add(s))});
+    const s=sv_('svg',{viewBox:`0 0 ${W} ${H}`,role:'group','aria-label':'Arquitetura do Postgres: aplicação, processos, memória compartilhada, sistema operacional e disco'});
+    s.append(sv_('defs',{},['n','h'].map(c=>sv_('marker',{id:id+c,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:c==='h'?8:9,markerHeight:c==='h'?8:9,orient:'auto-start-reverse',markerUnits:'userSpaceOnUse'},sv_('path',{d:'M0 0 10 5 0 10z',style:`fill:var(--${c==='h'?'hot':'dim'})`})))));
+    M.grupos.forEach(([t,d,m,fim],i)=>{const [x,y,w,hh]=cel?m:d;s.append(sv_('rect',{x,y,width:w,height:hh,rx:10,class:i?'g':'g0'}),sv_('text',{x:fim&&!cel?fim:x+(cel?10:12),'text-anchor':fim&&!cel?'end':'start',y:y+(cel?17:19),class:'gt','font-size':cel?12:13.5},t))});
+    Object.entries(M.setas).forEach(([sid,[r,d,rd,m,rm]])=>{const on=st.has(sid);if(!M.base.includes(sid)&&!on)return;const pts=cel?m:d;if(!pts)return;s.append(sv_('polyline',{points:pts.map(p=>p.join()).join(' '),class:'s'+(on?' on':''),'marker-end':`url(#${id}${on?'h':'n'})`}))});
+    Object.entries(M.nos).forEach(([nid,n])=>{const [x,y,w,hh]=n[k],on=nums[nid],ls=quebra(n.n,Math.floor((w-(cel?8:12))/(fs*.52))),lh=fs*1.12;const g=sv_('g',{class:'no'+(on?' on':'')+(no===nid?' sel':''),tabindex:0,role:'button','aria-label':n.n+(on?', passo '+on.join(' e '):'')});
+      g.append(sv_('rect',{x,y,width:w,height:hh,rx:6,class:'c'}),...ls.map((l,i)=>sv_('text',{x:x+w/2,y:y+hh/2+fs*.35+(i-(ls.length-1)/2)*lh,'text-anchor':'middle','font-size':fs},l)));
+      if(on){const t=on.join(' · '),bw=Math.max(cel?17:20,t.length*(cel?6.4:7.4)+9),bh=cel?17:20;g.append(sv_('rect',{x:x+w+5-bw,y:y-(cel?8:10),width:bw,height:bh,rx:bh/2,class:'bd'}),sv_('text',{x:x+w+5-bw/2,y:y-(cel?8:10)+bh*.72,'text-anchor':'middle','font-size':cel?11.5:13,class:'bt'},t))}
+      const ab=()=>{no=no===nid?null:nid;desenha();raiz.querySelector('.sel')?.focus?.({preventScroll:true});mostra()};g.addEventListener('click',ab);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ab()}});s.append(g)});
+    Object.entries(M.setas).forEach(([sid,[r,d,rd,m,rm]])=>{const on=st.has(sid),q=cel?rm:rd;if(!r||!q||(!M.base.includes(sid)&&!on))return;s.append(sv_('text',{x:q[0],y:q[1],'text-anchor':q[2],'font-size':cel?11.5:13,class:'st'+(on?' on':''),style:'paint-order:stroke;stroke:var(--bg);stroke-width:4px'},q[3]||r))});
+    fig.textContent='';fig.append(s);
+    esc.textContent='';esc.append(...[[null,'Visão geral'],...Object.entries(M.caminhos).map(([c,v])=>[c,v.t])].map(([c,t])=>h('button',{type:'button',cls:'b','aria-pressed':cam===c?'true':'false',onclick:()=>{cam=c;passo=null;no=null;desenha()}},t)));
+    pn.textContent='';pn.classList.toggle('fx',!!no||passo!=null);if(no){const n=M.nos[no];pn.append(h('div',{cls:'row',style:'justify-content:space-between'},h('h3',null,n.n),btn('Fechar',()=>{no=null;desenha()},'g')),h('p',{html:n.o}),h('p',{cls:'dim sm'},'Veja no seu banco:'),h('div',{cls:'cmd'},h('button',{type:'button',cls:'cp',onclick:e=>copiar(n.q,e.currentTarget)},'Copiar'),h('pre',null,n.q)),op.aula===n.a?null:h('p',{cls:'sm'},h('a',{href:'#aula-'+n.a,style:'color:var(--blue)'},`Aula ${n.a}: ${A.find(a=>a.id===n.a).t}`)))}
+    else if(cam&&passo!=null)pn.append(h('p',{html:`<b>${passo+1} de ${P.length}.</b> `+P[passo][2]}),h('div',{cls:'row'},btn('Anterior',()=>{passo=passo?passo-1:null;desenha();mostra()}),passo<P.length-1?btn('Próximo passo',()=>{passo++;desenha();mostra()},'p'):btn('Ver todos juntos',()=>{passo=null;desenha()},'p')));
+    else if(cam)pn.append(h('p',null,h('b',null,M.caminhos[cam].t+'. '),M.caminhos[cam].r),h('div',null,btn('Seguir passo a passo',()=>{passo=0;desenha();mostra()},'p')));
+    else pn.append(h('p',null,'Toque em qualquer caixa para ver o que ela faz e como enxergá-la no seu banco, ou escolha um caminho acima.'));
+    lista.textContent='';if(cam)lista.append(h('ol',{cls:'psl'},P.map((x,i)=>h('li',null,h('button',{type:'button','aria-pressed':passo===i?'true':'false',onclick:()=>{passo=passo===i?null:i;no=null;desenha();mostra()}},h('i',null,String(i+1)),h('span',{html:x[2]}))))))};
+  /* leva a parte acesa do desenho para a vista, acima do painel */
+  const mostra=()=>{const el=[...fig.querySelectorAll('.no.sel,.no.on')].filter(e=>!no||e.classList.contains('sel'));if(!el.length)return;const bs=el.map(e=>e.getBoundingClientRect()),t=Math.min(...bs.map(b=>b.top)),b=Math.max(...bs.map(b=>b.bottom)),ini=estreita.matches?12:70,fim=innerHeight-pn.offsetHeight-(estreita.matches?84:28);if(t>=ini&&b<=fim)return;const alvo=b-t>fim-ini?t-ini-8:(t+b)/2-(ini+fim)/2;scrollBy({top:alvo,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+  desenha();const mud=()=>{if(raiz.isConnected)desenha();else estreita.removeEventListener('change',mud)};estreita.addEventListener('change',mud);raiz.append(esc,h('div',{cls:'mapa'},fig,pn),lista);return raiz}
+function vMapa(){pagina([h('h1',null,'Arquitetura do Postgres'),h('p',{style:'margin-top:10px'},'O servidor inteiro em um desenho: quem são os processos, o que fica em memória, o que vai para o disco e por onde cada coisa passa.')],mapaEl(null),h('p',{cls:'dim sm'},'Vale para o Postgres 18 comum (servidor próprio, RDS, Cloud SQL, Azure). No Aurora, a parte de baixo muda: não há checkpoint nem cache do sistema operacional, e o WAL vai direto para um armazenamento distribuído.'));document.querySelector('main>.wrap').classList.add('wide')}
+function vRev(){const R=CURSO.rev;pagina([h('h1',null,'Revisão do conteúdo'),h('p',{style:'margin-top:10px'},'O que foi conferido, o que estava errado e o que ainda pede cuidado. Última revisão: 29/12/2026.')],
+  h('section',{cls:'sec'},h('h2',null,'Quanto confiar em cada parte'),P('**Saídas dos laboratórios:** geradas por comandos executados em um Postgres 18.7. São a parte mais segura, e você as repete no seu.'),P('**Explicações:** as 20 aulas foram relidas uma a uma em 29/12. O que gerou dúvida foi testado no banco ou conferido na documentação. Isso reduz muito o risco, mas não garante zero erro.'),P('**Trechos "Na nuvem":** são os que mais envelhecem, e nem todos foram conferidos. Antes de decidir algo no trabalho, veja a página do seu provedor.')),
+  h('section',{cls:'sec'},h('h2',null,'Como checar qualquer afirmação'),P('Transforme a frase em previsão: "se isto é verdade, este comando vai mostrar X". Rode no laboratório. Não bateu? A frase está errada ou incompleta, e descobrir por quê vale mais do que a aula. Cada aula traz também o capítulo oficial.')),
+  h('section',{cls:'sec',style:'gap:0'},h('h2',null,`${R.corrigido.length} pontos corrigidos`),R.corrigido.map(([a,x,y,z])=>h('div',{cls:'rv'},h('a',{href:'#aula-'+a,style:'color:var(--blue);font-weight:600'},`Aula ${a}: ${A.find(q=>q.id===a).t}`),h('p',null,h('s',{html:x})),h('p',{html:'<b>Agora:</b> '+y}),h('p',{cls:'dim sm',html:'Como foi conferido: '+z})))))}
 const pagina=(hero,...k)=>{const r=document.getElementById('app');r.textContent='';r.append(h('header',{cls:'hero'},h('div',{cls:'wrap'},hero)),h('main',null,h('div',{cls:'wrap'},k)))};
 function notaTema(t){const d=S.prog.diag;return d?d.t[t]:null}
 function selo(a){const n=notaTema(a.tema);return n==null?null:n>=3?h('span',{cls:'tag k'},'você já reconhece este tema: prove escrevendo o caso e a explicação; se saírem de primeira, pule a teoria'):n<=1?h('span',{cls:'tag'},'atenção: faça completa'):null}
@@ -3214,9 +5217,10 @@ function vHoje(){const p=S.prog,a=prox(),n=Object.keys(p.ok).length,v=vencidas()
   pagina([h('h1',null,p.diag?(a?`Aula ${a.id}. ${a.t}`:'Curso completo'):'Comece pelo diagnóstico'),h('p',{style:'margin-top:10px'},p.diag?(a?`Hoje: ${a.meta}. Cerca de 30 minutos.`:'Agora mantenha a revisão em dia e faça o simulado final.'):'São 30 perguntas, uns 15 minutos. Responda sem consultar nada; "Não sei" é uma resposta útil.'),
     h('div',{cls:'row',style:'margin-top:16px'},p.diag?(a?btn(S['aula-'+a.id]?.caso?'Continuar a aula':'Abrir a aula',()=>location.hash='aula-'+a.id,'p'):btn('Fazer o simulado',()=>location.hash='provas','p')):btn('Fazer o diagnóstico',()=>location.hash='diagnostico','p')),mapa()],
    v.length?h('section',{cls:'z'},h('h2',null,'Aquecimento'),h('p',{cls:'dim'},`${Math.min(5,v.length)} perguntas de aulas passadas que estão na hora de voltar. O que você erra volta amanhã; o que acerta, cada vez mais longe.`),h('div',{id:'aq'},btn('Aquecer',()=>{const d=document.getElementById('aq');d.textContent='';d.append(rodada(v.slice(0,5).map(k=>({q:quest(k),k})),(c,t,_,b)=>{marcaDia();grava('prog');b.append(h('p',null,h('b',null,`${c} de ${t}.`),' Aquecimento feito.'))}))}))):null,
+   h('section',{cls:'z'},h('h2',null,'Arquitetura completa'),h('p',null,'Processos, memória e disco em um só desenho, com o caminho de um SELECT, de um UPDATE, do checkpoint, do VACUUM e da recuperação.'),h('div',{cls:'row'},btn('Abrir o mapa',()=>location.hash='mapa'),btn('O que foi conferido no curso',()=>location.hash='revisao','g'))),
    h('section',{cls:'sec'},h('h2',null,'A regra do curso'),P('**Escreva antes de olhar.** Cada aula abre com um caso, e a resposta só aparece depois da sua. No quiz e nas provas, as opções também só aparecem depois que você responde de cabeça. No laboratório, você prevê o resultado antes de rodar. Errar a previsão é a parte que ensina.'),P('**Sem IA até terminar a aula.** Vale a documentação oficial. Travou por 10 minutos? Escreva exatamente o que não entendeu: metade das vezes a resposta aparece ao escrever.')),
    p.diag?h('section',{cls:'sec'},h('h2',null,'Seu diagnóstico'),h('p',{cls:'dim sm'},`Feito em ${p.diag.d.split('-').reverse().join('/')}: ${p.diag.c} de 30.`),Object.keys(T).map(t=>h('div',{cls:'th'},h('span',null,T[t]),h('div',{cls:'bar'},h('i',{style:`width:${100*p.diag.t[t]/3}%`})),h('span',null,p.diag.t[t]+'/3'))),h('div',null,btn('Refazer o diagnóstico',()=>location.hash='diagnostico','g'))):null,
-   h('p',{cls:'dim sm'},`${n} de 20 aulas · ${Object.keys(p.dias).length} dias de estudo${p.ini?' · início em '+p.ini.split('-').reverse().join('/'):''} · `,h('a',{href:'#aparelhos',style:'color:var(--blue)'},FORA&&!G.id?'usar também no celular':'aparelhos e cópia do progresso')))}
+   h('p',{cls:'dim sm'},`${n} de 20 aulas · ${Object.keys(p.dias).length} dias de estudo${p.ini?' · início em '+p.ini.split('-').reverse().join('/'):''} · versão ${VERSAO} · `,h('a',{href:'#aparelhos',style:'color:var(--blue)'},FORA&&!G.id?'usar também no celular':'aparelhos e cópia do progresso')))}
 function vDiag(){pagina([h('h1',null,'Diagnóstico'),h('p',{style:'margin-top:10px'},'30 perguntas, 3 de cada tema. Sem consulta e sem chute: se não sabe, diga que não sabe. As respostas certas aparecem só no fim.')],
   rodada(mix(CURSO.diag).map(q=>({q:q.slice(1),t:q[0],qq:q})),(c,t,res,b)=>{const tt={};Object.keys(T).forEach(x=>tt[x]=0);res.forEach(([x,ok])=>{if(ok)tt[x]++});S.prog.diag={d:hoje(),c,t:tt};marcaDia();grava('prog');
     const fr=Object.keys(T).filter(x=>tt[x]<=1);b.append(h('h2',null,`${c} de ${t}`),h('p',null,fr.length?'Mais atenção em: '+fr.map(x=>T[x]).join(', ')+'.':'Você reconhece bem as respostas em todos os temas. Agora falta o mais difícil: chegar nelas sem opções na tela. É isso que as aulas treinam.'),...Object.keys(T).map(x=>h('div',{cls:'th'},h('span',null,T[x]),h('div',{cls:'bar'},h('i',{style:`width:${100*tt[x]/3}%`})),h('span',null,tt[x]+'/3'))),h('div',{cls:'row'},btn('Ir para a primeira aula',()=>location.hash='aula-'+(prox()?.id||1),'p')),h('details',null,h('summary',{style:'cursor:pointer;padding:10px 0'},'Ver o gabarito comentado'),h('div',{cls:'st'},CURSO.diag.map(q=>h('div',null,h('p',{style:'font-weight:500',html:q[1]}),h('p',{html:q[2][q[3]]+'. <span class="dim">'+(q[4]||'')+'</span>'}))))))},{naosei:true,cego:true}))}
@@ -3241,9 +5245,11 @@ function vAula(id){const a=A.find(x=>x.id===id);if(!a){location.hash='curso';ret
   qz.append(h('div',{cls:'row'},btn('Começar o quiz',novo,'p'),feita(id)?h('span',{cls:'tag k'},'concluída em '+S.prog.ok[id].split('-').reverse().join('/')):h('span',{cls:'dim sm'},'5 perguntas; 4 certas concluem a aula')));
   const sec=(t,m,...c)=>h('section',{cls:'sec stp'},h('h2',null,t,h('small',null,m)),c), i=A.indexOf(a);
   pagina([h('p',{cls:'sm'},`Semana ${a.s}, aula ${a.id} de 20`),h('h1',{style:'margin-top:6px'},a.t),h('p',{style:'margin-top:10px'},`Ao final você vai ${a.meta}.`)],
-   selo(a),sec('Pense primeiro','5 min',cz),sec('O essencial','8 min',a.teoria.map(t=>P(t))),
+   selo(a),sec('Pense primeiro','5 min',cz),CURSO.mapa.aulas[id]?sec('Onde isso acontece','no mapa da arquitetura',mapaEl(CURSO.mapa.aulas[id],{aula:id})):null,
+   sec('O essencial','8 min',h('div',{cls:'teo'},a.teoria.map(t=>{const m=/^\*\*(.+?)\*\*\s*/.exec(t);return m&&t.length-m[0].length>40&&/[.:?]$/.test(m[1])?h('div',null,h('h3',null,m[1].replace(/[.:]$/,'')),P(t.slice(m[0].length))):P(t)}))),
    sec('Laboratório','10 min',h('p',{cls:'dim sm'},'Rode no seu Postgres de treino, na ordem. ',h('a',{href:'#lab',style:'color:var(--blue)'},'Ainda não montei o laboratório')),lab,lim?h('div',{cls:'lb'},h('p',{style:'font-weight:500'},'Limpeza'),a.fecha?h('p',{html:`Nas outras sessões: <code>${a.fecha}</code>`}):null,(a.limpa||a.limpaSh)?h('div',{cls:'cmd'},h('span',{cls:'ses',style:'color:#9fc3da'},a.limpaSh?'terminal':'psql'),h('button',{type:'button',cls:'cp',onclick:e=>copiar(a.limpa||a.limpaSh,e.currentTarget)},'Copiar'),h('pre',null,a.limpa||a.limpaSh)):null):null),
    h('div',{cls:'z'},h('h3',null,'Cuidado'),P(a.cuidado),h('h3',null,'Na nuvem'),P(a.nuvem)),
+   h('section',{cls:'sec',style:'gap:6px'},h('h3',null,'Confira na fonte'),h('p',null,CURSO.rev.fontes[id].map((f,i)=>[i?' · ':'',h('a',{href:`https://www.postgresql.org/docs/18/${f}.html`,target:'_blank',rel:'noopener noreferrer',style:'color:var(--blue)'},CURSO.rev.nomes[f])]),' (documentação oficial, em inglês)'),CURSO.rev.corrigido.some(c=>c[0]===id)?h('p',{cls:'sm'},h('a',{href:'#revisao',style:'color:var(--blue)'},'Esta aula foi corrigida em 29/12: veja o que mudou')):null),
    sec('Explique com as suas palavras','4 min',fz),sec('Quiz','3 min',qz),
    h('div',{cls:'row',style:'justify-content:space-between'},i?btn('‹ '+A[i-1].t,()=>location.hash='aula-'+A[i-1].id,'g'):h('span'),i<19?btn(A[i+1].t+' ›',()=>location.hash='aula-'+A[i+1].id,'g'):null))}
 function vProvas(){const area=h('div',{cls:'st'}),nm=['Por dentro do servidor','Performance','SQL e modelagem','Operação e nuvem'];
@@ -3276,10 +5282,15 @@ function vCad(){const tx=()=>A.filter(a=>S['aula-'+a.id]&&(S['aula-'+a.id].caso|
   pagina([h('h1',null,'Caderno'),h('p',{style:'margin-top:10px'},'Tudo o que você escreveu, em um lugar só. Serve de roteiro para dar aula e de treino para entrevista.')],
    c.length?h('div',null,btn('Copiar tudo em Markdown',e=>copiar(tx(),e.currentTarget))):h('p',null,'Ainda vazio. Ele se enche quando você escreve o primeiro caso, na aula 1.'),
    c.map(a=>{const E=S['aula-'+a.id];return h('section',{cls:'sec stp'},h('h2',null,`${a.id}. ${a.t}`),E.caso?[h('p',{cls:'dim sm',html:a.caso}),h('p',{style:'white-space:pre-wrap'},E.caso)]:null,E.fala?[h('p',{cls:'dim sm',html:a.fala.q}),h('p',{style:'white-space:pre-wrap'},E.fala)]:null,h('div',null,btn('Abrir a aula',()=>location.hash='aula-'+a.id,'g')))}))}
+/* versão nova no GitHub: avisa e recarrega sem a cópia antiga do navegador. Subir o número a cada entrega. */
+const VERSAO=6;let viu=0;
+async function versaoNova(){if(!FORA||!/^http/.test(location.protocol)||document.getElementById('nv')||Date.now()-viu<60000)return;viu=Date.now();
+  try{const t=await(await fetch(location.pathname+'?nc='+viu,{cache:'no-store'})).text(),m=/const VERSAO=(\d+)/.exec(t);if(!m||+m[1]<=VERSAO)return;
+    document.body.append(h('div',{id:'nv',role:'status'},h('span',null,'Versão nova do curso disponível.'),btn('Atualizar',()=>location.replace(location.pathname+'?v='+m[1]+location.hash),'p')))}catch{}}
 let ult='';
-function rota(){const r=location.hash.slice(1)||'hoje',m=/^aula-(\d+)$/.exec(r);({hoje:vHoje,diagnostico:vDiag,curso:vCurso,provas:vProvas,lab:vLab,caderno:vCad,aparelhos:vApar}[r]||(m?()=>vAula(m[1]):vHoje))();
-  document.querySelectorAll('nav a').forEach(a=>{const at=a.hash==='#'+(m?'curso':r==='diagnostico'||r==='aparelhos'?'hoje':r);at?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});if(ult!==r)scrollTo(0,0);ult=r}
-addEventListener('hashchange',rota);addEventListener('visibilitychange',()=>{if(document.hidden||FORA)envia()});rota();nuvem();
+function rota(){const r=location.hash.slice(1)||'hoje',m=/^aula-(\d+)$/.exec(r);({hoje:vHoje,diagnostico:vDiag,curso:vCurso,provas:vProvas,lab:vLab,caderno:vCad,aparelhos:vApar,mapa:vMapa,revisao:vRev}[r]||(m?()=>vAula(m[1]):vHoje))();
+  document.querySelectorAll('nav a').forEach(a=>{const at=a.hash==='#'+(m?'curso':r==='diagnostico'||r==='aparelhos'||r==='revisao'?'hoje':r);at?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});if(ult!==r)scrollTo(0,0);ult=r}
+addEventListener('hashchange',rota);addEventListener('visibilitychange',()=>{if(!document.hidden)versaoNova();if(document.hidden||FORA)envia()});rota();nuvem();versaoNova();
 }
 </script>
 </body></html>
