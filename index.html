@@ -46,7 +46,10 @@ nav .sv{flex:none;margin-left:auto;align-self:center;font-size:13px;opacity:.85;
 @media(max-width:700px){.pn.fx{bottom:calc(66px + env(safe-area-inset-bottom,0px));max-height:40vh}.esc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px)}.esc .b{flex:none}}
 .psl{counter-reset:p;list-style:none;margin:0;padding:0;display:grid;gap:2px}.psl button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:30px 1fr;gap:12px;padding:10px 6px;border-radius:8px;width:100%}.psl button:hover{background:var(--zone)}.psl button:focus-visible{outline:3px solid var(--hotf)}.psl button[aria-pressed=true]{background:var(--zone)}
 .psl i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:600;font-size:14px}.psl button[aria-pressed=true] i{background:var(--hotf);color:#2b0f05}
-.teo{display:grid;gap:18px}.teo h3{font-size:19px;color:var(--blue);margin-bottom:4px}.teo p{font-size:17px;line-height:1.65}
+.teo{display:grid;gap:18px}.teo h3{font-size:19px;color:var(--blue);margin-bottom:4px}.teo{gap:34px}.tx{scroll-margin-top:72px}.tx p,.tx li{font-size:17px;line-height:1.65;max-width:70ch}.tx>div,div.tx:not([id]){display:grid;gap:12px}.tx ul,.tx ol{margin:0;padding-left:24px;display:grid;gap:6px}.tx blockquote{margin:0;padding:12px 16px;background:var(--zone);border-radius:8px;font-size:17px;max-width:70ch}
+.tx pre{font-size:14px}.tb{overflow-x:auto}.tx table{font-size:15.5px;line-height:1.5}.tx th{font-weight:600;border-bottom:2px solid var(--line)}.tx td,.tx th{vertical-align:top;padding:9px 12px 9px 0}.tx td:first-child{min-width:110px}
+.sum{background:var(--zone)!important;color:var(--ink)!important;position:static!important;border:0!important;padding:14px 18px!important;border-radius:10px}.sum ol{margin:4px 0 0;padding-left:22px}.sum button{all:unset;cursor:pointer;color:var(--blue);padding:5px 0;display:inline-block}.sum button:hover{text-decoration:underline}.sum button:focus-visible{outline:3px solid var(--hotf)}
+.tr{margin-top:10px;background:var(--zone);border-radius:8px;padding:4px 16px}.tr summary{cursor:pointer;padding:10px 0;color:var(--blue)}.tr[open]{padding-bottom:16px}.tr .tx{color:var(--ink)}
 .wide{max-width:1240px}.rv{display:grid;gap:6px;padding:16px 0;border-bottom:1px solid var(--line)}.rv s{color:var(--dim)}
 .hero{background:var(--field);color:#fff;padding-block:calc(clamp(24px,4vw,44px) + env(safe-area-inset-top,0px)) clamp(24px,4vw,44px)}.hero p{opacity:.92}
 .pg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
@@ -79,6 +82,104 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px 6px;
 {const u=location.href.split(/[?#]/)[0].replace(/index\.html$/,''),l=document.createElement('link');l.rel='manifest';l.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify({id:u,name:'Curso de Postgres',short_name:'Postgres',start_url:u,scope:u,display:'standalone',background_color:'#1b4a6b',theme_color:'#1b4a6b',icons:[{src:"data:image/png;base64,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",sizes:'192x192',type:'image/png'},{src:"data:image/png;base64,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",sizes:'512x512',type:'image/png'}]}));if(/^http/.test(u))document.head.append(l)}
 // Conteúdo do curso. As saídas dos laboratórios foram geradas em um PostgreSQL 18.7 com os dados de sql/01_dados.sql
 const CURSO={
+ "ondeP": {
+  "0.2": [
+   "3",
+   2
+  ],
+  "0.1": [
+   "3",
+   6
+  ],
+  "0.3": [
+   "4",
+   5
+  ],
+  "0.4": [
+   "5",
+   1
+  ],
+  "0.5": [
+   "5",
+   5
+  ],
+  "0.0": [
+   "6",
+   4
+  ],
+  "1.0": [
+   "7",
+   3
+  ],
+  "1.3": [
+   "7",
+   4
+  ],
+  "1.5": [
+   "7",
+   7
+  ],
+  "1.1": [
+   "8",
+   2
+  ],
+  "1.2": [
+   "9",
+   3
+  ],
+  "1.4": [
+   "10",
+   3
+  ],
+  "2.0": [
+   "11",
+   5
+  ],
+  "2.2": [
+   "13",
+   4
+  ],
+  "2.1": [
+   "14",
+   2
+  ],
+  "2.4": [
+   "14",
+   4
+  ],
+  "2.3": [
+   "15",
+   2
+  ],
+  "2.5": [
+   "15",
+   6
+  ],
+  "3.5": [
+   "17",
+   0
+  ],
+  "3.2": [
+   "17",
+   6
+  ],
+  "3.3": [
+   "18",
+   5
+  ],
+  "3.0": [
+   "18",
+   6
+  ],
+  "3.1": [
+   "19",
+   1
+  ],
+  "3.4": [
+   "20",
+   3
+  ]
+ },
  "mapa": {
   "grupos": [
    [
@@ -2057,11 +2158,38 @@ const CURSO={
    "caso": "Um colega roda <code>SELECT * FROM sessao WHERE id = 10<\/code>. Na primeira vez leva 4 ms, na segunda 0,1 ms. Sem consultar nada: descreva o caminho da query dentro do servidor e explique a diferença de tempo.",
    "resp": "O postmaster já tinha criado um processo (backend) para aquela conexão. O backend faz parse, análise, reescrita (views e regras), planejamento e execução. O executor pede páginas de 8 kB ao buffer manager: se a página está em shared_buffers é um <i>hit<\/i>; se não está, ele pede ao sistema operacional, que pode ter no cache dele ou ir ao disco. A segunda execução achou as páginas do índice e da tabela já em memória.",
    "teoria": [
-    "**Um processo por conexão.** O postmaster aceita a conexão e cria um backend. Por isso conexão é cara (memória e troca de contexto) e por isso existe pooler. Memória privada do backend: <code>work_mem<\/code>, cache de catálogo, planos preparados. Memória de todos: <code>shared_buffers<\/code>, buffers de WAL, tabela de locks.",
-    "**Tudo é página de 8 kB.** Tabela (heap) e índice são arquivos divididos em páginas. A linha é uma tupla dentro da página, localizada pelo <code>ctid<\/code> (página, posição). Quem escreve muda a página em memória e marca como suja; background writer e checkpointer levam ao disco depois.",
-    "**Etapas da query:** parse → análise → reescrita → plano → execução. Ler o plano é ler a decisão da quarta etapa.",
-    "**Dois caches.** O Postgres usa o cache do sistema operacional além do dele. \"read\" no EXPLAIN quer dizer \"não estava em shared_buffers\", e não \"foi ao disco\". <code>effective_cache_size<\/code> não reserva memória: só conta ao planejador quanto cache existe somando os dois.",
-    "**Linha grande** vai para o TOAST: quando a <b>linha<\/b> passa de cerca de 2 kB, os maiores valores dela são comprimidos ou guardados fora da página. Três colunas de 900 bytes já bastam. É por isso que <code>SELECT *<\/code> com jsonb grande custa mais do que parece."
+    {
+     "t": "O servidor é um conjunto de processos",
+     "h": "<p>Quando o Postgres está ligado, existe um processo pai, o <b>postmaster<\/b>. Ele fica ouvindo a porta (5432, por padrão) e não executa nenhuma query. Quando você conecta, ele cria um processo novo só para você: o <b>backend<\/b>. Todos os comandos daquela conexão são executados por esse backend, um de cada vez, até você desconectar.<\/p><p>Isso explica por que conexão é cara. Mil conexões são mil processos no sistema operacional. Cada um ocupa alguns megabytes só para existir, guarda a própria cópia do catálogo que já consultou e disputa CPU com os outros. Um servidor de 8 CPUs só executa 8 coisas ao mesmo tempo; com mil processos ativos, boa parte do tempo vai embora trocando de um para outro.<\/p><p>É para isso que serve um <b>pooler<\/b> (PgBouncer, RDS Proxy): a aplicação abre mil conexões com o pooler, e ele mantém só algumas dezenas com o banco, emprestando uma a cada transação.<\/p><p>Além dos backends há os processos de apoio, que trabalham para todos: checkpointer e background writer (gravam páginas alteradas), walwriter (grava o WAL), autovacuum (limpa versões antigas) e, no 18, os I/O workers (fazem leituras adiantadas).<\/p>"
+    },
+    {
+     "t": "Tudo é guardado em páginas de 8 kB",
+     "h": "<p>Uma tabela é um arquivo dividido em blocos de 8 kB, chamados <b>páginas<\/b>. O Postgres nunca lê \"uma linha\" do disco: lê a página inteira em que ela está. O mesmo vale para índices.<\/p><p>Na nossa tabela <code>sessao<\/code>, cada linha ocupa 76 bytes, então cabem cerca de 97 por página. Um milhão de linhas dá 10.309 páginas, ou 81 MB. A conta que você vai usar o tempo todo é:<\/p><pre>tamanho ÷ 8 kB = número de páginas\n800 MB ÷ 8 kB ≈ 100 mil páginas<\/pre><p>Por que isso importa: o custo de uma query é, em grande parte, quantas páginas ela precisa tocar. Ler 1 linha ou as 97 de uma mesma página custa quase igual. Ler 97 linhas espalhadas em 97 páginas custa muito mais.<\/p>"
+    },
+    {
+     "t": "ctid: o endereço da linha",
+     "h": "<p>Cada versão de linha (o nome técnico é <b>tupla<\/b>) tem um endereço físico, o <code>ctid<\/code>, no formato (página, posição). A sessão de id 10 está em <code>(0,10)<\/code>: página 0, décima posição. É esse endereço que os índices guardam: a chave e o ctid de onde a linha mora.<\/p><p>O ctid não serve como identificador para a sua aplicação, porque ele muda. Quando você atualiza a linha, o Postgres grava uma versão nova em outra posição, com outro ctid (é o assunto da aula 2). Um VACUUM FULL também muda todos.<\/p>"
+    },
+    {
+     "t": "As cinco etapas de uma query",
+     "h": "<p>Todo comando passa por cinco etapas dentro do backend, nesta ordem:<\/p><div class=\"tb\"><table><thead><tr><th>Etapa<\/th><th>O que faz<\/th><th>Exemplo<\/th><\/tr><\/thead><tbody><tr><td>Parse<\/td><td>Confere se o texto é SQL válido<\/td><td><code>SELEC 1<\/code> para aqui: \"syntax error\"<\/td><\/tr><tr><td>Análise<\/td><td>Procura tabelas, colunas e tipos no catálogo<\/td><td><code>SELECT * FROM xyz<\/code> para aqui: \"relation does not exist\"<\/td><\/tr><tr><td>Reescrita<\/td><td>Troca cada view pela definição dela<\/td><td>veja abaixo<\/td><\/tr><tr><td>Planejamento<\/td><td>Compara caminhos e escolhe o mais barato<\/td><td>é o que o EXPLAIN mostra<\/td><\/tr><tr><td>Execução<\/td><td>Roda o plano e devolve as linhas<\/td><td>é o que o EXPLAIN ANALYZE mede<\/td><\/tr><\/tbody><\/table><\/div><p>A <b>reescrita<\/b> é a menos conhecida. Uma view não guarda dados: é uma query salva. Se você cria a view <code>caras<\/code> como \"sessões com valor acima de 100\" e pede <code>SELECT * FROM caras WHERE id = 10<\/code>, o planejador nunca vê a view. O que chega a ele é a tabela, com as duas condições juntas:<\/p><pre>Index Scan using sessao_pkey on sessao\n  Index Cond: (id = 10)\n  Filter: (valor > 100)<\/pre><p>Por isso uma view simples não deixa a query mais lenta: ela some antes do planejamento.<\/p>"
+    },
+    {
+     "t": "Do índice até a linha",
+     "h": "<p>A chave primária de <code>sessao<\/code> é um índice em árvore. Cada página do índice guarda por volta de 364 entradas. No topo há uma página só (a <b>raiz<\/b>), que aponta para páginas <b>intermediárias<\/b>, que apontam para as <b>folhas<\/b>, onde estão as chaves e os ctids.<\/p><p>Com 1 milhão de linhas são necessárias 2.745 páginas entre folhas e demais. Uma raiz só não consegue apontar para tantas folhas, então a árvore tem três níveis. Achar uma linha custa 3 páginas de índice mais 1 da tabela: 4 no total. Cada nível multiplica o alcance por centenas, então a árvore cresce muito devagar: em bilhões de linhas são 4 ou 5 níveis. É por isso que busca por chave continua rápida em tabela enorme.<\/p>"
+    },
+    {
+     "t": "Hit, read e os dois caches",
+     "h": "<p>O Postgres reserva uma área de memória para guardar páginas já lidas: <code>shared_buffers<\/code>. Ela é de todos os backends. Quando o executor precisa de uma página:<\/p><ol start=\"1\"><li>Se está em <code>shared_buffers<\/code>, usa direto. No EXPLAIN aparece como <b>shared hit<\/b>.<\/li><li>Se não está, pede ao sistema operacional. Aparece como <b>shared read<\/b>.<\/li><\/ol><p>O detalhe que confunde muita gente: \"read\" <b>não quer dizer que foi ao disco<\/b>. O Linux tem o cache de arquivos dele, na memória que sobra. O Postgres pede a página, e o Linux pode entregá-la da memória, em microssegundos, ou buscá-la no disco. O Postgres não sabe qual dos dois aconteceu; só sabe que não estava com ele. Uma pista é o tempo: se <code>I/O Timings<\/code> mostra poucos microssegundos por página, veio da memória do Linux.<\/p><p>Quem altera dados também trabalha em <code>shared_buffers<\/code>: muda a página em memória e a marca como <b>suja<\/b>, ou seja, diferente do que está no disco. O checkpointer e o background writer gravam essas páginas depois.<\/p>"
+    },
+    {
+     "t": "shared_buffers não é effective_cache_size",
+     "h": "<p>Os dois nomes parecem irmãos, mas fazem coisas diferentes:<\/p><ul><li><code>shared_buffers<\/code> <b>reserva<\/b> memória de verdade quando o servidor liga. O ponto de partida comum é 25% da RAM, e não mais, porque o cache do Linux também trabalha a seu favor.<\/li><li><code>effective_cache_size<\/code> <b>não reserva nada<\/b>. É um número que você informa ao planejador: \"somando o meu cache e o do Linux, conte com uns tantos GB\". Com um número alto, ele acredita que as páginas do índice já estarão em memória e escolhe índices com mais facilidade. Aumentar esse valor não gasta 1 byte.<\/li><\/ul><p>E há a memória privada de cada backend, da qual a principal é <code>work_mem<\/code>, usada para ordenar e montar hash. Essa se multiplica pelo número de conexões (aula 9).<\/p>"
+    },
+    {
+     "t": "Linhas grandes: TOAST",
+     "h": "<p>Uma linha precisa caber numa página. Quando ela passa de cerca de 2 kB, o Postgres comprime os maiores valores e, se não bastar, guarda-os numa tabela auxiliar chamada <b>TOAST<\/b>, deixando na linha só um ponteiro. O que conta é a linha inteira: três textos de 900 bytes já disparam isso.<\/p><p>A consequência prática: <code>SELECT *<\/code> numa tabela com um jsonb grande obriga o banco a buscar e descomprimir esse valor em cada linha. Se você só precisa de <code>id<\/code> e <code>data<\/code>, peça só <code>id<\/code> e <code>data<\/code>: o TOAST nem é tocado.<\/p>"
+    }
    ],
    "lab": [
     {
@@ -2168,6 +2296,13 @@ const CURSO={
      0,
      "O rewriter aplica regras, e uma view é uma regra."
     ]
+   ],
+   "onde": [
+    5,
+    6,
+    2,
+    1,
+    3
    ]
   },
   {
@@ -2179,11 +2314,34 @@ const CURSO={
    "caso": "Um UPDATE em uma coluna de 1 milhão de linhas termina. Sem VACUUM, o que aconteceu com o tamanho da tabela e por quê? E o que uma transação aberta antes do UPDATE enxerga?",
    "resp": "A tabela praticamente dobrou. UPDATE no Postgres grava uma versão nova da linha e marca a antiga com xmax; a antiga só some com VACUUM. A transação que já tinha snapshot continua enxergando as versões antigas, sem bloquear quem escreveu.",
    "teoria": [
-    "**Toda linha tem xmin e xmax.** xmin é a transação que criou a versão; xmax, a que apagou, substituiu ou travou. Ler é comparar esses números com o seu snapshot.",
-    "**INSERT** grava versão nova. **DELETE** só preenche xmax. **UPDATE** é os dois juntos: versão nova mais xmax na antiga. Daí vem o lema: leitura não bloqueia escrita e escrita não bloqueia leitura.",
-    "**Snapshot** é a lista de quais transações já tinham terminado. Em READ COMMITTED há um snapshot por comando; em REPEATABLE READ, um para a transação toda.",
-    "**HOT update.** Se nenhuma coluna indexada mudou e a nova versão coube na mesma página, os índices não precisam de entrada nova. É muito mais barato. <code>fillfactor<\/code> menor deixa espaço para isso. Índice demais mata o HOT.",
-    "**O preço:** versões mortas ocupam espaço e precisam ser limpas. Uma transação aberta que ainda tem snapshot, ou que já escreveu algo, impede a limpeza em todas as tabelas do mesmo banco, porque alguém ainda poderia precisar daquelas versões."
+    {
+     "t": "O problema que o MVCC resolve",
+     "h": "<p>Imagine um relatório lendo a tabela de pagamentos por 10 minutos enquanto a aplicação grava. O que o relatório deve ver? Se ele travasse a tabela, a aplicação pararia. Se lesse os dados mudando no meio, a soma sairia errada.<\/p><p>A saída do Postgres é guardar <b>mais de uma versão da mesma linha<\/b>. O relatório enxerga as versões que valiam quando ele começou; a aplicação cria versões novas ao lado. Ninguém espera ninguém. Esse modelo se chama MVCC, controle de concorrência por múltiplas versões, e resume-se em: leitura não bloqueia escrita, e escrita não bloqueia leitura.<\/p>"
+    },
+    {
+     "t": "xmin e xmax: a certidão de cada versão",
+     "h": "<p>Cada transação que escreve recebe um número crescente, o <b>xid<\/b>. Toda versão de linha carrega dois desses números, em colunas escondidas que você pode consultar:<\/p><ul><li><code>xmin<\/code>: a transação que <b>criou<\/b> esta versão.<\/li><li><code>xmax<\/code>: a transação que a <b>apagou ou substituiu<\/b>. Vale 0 enquanto ninguém mexeu.<\/li><\/ul><pre>SELECT ctid, xmin, xmax, * FROM v;\n ctid  | xmin | xmax | id | x\n (0,1) |  811 |    0 |  1 | 10<\/pre><p>Cuidado com a leitura apressada: xmax preenchido <b>não garante<\/b> que a linha foi apagada. Ele também fica preenchido em dois outros casos. Se alguém travou a linha com <code>SELECT … FOR UPDATE<\/code>, o lock é anotado ali. E se a transação que apagou deu ROLLBACK, o número continua escrito, mas não vale nada. Por isso o Postgres sempre confere o que aconteceu com aquela transação antes de decidir.<\/p>"
+    },
+    {
+     "t": "O que cada comando faz com as versões",
+     "h": "<ul><li><b>INSERT<\/b> grava uma versão com o seu xid em xmin.<\/li><li><b>DELETE<\/b> não apaga nada: só escreve o seu xid em xmax. A linha continua no arquivo.<\/li><li><b>UPDATE<\/b> faz as duas coisas: grava uma versão nova e preenche o xmax da antiga.<\/li><\/ul><p>O UPDATE gera versão nova <b>mesmo quando o valor não muda<\/b>. O Postgres não compara o antigo com o novo. Rodei <code>UPDATE v SET x = x WHERE id = 1<\/code> e o ctid passou de <code>(0,1)<\/code> para <code>(0,3)<\/code>: outra cópia da mesma linha. É por isso que uma aplicação que salva o registro inteiro a cada clique, sem mudança nenhuma, faz a tabela inchar. A proteção é <code>UPDATE … WHERE x IS DISTINCT FROM novo_valor<\/code>.<\/p><p>E é por isso que atualizar todas as linhas de uma tabela praticamente dobra o tamanho dela: para cada linha há a versão nova e a antiga, até o VACUUM passar.<\/p>"
+    },
+    {
+     "t": "Snapshot: a foto que decide o que você vê",
+     "h": "<p>Para saber quais versões valem para você, o Postgres tira um <b>snapshot<\/b>: uma lista de quais transações já tinham terminado naquele instante. A regra, simplificada, é: você enxerga a versão se quem a criou já tinha confirmado na hora da foto e quem a apagou ainda não.<\/p><p>A diferença entre os níveis de isolamento é <b>quando a foto é tirada<\/b>:<\/p><div class=\"tb\"><table><thead><tr><th>Nível<\/th><th>Quando tira a foto<\/th><th>Efeito<\/th><\/tr><\/thead><tbody><tr><td>READ COMMITTED (padrão)<\/td><td>a cada comando<\/td><td>dois SELECTs iguais na mesma transação podem dar resultados diferentes, se alguém confirmou algo entre eles<\/td><\/tr><tr><td>REPEATABLE READ<\/td><td>uma vez, no primeiro comando<\/td><td>a transação inteira vê o mesmo retrato<\/td><\/tr><\/tbody><\/table><\/div><p>É por isso que <code>pg_dump<\/code> usa REPEATABLE READ: o backup leva horas, e todas as tabelas precisam ser do mesmo instante.<\/p>"
+    },
+    {
+     "t": "Por que o ROLLBACK é instantâneo",
+     "h": "<p>Em outros bancos, desfazer um UPDATE grande pode demorar tanto quanto fazê-lo, porque é preciso repor os valores antigos. No Postgres, os antigos nunca saíram do lugar. Desfazer é só anotar \"esta transação abortou\" no registro de status. A partir daí, as versões que ela criou são ignoradas por todos.<\/p><p>Medi aqui: um UPDATE em 1 milhão de linhas levou 1,1 segundo; o ROLLBACK, 0,3 milissegundo. Mas olhe o preço: a tabela terminou com 69 MB, o dobro do original. As versões abortadas são lixo que o VACUUM ainda precisa recolher. <b>Instantâneo, mas não de graça.<\/b><\/p>"
+    },
+    {
+     "t": "HOT: o UPDATE barato",
+     "h": "<p>Um UPDATE normal cria uma versão em outro endereço, então cada índice da tabela precisa ganhar uma entrada apontando para o endereço novo. Com 8 índices, são 8 escritas a mais, mesmo que nenhum dos valores indexados tenha mudado.<\/p><p>O atalho se chama <b>HOT<\/b> (heap-only tuple) e acontece quando duas condições se juntam:<\/p><ol start=\"1\"><li>nenhuma coluna usada em índice mudou (índice BRIN não conta, a partir do 16);<\/li><li>a versão nova coube na <b>mesma página<\/b> da antiga.<\/li><\/ol><p>Nesse caso a versão antiga aponta para a nova dentro da própria página, e os índices ficam como estão. É mais rápido e gera menos WAL.<\/p><p>O que dá para fazer a favor: não criar índice em coluna que muda toda hora (um <code>atualizado_em<\/code> indexado mata o HOT de todos os updates) e deixar uma folga nas páginas com <code>fillfactor<\/code>. <code>ALTER TABLE vaga SET (fillfactor = 85)<\/code> manda preencher só 85% de cada página nas próximas gravações. Acompanhe a proporção em <code>n_tup_hot_upd<\/code> e <code>n_tup_upd<\/code>, em <code>pg_stat_user_tables<\/code>.<\/p>"
+    },
+    {
+     "t": "O preço: lixo, e quem impede a limpeza",
+     "h": "<p>Versões que ninguém mais pode enxergar são chamadas de <b>mortas<\/b>. Elas ocupam espaço e obrigam toda varredura a passar por cima. Quem as remove é o VACUUM, assunto da próxima aula.<\/p><p>Ele só pode remover o que é invisível para <b>todos<\/b>. Se existe uma transação aberta que ainda poderia precisar de uma versão antiga, a limpeza para nela, em todas as tabelas daquele banco. Testei cada tipo de sessão parada:<\/p><div class=\"tb\"><table><thead><tr><th>Sessão parada<\/th><th>Segura a limpeza?<\/th><\/tr><\/thead><tbody><tr><td>BEGIN e um SELECT já terminado, em READ COMMITTED<\/td><td>não: a foto é descartada no fim do comando<\/td><\/tr><tr><td>BEGIN e qualquer escrita<\/td><td>sim<\/td><\/tr><tr><td>REPEATABLE READ depois do primeiro SELECT<\/td><td>sim: a foto vale até o fim<\/td><\/tr><tr><td>Cursor aberto<\/td><td>sim<\/td><\/tr><tr><td>Qualquer um deles em outro banco do mesmo servidor<\/td><td>não, para as suas tabelas<\/td><\/tr><\/tbody><\/table><\/div>"
+    }
    ],
    "lab": [
     {
@@ -2298,6 +2456,13 @@ const CURSO={
      0,
      "SELECT FOR UPDATE também grava xmax."
     ]
+   ],
+   "onde": [
+    2,
+    5,
+    3,
+    4,
+    1
    ]
   },
   {
@@ -2309,11 +2474,34 @@ const CURSO={
    "caso": "A tabela tem 20 milhões de linhas, mas ocupa espaço de 100 milhões. O autovacuum está ligado. Liste as causas que você investigaria, em ordem, e como resolveria sem parar o sistema.",
    "resp": "1) Algo segurando a limpeza: transação longa ou idle in transaction, slot de replicação parado, prepared transaction esquecida, réplica com hot_standby_feedback. 2) Autovacuum que não dá conta: limiar alto (20% de uma tabela enorme) ou limitado por custo. 3) Uma carga que apagou muito de uma vez. Para devolver o espaço: VACUUM comum só libera para reuso; pg_repack (ou REPACK CONCURRENTLY no 19) reescreve quase sem bloqueio; VACUUM FULL bloqueia tudo.",
    "teoria": [
-    "**VACUUM** remove versões que ninguém mais enxerga, libera o espaço para reuso na própria tabela, atualiza o mapa de visibilidade (que viabiliza index-only scan) e congela linhas antigas. Em geral não devolve espaço ao disco: só corta páginas vazias no fim do arquivo.",
-    "**Quando o autovacuum dispara:** mortas > 50 + 20% da tabela. Em tabela de 500 milhões de linhas, são 100 milhões de mortas. Por isso se ajusta por tabela: <code>autovacuum_vacuum_scale_factor = 0.01<\/code>. A partir do 18 há também um teto, <code>autovacuum_vacuum_max_threshold<\/code> (100 milhões).",
-    "**Se ele está lento,** o freio é o custo: <code>autovacuum_vacuum_cost_limit<\/code> e <code>cost_delay<\/code>. Mais workers sem mais limite dividem o mesmo orçamento.",
-    "**Wraparound.** O id de transação tem 32 bits e a comparação é circular: cerca de 2 bilhões para trás é passado. Linha velha precisa ser congelada antes disso. Com <code>autovacuum_freeze_max_age<\/code> (200 milhões) o vacuum roda à força; se a idade se aproxima do limite, o banco para de aceitar escrita.",
-    "**Quem segura o horizonte:** <code>backend_xmin<\/code> em pg_stat_activity, <code>xmin<\/code> e <code>catalog_xmin<\/code> em pg_replication_slots, pg_prepared_xacts. Decore esses três lugares. Em pg_stat_activity olhe também <code>backend_xid<\/code>: quem já escreveu segura a limpeza mesmo com <code>backend_xmin<\/code> vazio."
+    {
+     "t": "O que o VACUUM faz, na ordem",
+     "h": "<p>O VACUUM percorre a tabela e faz quatro trabalhos:<\/p><ol start=\"1\"><li><b>Remove versões mortas<\/b> que ninguém mais enxerga, e as entradas delas nos índices.<\/li><li><b>Marca o espaço como livre<\/b> para novas linhas da mesma tabela (no mapa de espaço livre, FSM).<\/li><li><b>Atualiza o mapa de visibilidade<\/b> (VM): um sinal por página dizendo \"aqui todas as linhas são visíveis para todos\". É esse mapa que permite ao Index Only Scan não ir à tabela, e ao próximo VACUUM pular a página.<\/li><li><b>Congela linhas antigas<\/b>, para evitar o wraparound (veja adiante).<\/li><\/ol><p>Repare no item 2: o espaço fica livre <b>para a própria tabela<\/b>, e não para o sistema operacional. O arquivo continua do mesmo tamanho. A exceção são páginas totalmente vazias <b>no fim<\/b> do arquivo, que podem ser cortadas. Se uma única linha viva está na última página, nada é cortado.<\/p><p>Isso é normal. Uma tabela saudável tem uma folga estável, reaproveitada o tempo todo. O problema (<b>bloat<\/b>) é quando a folga cresce sem parar.<\/p>"
+    },
+    {
+     "t": "Quando o autovacuum resolve agir",
+     "h": "<p>O autovacuum olha cada tabela periodicamente e dispara quando as linhas mortas passam deste limite:<\/p><pre>50 + 20% do total de linhas\n(autovacuum_vacuum_threshold + autovacuum_vacuum_scale_factor × linhas)<\/pre><div class=\"tb\"><table><thead><tr><th>Linhas na tabela<\/th><th>Dispara com<\/th><\/tr><\/thead><tbody><tr><td>1.000<\/td><td>250 mortas<\/td><\/tr><tr><td>1 milhão<\/td><td>200 mil mortas<\/td><\/tr><tr><td>100 milhões<\/td><td><b>20 milhões<\/b> de mortas<\/td><\/tr><\/tbody><\/table><\/div><p>O percentual fixo é bom para tabela pequena e ruim para grande: 20 milhões de versões mortas já são muito lixo. A partir do 18 existe um teto de 100 milhões (<code>autovacuum_vacuum_max_threshold<\/code>), mas para a maioria das tabelas grandes o certo é ajustar uma por uma:<\/p><pre>ALTER TABLE sessao SET (autovacuum_vacuum_scale_factor = 0.01);<\/pre><p>Agora ele passa a cada 1% de mortas: mais vezes, e cada passada muito mais curta.<\/p>"
+    },
+    {
+     "t": "Tabela pequena também incha",
+     "h": "<p>Tabelas usadas como <b>fila<\/b> sofrem de um jeito próprio. Elas têm poucas linhas vivas, mas recebem milhares de INSERT e DELETE por minuto. Simulei 100 mil passagens numa fila sem vacuum: sobrou <b>1 linha viva em 4,3 MB<\/b>, e um <code>SELECT *<\/code> leu 541 páginas para devolvê-la.<\/p><p>A causa não é o tamanho da fila, e sim as versões mortas acumuladas, na tabela e no índice, entre um autovacuum e outro. A correção é fazê-lo passar com muito mais frequência só nela, com limiar baixo e <code>scale_factor = 0<\/code>:<\/p><pre>ALTER TABLE fila SET (autovacuum_vacuum_scale_factor = 0,\n                      autovacuum_vacuum_threshold = 1000);<\/pre>"
+    },
+    {
+     "t": "Se ele roda e não dá conta: o freio de custo",
+     "h": "<p>Para não atrapalhar o sistema, o vacuum trabalha com um orçamento. Cada página custa pontos: 1 se já estava em memória, 2 se precisou ser lida, 20 se ficou suja. Ao gastar 200 pontos (<code>vacuum_cost_limit<\/code>), ele dorme 2 ms (<code>autovacuum_vacuum_cost_delay<\/code>).<\/p><p>Com o padrão, dá no máximo 10 páginas sujas a cada 2 ms, perto de 40 MB/s. Em tabela de terabytes, isso é pouco.<\/p><p>A armadilha: aumentar <code>autovacuum_max_workers<\/code> de 3 para 6 <b>não acelera<\/b>. O orçamento é um só, dividido entre todos os workers. Com o dobro de workers, cada um anda na metade da velocidade. O que acelera é aumentar o <code>autovacuum_vacuum_cost_limit<\/code> (para 1.000 ou 2.000, em disco rápido).<\/p>"
+    },
+    {
+     "t": "Quem está segurando a limpeza",
+     "h": "<p>Se o VACUUM VERBOSE diz \"2000000 are dead but not yet removable\", rodar de novo não adianta: alguém ainda pode precisar daquelas versões. Procure em três lugares:<\/p><div class=\"tb\"><table><thead><tr><th>Onde olhar<\/th><th>O que procurar<\/th><\/tr><\/thead><tbody><tr><td><code>pg_stat_activity<\/code><\/td><td><code>backend_xmin<\/code> ou <code>backend_xid<\/code> antigos: transação longa ou \"idle in transaction\"<\/td><\/tr><tr><td><code>pg_replication_slots<\/code><\/td><td><code>xmin<\/code> ou <code>catalog_xmin<\/code> antigos: slot de réplica ou CDC parado<\/td><\/tr><tr><td><code>pg_prepared_xacts<\/code><\/td><td>transação preparada (two-phase) esquecida<\/td><\/tr><\/tbody><\/table><\/div><p>Uma réplica com <code>hot_standby_feedback<\/code> ligado também pode aparecer, como <code>backend_xmin<\/code> em <code>pg_stat_replication<\/code>.<\/p><p>Uma conexão apenas <b>\"idle\"<\/b> (sem \"in transaction\") não segura nada: ela não tem transação aberta, logo não tem snapshot. Ocupa memória, mas não atrapalha o vacuum.<\/p>"
+    },
+    {
+     "t": "Devolver o espaço ao disco",
+     "h": "<p>Se a tabela já inchou e você precisa do disco de volta, é preciso reescrevê-la:<\/p><div class=\"tb\"><table><thead><tr><th>Ferramenta<\/th><th>Lock<\/th><th>Quando usar<\/th><\/tr><\/thead><tbody><tr><td><code>VACUUM FULL<\/code><\/td><td><b>ACCESS EXCLUSIVE<\/b> do começo ao fim: bloqueia tudo, até SELECT<\/td><td>só com janela de parada<\/td><\/tr><tr><td><code>pg_repack<\/code> (extensão)<\/td><td>forte só por instantes, no começo e no fim<\/td><td>produção<\/td><\/tr><tr><td><code>REPACK CONCURRENTLY<\/code> (Postgres 19)<\/td><td>forte só no fim<\/td><td>produção, sem extensão<\/td><\/tr><\/tbody><\/table><\/div><p>Os três precisam de espaço livre para uma cópia inteira da tabela enquanto trabalham. E, se a causa do inchaço não for resolvida, ela incha de novo.<\/p>"
+    },
+    {
+     "t": "Wraparound: o prazo de validade dos xids",
+     "h": "<p>O número de transação tem 32 bits, cerca de 4 bilhões de valores, usados em círculo. Para qualquer xid, os 2 bilhões anteriores são \"passado\" e os 2 bilhões seguintes são \"futuro\". Se uma linha muito antiga ficasse com o xmin original, um dia ele cairia do lado do futuro e a linha sumiria.<\/p><p>Para evitar isso, o vacuum <b>congela<\/b> linhas antigas: marca que valem para sempre, sem depender do número. A <b>idade<\/b> de um banco é quantas transações se passaram desde a linha não congelada mais velha:<\/p><ul><li><b>200 milhões<\/b> (<code>autovacuum_freeze_max_age<\/code>): o vacuum contra wraparound roda à força, mesmo com o autovacuum desligado. É normal, não é emergência.<\/li><li><b>perto de 2 bilhões<\/b>: faltando uns 3 milhões, o banco <b>recusa novas escritas<\/b> para se proteger.<\/li><\/ul><p>Se a idade está em 900 milhões e o vacuum roda há dias na mesma tabela, reiniciar só joga fora o trabalho feito, e VACUUM FULL trava a tabela por horas. O caminho é: (1) ver quem segura o horizonte, pela tabela acima, porque com ele preso o congelamento não avança; (2) dar mais orçamento de custo ao vacuum, para ele terminar.<\/p><pre>SELECT datname, age(datfrozenxid) FROM pg_database ORDER BY 2 DESC;<\/pre>"
+    }
    ],
    "lab": [
     {
@@ -2438,6 +2626,13 @@ const CURSO={
      0,
      "O limite é repartido entre os workers."
     ]
+   ],
+   "onde": [
+    0,
+    1,
+    5,
+    4,
+    3
    ]
   },
   {
@@ -2449,11 +2644,38 @@ const CURSO={
    "caso": "O servidor perde energia 1 segundo depois de um COMMIT confirmado. A página da tabela ainda estava só na memória. O dado se perdeu? Descreva o que acontece ao religar.",
    "resp": "Não se perdeu. Antes de responder o COMMIT, o Postgres gravou o registro no WAL e fez fsync. Ao religar, ele parte do último checkpoint e reaplica o WAL até o fim, refazendo a página. Com synchronous_commit = off, poderia perder as últimas centenas de milissegundos, sem corromper.",
    "teoria": [
-    "**Regra do WAL:** nenhuma página suja vai ao disco antes do registro de WAL que a descreve. O COMMIT só espera o fsync do WAL, que é sequencial e pequeno.",
-    "**Checkpoint** grava todas as páginas sujas e marca um ponto de partida. A recuperação começa nele. Checkpoints frequentes: recuperação rápida, mas mais I/O e mais WAL.",
-    "**Full page write.** Na primeira mudança de cada página depois de um checkpoint, a página inteira vai para o WAL, como proteção contra escrita parcial. Por isso o volume de WAL salta logo após o checkpoint.",
-    "**Os botões:** <code>max_wal_size<\/code> (alto, para o checkpoint sair por tempo e não por volume), <code>checkpoint_timeout<\/code>, <code>checkpoint_completion_target<\/code>. Se <code>num_requested<\/code> passa de <code>num_timed<\/code>, o max_wal_size está pequeno.",
-    "**O WAL serve para tudo:** recuperação, réplica física, PITR e, com <code>wal_level = logical<\/code>, replicação lógica. **LSN** é a posição nele; diferença de LSN é atraso em bytes."
+    {
+     "t": "O dilema: rápido ou seguro",
+     "h": "<p>Quando você confirma uma transação, o banco promete que o dado não se perde. O jeito óbvio seria gravar no disco cada página alterada. Mas uma transação pode tocar 20 páginas espalhadas em arquivos diferentes, e gravá-las todas a cada COMMIT seria lentíssimo.<\/p><p>A solução é o <b>WAL<\/b> (write-ahead log): um diário sequencial do que mudou. Em vez de gravar as 20 páginas, o Postgres anota as 20 mudanças no fim de um arquivo só. É pequeno e em sequência, portanto rápido. As páginas ficam sujas na memória e vão para o disco depois, com calma.<\/p>"
+    },
+    {
+     "t": "O que o COMMIT espera",
+     "h": "<p>A regra que dá nome ao mecanismo: <b>o registro no WAL chega ao disco antes da página que ele descreve<\/b>. Na prática, num UPDATE:<\/p><ol start=\"1\"><li>a página é alterada em <code>shared_buffers<\/code>, e a mudança é anotada nos buffers de WAL;<\/li><li>no COMMIT, o backend grava o WAL em <code>pg_wal<\/code> e chama <b>fsync<\/b>, que obriga o sistema operacional a levar aquilo de fato ao disco;<\/li><li>só então responde \"COMMIT\" à aplicação.<\/li><\/ol><p>O COMMIT espera <b>só o WAL<\/b>. A página da tabela pode continuar apenas na memória por minutos. Se a energia cair, o servidor religa, lê o WAL e refaz a mudança.<\/p><p>O fsync é a parte lenta: de décimos de milissegundo num SSD local a alguns milissegundos em disco de rede. Por isso 1.000 INSERTs em 1.000 transações são muito mais lentos que os mesmos 1.000 numa transação só: são 1.000 fsyncs contra 1.<\/p>"
+    },
+    {
+     "t": "synchronous_commit = off: o que se arrisca",
+     "h": "<p>Desligar <code>synchronous_commit<\/code> faz o COMMIT responder <b>sem esperar<\/b> o fsync. O WAL vai ao disco logo depois, pelo walwriter, que passa a cada 200 ms.<\/p><p>Se o servidor cair nesse intervalo, você perde os commits mais recentes, no máximo cerca de três ciclos do walwriter (uns 600 ms). Mas <b>não corrompe nada<\/b>: o banco volta íntegro, como se aquelas últimas transações não tivessem acontecido.<\/p><p>Vale para dado que você aceita perder, como contadores e telemetria, e pode ser ligado por transação com <code>SET LOCAL synchronous_commit = off<\/code>. Não confunda com <code>fsync = off<\/code>: esse desliga a proteção inteira e pode deixar o banco corrompido, sem volta. Nunca em produção.<\/p>"
+    },
+    {
+     "t": "Checkpoint: o ponto de retomada",
+     "h": "<p>Se o WAL crescesse para sempre, religar levaria dias. De tempos em tempos o <b>checkpointer<\/b> grava todas as páginas sujas e registra: \"até aqui, tudo está nos arquivos\". Depois de uma queda, a recuperação começa do último checkpoint, e o WAL anterior pode ser reciclado.<\/p><p>Há um equilíbrio. Checkpoints frequentes deixam a recuperação rápida, mas aumentam a escrita. Espaçados, o contrário.<\/p>"
+    },
+    {
+     "t": "Por que o WAL salta depois do checkpoint",
+     "h": "<p>O disco grava em blocos menores que 8 kB. Se a energia cai no meio da gravação de uma página, metade fica nova e metade velha. O WAL, que descreve só a mudança, não consegue consertar uma página rasgada.<\/p><p>A proteção se chama <b>full page write<\/b>: na <b>primeira<\/b> alteração de cada página depois de um checkpoint, o Postgres grava no WAL a <b>página inteira<\/b>, e não só a mudança. Nas alterações seguintes, só a mudança.<\/p><p>Consequência: logo depois de cada checkpoint, quase toda página tocada é \"a primeira vez\", e o volume de WAL <b>sobe<\/b>. No laboratório você vai ver o mesmo UPDATE gerar 10 MB logo após o checkpoint e 250 kB na segunda vez.<\/p>"
+    },
+    {
+     "t": "Ajustar checkpoints",
+     "h": "<p>O checkpoint sai por um de dois motivos, contados em <code>pg_stat_checkpointer<\/code>:<\/p><ul><li><code>num_timed<\/code>: passou o tempo (<code>checkpoint_timeout<\/code>, padrão 5 minutos);<\/li><li><code>num_requested<\/code>: foi pedido antes da hora, quase sempre porque o WAL chegou perto de <code>max_wal_size<\/code> (padrão 1 GB).<\/li><\/ul><p>Você quer a maioria <b>por tempo<\/b>. Se <code>num_requested<\/code> é 900 e <code>num_timed<\/code> é 40, o limite de WAL está pequeno para a sua escrita: checkpoints em sequência, cada um seguido de um salto de páginas inteiras, que enche o WAL mais rápido e provoca o próximo. A correção é <b>aumentar <code>max_wal_size<\/code><\/b>. Diminuir <code>checkpoint_timeout<\/code> pioraria.<\/p><p><code>checkpoint_completion_target<\/code> (padrão 0,9) espalha a gravação por 90% do intervalo, para não haver um pico de I/O.<\/p>"
+    },
+    {
+     "t": "Checksums, e o que mudou no 18",
+     "h": "<p>Um disco com defeito pode devolver uma página alterada sem avisar. Com <b>checksums<\/b>, cada página guarda uma soma de verificação, conferida na leitura; se não bate, você recebe um erro em vez de um dado errado.<\/p><p>Até o 17, era preciso pedir isso ao criar o cluster. <b>A partir do 18, o <code>initdb<\/code> já liga por padrão.<\/b> Isso tem um efeito no upgrade: o <code>pg_upgrade<\/code> exige que origem e destino estejam iguais. Se o seu 16 foi criado sem checksums, ligue-os antes com <code>pg_checksums --enable<\/code> (com o servidor parado) ou crie o novo com <code>--no-data-checksums<\/code>.<\/p>"
+    },
+    {
+     "t": "Para que mais serve o WAL",
+     "h": "<p>O mesmo diário alimenta a réplica física, o backup com volta no tempo e a replicação lógica. Todos leem a mesma sequência. A posição nela é o <b>LSN<\/b>, um endereço que só cresce, e a diferença entre dois LSNs é uma distância em bytes. \"A réplica está 40 MB atrás\" quer dizer exatamente isso.<\/p>"
+    }
    ],
    "lab": [
     {
@@ -2552,6 +2774,13 @@ const CURSO={
      0,
      "Cuidado no pg_upgrade: origem e destino precisam combinar."
     ]
+   ],
+   "onde": [
+    1,
+    5,
+    2,
+    4,
+    6
    ]
   },
   {
@@ -2563,11 +2792,34 @@ const CURSO={
    "caso": "Às 14h alguém roda <code>ALTER TABLE pagamento ADD COLUMN x int<\/code>, que deveria ser instantâneo. Em segundos, todas as consultas na tabela param, até SELECT. Explique a cadeia e o que você faria.",
    "resp": "Havia uma transação longa lendo a tabela (ACCESS SHARE). O ALTER precisa de ACCESS EXCLUSIVE e entrou na fila esperando por ela. Todo mundo que chegou depois ficou atrás do ALTER, mesmo quem só queria ler. Na hora: cancelar o ALTER libera a fila. Depois: usar lock_timeout curto com novas tentativas e investigar a transação longa.",
    "teoria": [
-    "**Isolamento.** READ COMMITTED (padrão): snapshot por comando. REPEATABLE READ: snapshot por transação; se outra mudou a linha que você quer mudar, erro 40001 e você repete. SERIALIZABLE: detecta anomalias entre transações e também exige repetição.",
-    "**Anomalias que o READ COMMITTED permite:** leitura que muda no meio e <i>lost update<\/i> do tipo \"leio saldo, calculo na aplicação, gravo\". Soluções: <code>UPDATE … SET saldo = saldo - x<\/code>, <code>SELECT … FOR UPDATE<\/code> ou versão otimista.",
-    "**Locks de tabela:** SELECT pega ACCESS SHARE, DML pega ROW EXCLUSIVE, e a maior parte do DDL pega ACCESS EXCLUSIVE, que conflita com tudo. **Locks de linha** ficam na própria tupla (xmax), então travar 1 milhão de linhas não enche a memória.",
-    "**A fila é justa.** Quem pede um lock forte bloqueia os que chegam depois. É isso que transforma um DDL rápido em parada geral.",
-    "**Deadlock:** A espera B e B espera A. Depois de <code>deadlock_timeout<\/code> (1 s) o Postgres mata uma. Prevenção: travar sempre na mesma ordem."
+    {
+     "t": "Transação e os três níveis de isolamento",
+     "h": "<p>Uma transação é um grupo de comandos que vale por inteiro ou não vale. O <b>isolamento<\/b> define o que você enxerga do trabalho dos outros enquanto a sua está aberta:<\/p><div class=\"tb\"><table><thead><tr><th>Nível<\/th><th>O que você vê<\/th><th>O que pode acontecer<\/th><\/tr><\/thead><tbody><tr><td>READ COMMITTED (padrão)<\/td><td>cada comando vê o que já foi confirmado até ele começar<\/td><td>o dado muda entre dois comandos seus<\/td><\/tr><tr><td>REPEATABLE READ<\/td><td>a transação inteira vê o mesmo retrato<\/td><td>erro 40001 se você tentar mudar uma linha que outro mudou depois do seu retrato<\/td><\/tr><tr><td>SERIALIZABLE<\/td><td>como se as transações rodassem uma por vez<\/td><td>erro 40001 sempre que essa ilusão for quebrada<\/td><\/tr><\/tbody><\/table><\/div><p>O erro <b>40001<\/b> (\"could not serialize access\") não é defeito: é o banco dizendo que o seu retrato ficou velho. A resposta certa é a aplicação <b>repetir a transação inteira desde o BEGIN<\/b>, para ler os valores novos. Quem usa esses níveis sem lógica de repetição vai ter falhas esporádicas em produção.<\/p>"
+    },
+    {
+     "t": "Lost update: o saque que some",
+     "h": "<p>O erro de concorrência mais comum nasce na aplicação, em READ COMMITTED:<\/p><pre>Transação A: SELECT saldo  → 100\nTransação B: SELECT saldo  → 100\nTransação A: UPDATE SET saldo = 70  (100 − 30); COMMIT\nTransação B: UPDATE SET saldo = 70  (100 − 30); COMMIT<\/pre><p>Saíram dois saques de 30, e o saldo ficou em <b>70<\/b>, não em 40. O segundo UPDATE gravou por cima com uma conta feita sobre um valor velho. O banco não errou: ele não sabe que o 70 veio de um cálculo antigo.<\/p><p>Três soluções:<\/p><ol start=\"1\"><li><b>Calcular no banco:<\/b> <code>UPDATE conta SET saldo = saldo - 30<\/code>. O segundo UPDATE espera o primeiro e usa o valor atualizado.<\/li><li><b>Travar ao ler:<\/b> <code>SELECT saldo … FOR UPDATE<\/code>. B espera A terminar antes de ler.<\/li><li><b>Conferir ao gravar<\/b> (versão otimista): <code>UPDATE … WHERE id = 1 AND versao = 7<\/code>. Se afetar zero linhas, alguém passou na frente; releia e tente de novo.<\/li><\/ol>"
+    },
+    {
+     "t": "Locks de tabela: quem briga com quem",
+     "h": "<p>Todo comando pega um lock na tabela. Os que você precisa saber:<\/p><div class=\"tb\"><table><thead><tr><th>Comando<\/th><th>Lock<\/th><th>Bloqueia leitura?<\/th><th>Bloqueia escrita?<\/th><\/tr><\/thead><tbody><tr><td>SELECT<\/td><td>ACCESS SHARE<\/td><td>não<\/td><td>não<\/td><\/tr><tr><td>INSERT, UPDATE, DELETE<\/td><td>ROW EXCLUSIVE<\/td><td>não<\/td><td>não<\/td><\/tr><tr><td>VACUUM, ANALYZE, CREATE INDEX CONCURRENTLY, VALIDATE<\/td><td>SHARE UPDATE EXCLUSIVE<\/td><td>não<\/td><td>não<\/td><\/tr><tr><td>CREATE INDEX (comum)<\/td><td>SHARE<\/td><td>não<\/td><td><b>sim<\/b><\/td><\/tr><tr><td>ALTER TABLE (maioria), DROP, TRUNCATE, VACUUM FULL<\/td><td>ACCESS EXCLUSIVE<\/td><td><b>sim<\/b><\/td><td><b>sim<\/b><\/td><\/tr><\/tbody><\/table><\/div><p>Duas conclusões. Um SELECT só entra em conflito com <b>ACCESS EXCLUSIVE<\/b>: é o único lock que para leituras. E um <code>CREATE INDEX<\/code> sem CONCURRENTLY deixa ler, mas para <b>toda escrita<\/b> até terminar, o que pode levar uma hora em tabela grande.<\/p><p>Todo lock vale até o <b>fim da transação<\/b>, e não até o fim do comando.<\/p>"
+    },
+    {
+     "t": "Locks de linha ficam na linha",
+     "h": "<p>Quando você faz UPDATE ou <code>SELECT … FOR UPDATE<\/code>, trava linhas. O Postgres não guarda uma lista delas na memória: anota o xid no <b>xmax da própria linha<\/b>. Travar 5 milhões de linhas não enche a tabela de locks nem \"sobe\" para lock de tabela, como em outros bancos.<\/p><p>Mas não é de graça: anotar nas linhas é <b>escrita<\/b>. Um <code>SELECT … FOR UPDATE<\/code> em 5 milhões de linhas suja todas aquelas páginas e gera WAL, apesar de parecer uma leitura.<\/p><p>Para filas, use <code>FOR UPDATE SKIP LOCKED<\/code>: em vez de esperar pela linha travada por outro consumidor, pula para a próxima livre.<\/p>"
+    },
+    {
+     "t": "A fila: como um ALTER de 1 ms para tudo",
+     "h": "<p>Os pedidos de lock são atendidos em <b>fila<\/b>. O caso clássico:<\/p><ol start=\"1\"><li>Um relatório lê a tabela há 20 minutos: tem ACCESS SHARE.<\/li><li>Alguém roda <code>ALTER TABLE … ADD COLUMN<\/code>. Precisa de ACCESS EXCLUSIVE, então espera o relatório.<\/li><li>Chega um SELECT simples. Ele não conflita com o relatório, mas conflita com o ALTER, que está na frente. Espera também.<\/li><li>Em segundos, centenas de SELECTs estão parados atrás de um ALTER que nem começou.<\/li><\/ol><p>O remédio na hora é cancelar o ALTER, e a fila anda. O preventivo é nunca rodar DDL sem limite de espera:<\/p><pre>SET lock_timeout = '3s';\nALTER TABLE pagamento ADD COLUMN x int;<\/pre><p>Se não conseguir em 3 segundos, falha sem machucar ninguém, e você tenta de novo.<\/p>"
+    },
+    {
+     "t": "Achar e soltar quem bloqueia",
+     "h": "<p>A função <code>pg_blocking_pids(pid)<\/code> diz quem está na frente de cada sessão. Siga a corrente até alguém que não espera ninguém: essa é a raiz. Em geral, é uma sessão <b>\"idle in transaction\"<\/b>: abriu transação, pegou locks e está parada, esperando a aplicação.<\/p><p>Há dois jeitos de agir, e a diferença importa:<\/p><div class=\"tb\"><table><thead><tr><th>Função<\/th><th>O que faz<\/th><th>Numa sessão \"idle in transaction\"<\/th><\/tr><\/thead><tbody><tr><td><code>pg_cancel_backend(pid)<\/code><\/td><td>cancela o <b>comando em execução<\/b><\/td><td><b>não faz nada<\/b>: não há comando rodando<\/td><\/tr><tr><td><code>pg_terminate_backend(pid)<\/code><\/td><td>derruba a <b>conexão<\/b>, com ROLLBACK<\/td><td>solta os locks<\/td><\/tr><\/tbody><\/table><\/div><p>A prevenção é <code>idle_in_transaction_session_timeout<\/code>, que derruba sozinho quem passar do tempo.<\/p>"
+    },
+    {
+     "t": "Deadlock",
+     "h": "<p>Se A travou a linha 1 e quer a 2, e B travou a 2 e quer a 1, ninguém sai. Depois de 1 segundo de espera (<code>deadlock_timeout<\/code>), o Postgres verifica se há um ciclo e aborta uma das transações, que recebe o erro 40P01. A outra segue.<\/p><p>A prevenção é travar sempre na mesma ordem. Se todo o sistema atualiza contas em ordem crescente de id, o ciclo não se forma.<\/p>"
+    }
    ],
    "lab": [
     {
@@ -2683,6 +2935,13 @@ const CURSO={
      1,
      "Mas gera escrita e WAL."
     ]
+   ],
+   "onde": [
+    2,
+    0,
+    1,
+    2,
+    3
    ]
   },
   {
@@ -2694,12 +2953,38 @@ const CURSO={
    "caso": "Um plano mostra: <code>Nested Loop (rows=1) (actual rows=48000)<\/code>, com um Index Scan interno em <code>loops=48000<\/code>, de 0,02 ms cada. O que está errado, quanto tempo o nó interno gastou e qual é a causa raiz provável?",
    "resp": "O nó interno gastou cerca de 0,02 × 48.000 ≈ 960 ms, porque o tempo mostrado é por loop. A causa raiz não é o índice: é a estimativa (1 contra 48.000). Acreditando em 1 linha, o planejador escolheu Nested Loop. Corrija a estimativa (estatística, condição correlacionada, função na coluna) e ele provavelmente muda para Hash Join.",
    "teoria": [
-    "**Leia de dentro para fora.** As linhas nascem nos nós mais recuados e sobem. Quem comanda é o nó de cima, que pede uma linha por vez ao de baixo; por isso um LIMIT consegue parar tudo cedo. \"cost\" é unidade abstrata do planejador; \"actual time\" é milissegundo, com o formato primeira linha..última linha.",
-    "**Multiplique por loops.** actual time e rows são médias por execução. É o erro de leitura mais comum em entrevista.",
-    "**Compare rows estimado com real em cada nó.** O primeiro nó, de baixo para cima, em que eles divergem 10 vezes ou mais é quase sempre a causa raiz. O resto é consequência.",
-    "**Conte buffers, não só tempo.** Tempo varia com cache e carga; buffers são o trabalho feito. <code>Rows Removed by Filter<\/code> alto indica que se leu muito para aproveitar pouco: falta índice ou o índice está na ordem errada.",
-    "**Sinais de alerta:** <code>Sort Method: external merge Disk<\/code>, <code>Batches: 16<\/code> em Hash, <code>Heap Fetches<\/code> alto em Index Only Scan, <code>lossy<\/code> em Bitmap Heap Scan (faltou work_mem).",
-    "No 18, <code>EXPLAIN ANALYZE<\/code> já mostra BUFFERS sem pedir. ANALYZE executa a query de verdade: em DML, use BEGIN … ROLLBACK."
+    {
+     "t": "O que o EXPLAIN mostra",
+     "h": "<p>Para a mesma query existem muitos caminhos: ler a tabela toda, usar um índice, juntar por hash ou por laço. O planejador estima o custo de cada um e escolhe o menor. <code>EXPLAIN<\/code> mostra o caminho escolhido e as <b>estimativas<\/b>, sem executar. <code>EXPLAIN ANALYZE<\/code> <b>executa<\/b> e mostra, ao lado, o que aconteceu de verdade.<\/p><pre>Index Scan using sessao_pkey on sessao\n  (cost=0.42..2.64 rows=1 width=51)\n  (actual time=0.020..0.020 rows=1.00 loops=1)<\/pre><ul><li><code>cost<\/code>: custo inicial..custo total, numa unidade abstrata (1 = ler uma página em sequência). Só serve para comparar planos entre si.<\/li><li><code>rows<\/code> (o primeiro): quantas linhas ele <b>acha<\/b> que vêm.<\/li><li><code>actual time<\/code>: milissegundos até a primeira linha..até a última.<\/li><li><code>rows<\/code> (o segundo): quantas vieram, <b>em média, por execução<\/b>.<\/li><li><code>loops<\/code>: quantas vezes o nó foi executado.<\/li><\/ul>"
+    },
+    {
+     "t": "ANALYZE executa de verdade",
+     "h": "<p><code>EXPLAIN ANALYZE DELETE FROM cliente WHERE …<\/code> <b>apaga as linhas<\/b>. Para medir um INSERT, UPDATE ou DELETE sem efeito, envolva em uma transação e desfaça:<\/p><pre>BEGIN;\nEXPLAIN ANALYZE DELETE FROM cliente WHERE id &lt; 100;\nROLLBACK;<\/pre><p>Mesmo assim, durante a execução os locks são reais e as versões mortas ficam. Não faça isso em produção com milhões de linhas.<\/p>"
+    },
+    {
+     "t": "Como ler a árvore",
+     "h": "<p>O plano é uma árvore, e cada nó recebe linhas dos nós recuados abaixo dele. As linhas nascem nas pontas (as leituras de tabela) e sobem. Para entender, comece pelo mais recuado e pergunte: quantas linhas ele entrega, e a quem?<\/p><p>Quem comanda, porém, é o de cima, que pede uma linha por vez ao de baixo. Por isso um <code>LIMIT 10<\/code> no topo consegue parar tudo depois de 10 linhas.<\/p>"
+    },
+    {
+     "t": "Multiplique por loops",
+     "h": "<p>Os números de tempo e de linhas são <b>por execução do nó<\/b>. O total é a multiplicação:<\/p><pre>Index Scan on cliente (actual time=0.050 rows=2 loops=10000)\ntempo total  ≈ 0,05 ms × 10.000 = 500 ms\nlinhas       ≈ 2 × 10.000 = 20.000<\/pre><p>Um nó de \"0,05 ms\" parece inocente e é responsável por meio segundo. Este é o erro de leitura mais comum. Em plano paralelo o <code>loops<\/code> conta os processos: <code>rows=333333 loops=3<\/code> são 1 milhão de linhas, mas o tempo, nesse caso, <b>não<\/b> se soma, porque correram juntos.<\/p>"
+    },
+    {
+     "t": "Estimado contra real: onde está a causa",
+     "h": "<p>O planejador decide com base nas estimativas. Se uma estimativa está muito errada, tudo o que foi decidido acima dela também está. Por isso o método é: <b>subindo de baixo para cima, ache o primeiro nó em que estimado e real divergem 10 vezes ou mais.<\/b> É ele que se corrige, e não o nó mais lento, que costuma ser só a vítima.<\/p><p>Exemplo:<\/p><pre>Nested Loop (rows=1) (actual rows=90000)\n  -> Seq Scan on pedido (rows=1) (actual rows=90000)\n  -> Index Scan on cliente (loops=90000) 0,01 ms<\/pre><p>O tempo está no Index Scan, executado 90 mil vezes. Criar outro índice ali não resolve: ele já usa um, e cada busca leva 0,01 ms. O defeito está no Seq Scan de fora: o planejador achou que viria <b>1<\/b> linha e vieram 90 mil. Com 1 linha, Nested Loop é a melhor escolha; com 90 mil, seria um Hash Join. Corrija a estimativa (estatística velha, colunas correlacionadas, função sobre a coluna) e o plano muda sozinho.<\/p>"
+    },
+    {
+     "t": "Leu muito para aproveitar pouco",
+     "h": "<p><code>Rows Removed by Filter<\/code> conta as linhas que o nó leu e jogou fora por não atenderem à condição. Se devolveu 20 e removeu 999.980, o banco leu a tabela inteira para achar 20 linhas. Quase sempre é sinal de <b>falta de índice adequado<\/b>: não existe, ou as colunas estão numa ordem que não ajuda.<\/p><p>Compare com <code>Index Cond<\/code>: o que aparece ali foi resolvido <b>pelo índice<\/b>, sem ler linhas à toa. O que aparece em <code>Filter<\/code> foi conferido depois de ler.<\/p>"
+    },
+    {
+     "t": "Buffers: a medida honesta",
+     "h": "<p>O tempo varia com cache e com a carga do momento. O número de páginas lidas, não. <code>Buffers: shared hit=4<\/code> é o trabalho feito, e é ele que você compara antes e depois de uma mudança. No 18, o EXPLAIN ANALYZE já mostra buffers sem pedir; antes, use <code>EXPLAIN (ANALYZE, BUFFERS)<\/code>.<\/p><p>O número de um nó <b>inclui<\/b> o dos nós abaixo dele. Para saber quanto foi só dele, subtraia os filhos.<\/p>"
+    },
+    {
+     "t": "Outros sinais de alerta",
+     "h": "<div class=\"tb\"><table><thead><tr><th>O que aparece<\/th><th>O que significa<\/th><\/tr><\/thead><tbody><tr><td><code>Heap Fetches: 50000<\/code> em Index Only Scan<\/td><td>O índice tinha todas as colunas, mas foi preciso ir à tabela 50 mil vezes conferir se a linha era visível. O mapa de visibilidade está velho: <b>falta VACUUM<\/b><\/td><\/tr><tr><td><code>Sort Method: external merge Disk<\/code><\/td><td>A ordenação não coube em <code>work_mem<\/code> e usou arquivo temporário<\/td><\/tr><tr><td><code>Batches: 16<\/code> num Hash<\/td><td>O hash não coube em memória e foi dividido em 16 partes no disco<\/td><\/tr><tr><td><code>Heap Blocks: lossy=…<\/code><\/td><td>O mapa de linhas não coube em <code>work_mem<\/code>; ele guardou só as páginas e precisou reconferir linha por linha<\/td><\/tr><\/tbody><\/table><\/div>"
+    }
    ],
    "lab": [
     {
@@ -2807,6 +3092,13 @@ const CURSO={
      0,
      ""
     ]
+   ],
+   "onde": [
+    3,
+    5,
+    4,
+    1,
+    7
    ]
   },
   {
@@ -2818,12 +3110,38 @@ const CURSO={
    "caso": "Query: <code>WHERE garagem_id = 5 AND status = 'contestada' AND entrada >= '2026-10-01' ORDER BY entrada DESC LIMIT 20<\/code>. Que índice você criaria, em que ordem de colunas e por quê? Existe versão menor?",
    "resp": "(garagem_id, status, entrada): igualdades primeiro, depois a coluna de intervalo, que também entrega a ordem pronta, de trás para frente, e o LIMIT para cedo. Como contestada é 1% das linhas, um índice parcial é muito menor: ON sessao (garagem_id, entrada) WHERE status = 'contestada'.",
    "teoria": [
-    "**B-tree é uma lista ordenada.** Com (a, b, c), as linhas estão ordenadas por a, depois b, depois c. Pense numa lista telefônica: serve para achar por sobrenome, não por primeiro nome.",
-    "**Regra de ordem:** igualdade → ordenação ou intervalo → o resto. Depois do primeiro intervalo, as colunas seguintes em geral só filtram, sem reduzir o trecho percorrido. A exceção é o skip scan do 18, quando a coluna do intervalo tem poucos valores distintos.",
-    "**Skip scan (18).** Se a primeira coluna tem poucos valores distintos e não está no WHERE, o B-tree pode saltar de valor em valor. Ajuda, mas não substitui o índice certo.",
-    "**Index Only Scan** responde sem ir à tabela, se todas as colunas estão no índice e a página está marcada como visível para todos (trabalho do VACUUM). <code>INCLUDE (col)<\/code> acrescenta colunas sem entrar na ordenação.",
-    "**Parcial e de expressão:** <code>WHERE status = 'aberta'<\/code> deixa o índice minúsculo; <code>(lower(email))<\/code> atende a condição escrita do mesmo jeito.",
-    "**Custo:** cada índice encarece INSERT, atrapalha HOT e ocupa memória. Índice com <code>idx_scan = 0<\/code> por semanas é candidato a sair, mas confira também as réplicas."
+    {
+     "t": "Uma lista ordenada, com atalho",
+     "h": "<p>O B-tree é o índice padrão. Pense numa lista telefônica: os nomes estão em ordem, e você acha \"Silva\" abrindo no meio e indo para um lado ou para o outro. O índice guarda as chaves ordenadas, cada uma com o endereço (ctid) da linha.<\/p><p>Por estar ordenado, ele serve para igualdade (<code>=<\/code>), intervalo (<code>><\/code>, <code>&lt;<\/code>, <code>BETWEEN<\/code>), prefixo de texto (<code>LIKE 'Sil%'<\/code>, com o collation C ou <code>text_pattern_ops<\/code>), <code>ORDER BY<\/code> e <code>min<\/code>/<code>max<\/code>.<\/p>"
+    },
+    {
+     "t": "A ordem das colunas",
+     "h": "<p>Um índice em <code>(sobrenome, nome)<\/code> está ordenado por sobrenome e, dentro de cada sobrenome, por nome. Achar \"Silva, Ana\" é imediato. Achar todas as \"Ana\" obriga a percorrer a lista inteira, porque elas estão espalhadas em todos os sobrenomes.<\/p><p>É a mesma coisa com <code>(a, b)<\/code>: um filtro só em <code>b<\/code> praticamente não aproveita o índice.<\/p><p>Quando a query mistura igualdade e intervalo, a ordem decide o desempenho. Para <code>WHERE a = 1 AND b > 10 AND c = 5<\/code>:<\/p><ul><li><code>(a, b, c)<\/code>: vai até a = 1, percorre <b>todos<\/b> os b > 10 e confere c em cada um.<\/li><li><code>(a, c, b)<\/code>: vai direto ao trecho a = 1, c = 5, e nele os b > 10 estão <b>juntos<\/b>. Lê só o que precisa.<\/li><\/ul><p>A regra: <b>primeiro as igualdades, depois o intervalo ou a ordenação.<\/b> O intervalo encerra a parte do índice que consegue encurtar o caminho.<\/p>"
+    },
+    {
+     "t": "Skip scan: a exceção do 18",
+     "h": "<p>A partir do 18, se a coluna que falta tem <b>poucos valores distintos<\/b>, o Postgres salta de um valor para o outro. Com <code>(garagem_id, entrada)<\/code>, 200 garagens e filtro só em <code>entrada<\/code>, ele faz umas 200 buscas pequenas em vez de ler o índice inteiro. No plano, aparece como <code>Index Searches: 201<\/code>.<\/p><p>Se a primeira coluna tem 2 milhões de valores, seriam 2 milhões de saltos: não compensa, e ele não usa. É um quebra-galho útil, não um motivo para errar a ordem.<\/p>"
+    },
+    {
+     "t": "O índice já entrega ordenado",
+     "h": "<p>Se a ordem do índice é a do <code>ORDER BY<\/code>, não é preciso ordenar. Com <code>LIMIT 20<\/code>, basta ler as 20 primeiras entradas e parar. É o que torna rápida toda tela de \"últimos registros\".<\/p><p>Há uma armadilha famosa. Query: <code>WHERE cliente_id = ? ORDER BY criado_em DESC LIMIT 10<\/code>, e o único índice é em <code>(criado_em)<\/code>. O planejador pensa: \"vou andando do mais novo para o mais velho até achar 10 deste cliente\". Para um cliente com muitos pedidos, acha em instantes. Para um cliente que tem <b>5 pedidos<\/b>, ele percorre o índice <b>inteiro<\/b> procurando 10 que não existem. A mesma query é instantânea para uns e leva minutos para outros.<\/p><p>O índice certo é <code>(cliente_id, criado_em)<\/code>: vai direto ao cliente, já em ordem de data. Num teste com 1 milhão de linhas, sem esse índice o banco leu 5.440 páginas (a tabela inteira) para achar os 5 pedidos do cliente raro; com ele, leu 4.<\/p>"
+    },
+    {
+     "t": "Index Only Scan e INCLUDE",
+     "h": "<p>Normalmente o índice dá o endereço, e o banco vai à tabela buscar o resto. Se <b>todas<\/b> as colunas da query estão no índice, ele responde sem ir à tabela: é o <b>Index Only Scan<\/b>.<\/p><p><code>INCLUDE<\/code> serve para isso: acrescenta colunas que <b>não participam da ordenação nem da busca<\/b>, só pegam carona:<\/p><pre>CREATE INDEX ON sessao (garagem_id, entrada) INCLUDE (valor);<\/pre><p>Somar <code>valor<\/code> de uma garagem num mês caiu de 745 páginas para 12 com esse índice.<\/p><p>Mas falta uma conferência: o índice não sabe se a linha é visível para você (xmin e xmax ficam na tabela). O banco consulta o <b>mapa de visibilidade<\/b>; se a página está marcada, não precisa ir lá. Se não está, vai, e isso conta como <code>Heap Fetches<\/code>. Muitos Heap Fetches querem dizer que o mapa está velho, e quem o atualiza é o <b>VACUUM<\/b>. O índice está certo; falta vacuum na tabela.<\/p>"
+    },
+    {
+     "t": "Índice parcial e de expressão",
+     "h": "<p><b>Parcial<\/b> guarda só as linhas que interessam:<\/p><pre>CREATE INDEX ON sessao (entrada) WHERE status = 'aberta';<\/pre><p>Com 0,5% das linhas abertas, ele fica centenas de vezes menor. A query precisa repetir a condição <code>status = 'aberta'<\/code> para ele ser usado.<\/p><p><b>De expressão<\/b> guarda o resultado de uma conta. Um índice em <code>(email)<\/code> está ordenado pelo e-mail como foi escrito; <code>WHERE lower(email) = 'x'<\/code> procura outro valor, que <b>não está nele<\/b>, então o índice é ignorado. É preciso indexar a expressão:<\/p><pre>CREATE INDEX ON cliente (lower(email));<\/pre><p>A regra geral: função em volta da coluna, no WHERE, desliga o índice comum. <code>WHERE entrada::date = '2026-05-10'<\/code> tem o mesmo defeito; escreva <code>entrada >= '2026-05-10' AND entrada &lt; '2026-05-11'<\/code>.<\/p>"
+    },
+    {
+     "t": "Índice tem custo",
+     "h": "<p>Um índice que ninguém usa não é neutro:<\/p><ul><li>cada INSERT e cada UPDATE que não seja HOT grava nele também;<\/li><li>se ele cobre uma coluna que muda, <b>impede o HOT<\/b> de todos aqueles updates;<\/li><li>ocupa disco e disputa memória com o que é útil;<\/li><li>o VACUUM precisa percorrê-lo.<\/li><\/ul><p><code>idx_scan = 0<\/code> em <code>pg_stat_user_indexes<\/code>, por semanas, indica candidato a sair. Antes, confira se ele não garante uma PRIMARY KEY ou UNIQUE (que protegem dados mesmo sem ser lidos) e se não é usado <b>na réplica<\/b>, que tem contadores próprios.<\/p>"
+    },
+    {
+     "t": "Índices redundantes",
+     "h": "<p>Se existem <code>(a)<\/code> e <code>(a, b)<\/code>, o segundo atende tudo o que o primeiro atende, porque também está ordenado por <code>a<\/code>. Em geral você pode remover <b><code>(a)<\/code><\/b>. O contrário não vale: <code>(a)<\/code> não ajuda quem filtra por a e b, nem quem precisa da ordem de b.<\/p><p>O \"em geral\" cobre dois casos: <code>(a)<\/code> é UNIQUE, ou é tão menor que faz diferença numa query crítica.<\/p>"
+    }
    ],
    "lab": [
     {
@@ -2930,6 +3248,13 @@ const CURSO={
      0,
      ""
     ]
+   ],
+   "onde": [
+    1,
+    4,
+    5,
+    1,
+    6
    ]
   },
   {
@@ -2941,12 +3266,34 @@ const CURSO={
    "caso": "<code>WHERE cidade = 'Curitiba' AND uf = 'PR'<\/code> estima 6 vezes menos linhas do que devolve. O ANALYZE acabou de rodar. Por quê, e como corrigir?",
    "resp": "O planejador supõe independência: multiplica a fração de Curitiba pela fração do PR. Mas uma define a outra. ANALYZE não resolve, porque a estatística por coluna está certa. A solução é estatística estendida: CREATE STATISTICS … (dependencies, mcv) ON cidade, uf, seguida de ANALYZE.",
    "teoria": [
-    "**ANALYZE** lê uma amostra (300 × statistics_target; padrão 100, ou seja, 30 mil linhas) e grava em pg_stats: valores mais comuns com a frequência (MCV), histograma, número de distintos, fração de nulos e correlação física.",
-    "**Igualdade:** se o valor está na lista MCV, usa a frequência dele; se não está, divide o que sobrou pelos outros distintos. **Intervalo:** usa o histograma.",
-    "**Onde erra:** colunas correlacionadas, n_distinct de tabela enorme (a amostra subestima), dado novo além do histograma (\"hoje\" que ainda não foi analisado), expressão sobre a coluna, resultado de join de join.",
-    "**Correlation** perto de 1 ou −1 significa que a ordem física acompanha a coluna: Index Scan fica barato. Perto de 0, cada linha é uma página.",
-    "**Ferramentas:** <code>ALTER TABLE … ALTER COLUMN … SET STATISTICS 1000<\/code>, <code>SET (n_distinct = …)<\/code>, <code>CREATE STATISTICS<\/code> (dependencies, ndistinct, mcv ou em expressão).",
-    "**Plano genérico.** Com prepared statement, depois de 5 execuções o Postgres pode trocar para um plano que não olha o valor. Para dados tortos: <code>plan_cache_mode = force_custom_plan<\/code>."
+    {
+     "t": "De onde sai a estimativa",
+     "h": "<p>O planejador não olha a tabela para planejar: seria lento demais. Ele consulta um resumo guardado em <code>pg_stats<\/code>, uma linha por coluna. Quem produz esse resumo é o <b>ANALYZE<\/b>, rodado pelo autovacuum quando muitas linhas mudam, ou por você.<\/p><p>Se o resumo está errado ou não consegue representar os seus dados, a estimativa sai errada, e o plano também.<\/p>"
+    },
+    {
+     "t": "O que o ANALYZE guarda",
+     "h": "<p>Ele não lê a tabela inteira: sorteia uma <b>amostra de 30 mil linhas<\/b> (300 × <code>default_statistics_target<\/code>, cujo padrão é 100), tenha a tabela 100 mil ou 1 bilhão de linhas. Da amostra, tira:<\/p><div class=\"tb\"><table><thead><tr><th>Informação<\/th><th>Para que serve<\/th><th>Em <code>sessao<\/code><\/th><\/tr><\/thead><tbody><tr><td>Valores mais comuns (MCV) e a frequência<\/td><td>igualdade com valor frequente<\/td><td>status: paga 98,5%, contestada 1,0%, aberta 0,5%<\/td><\/tr><tr><td>Histograma<\/td><td>intervalos (<code>><\/code>, <code>BETWEEN<\/code>)<\/td><td>entrada, em 100 faixas<\/td><\/tr><tr><td>Número de valores distintos<\/td><td>igualdade com valor raro, GROUP BY<\/td><td>garagem_id: 200<\/td><\/tr><tr><td>Fração de nulos<\/td><td><code>IS NULL<\/code><\/td><td><\/td><\/tr><tr><td>Correlação<\/td><td>custo de usar o índice<\/td><td>veja adiante<\/td><\/tr><\/tbody><\/table><\/div><p>Com isso, <code>WHERE status = 'contestada'<\/code> vira conta: 1.000.000 × 1,02% = 10.200 estimadas. O real é 9.852. Excelente.<\/p>"
+    },
+    {
+     "t": "Depois de uma carga, rode ANALYZE",
+     "h": "<p>O autovacuum só analisa a tabela algum tempo depois de muitas linhas mudarem. Se você carrega 20 milhões de linhas às 2h e o relatório roda às 2h05, o planejador ainda acredita na tabela antiga. Pode achar que ela está vazia e escolher Nested Loop para juntar 20 milhões.<\/p><p>É a primeira suspeita quando os planos pioram logo após uma carga. Custa segundos, e deve estar <b>no fim do próprio script de carga<\/b>: <code>ANALYZE sessao;<\/code>. Para conferir, veja <code>last_analyze<\/code> e <code>last_autoanalyze<\/code> em <code>pg_stat_user_tables<\/code>.<\/p>"
+    },
+    {
+     "t": "Correlação: a ordem física conta",
+     "h": "<p><code>correlation<\/code> vai de −1 a 1 e diz se a ordem das linhas <b>no arquivo<\/b> acompanha a ordem dos valores da coluna.<\/p><ul><li><code>entrada<\/code> tem 0,99: as linhas foram gravadas em ordem de data. Buscar um dia por índice lê páginas vizinhas, cada uma cheia de linhas daquele dia. Barato.<\/li><li><code>garagem_id<\/code> tem 0,009: as linhas de uma garagem estão espalhadas pela tabela toda. Buscar 10 mil linhas por índice pode visitar perto de 10 mil páginas <b>diferentes<\/b>. Caro.<\/li><\/ul><p>Por isso o planejador pode ignorar um índice numa coluna de correlação baixa e preferir ler a tabela inteira: 10 mil páginas saltadas custam mais do que 10.309 em sequência. Não é teimosia dele.<\/p>"
+    },
+    {
+     "t": "Colunas que andam juntas",
+     "h": "<p>A estatística é <b>por coluna<\/b>. Para duas condições, o planejador multiplica as frações, como se fossem independentes:<\/p><pre>Curitiba = 1/6 das linhas;  PR = 1/2 das linhas\nestimativa = 1/6 × 1/2 = 1/12\nreal       = 1/6   (toda Curitiba é PR)<\/pre><p>Errou pela metade com duas colunas; com quatro, erra por centenas. Rodar ANALYZE de novo não muda nada, porque cada coluna, sozinha, está certa. Aumentar <code>SET STATISTICS<\/code> também não. O que falta é contar ao planejador que elas se relacionam:<\/p><pre>CREATE STATISTICS end_cidade_uf (dependencies, mcv) ON cidade, uf FROM endereco;\nANALYZE endereco;<\/pre><p><code>dependencies<\/code> ensina que uma coluna determina a outra. <code>mcv<\/code> guarda as combinações mais comuns, e por isso acerta também as que não existem (Curitiba + SP).<\/p>"
+    },
+    {
+     "t": "Plano genérico: bom cinco vezes, ruim depois",
+     "h": "<p>Com prepared statement, a aplicação envia a query uma vez e depois só os parâmetros. Nas <b>5 primeiras<\/b> execuções, o Postgres faz um plano para cada valor. Depois, compara: se um plano <b>genérico<\/b>, que não olha o valor, parece custar o mesmo, passa a reutilizá-lo para economizar planejamento.<\/p><p>Em dados tortos, isso machuca. Para <code>status = 'aberta'<\/code> (0,5%) o índice é ótimo; para <code>'paga'<\/code> (98,5%), péssimo. O genérico escolhe um para todos.<\/p><p>O sintoma é característico: <b>rápida nas primeiras chamadas e lenta depois<\/b>, sem mudança nos dados. E, rodando no psql com o valor escrito, volta a ser rápida. A correção é <code>SET plan_cache_mode = force_custom_plan<\/code> para aquela aplicação ou role.<\/p>"
+    },
+    {
+     "t": "Particionadas e upgrades",
+     "h": "<p>O autovacuum analisa cada <b>partição<\/b>, mas <b>não a tabela-mãe<\/b>. As estatísticas do conjunto, usadas em queries que passam por várias partições, só existem se você rodar <code>ANALYZE tabela_mae<\/code> de tempos em tempos. Coloque num agendador.<\/p><p>Sobre upgrade de versão principal: até o 17, o <code>pg_upgrade<\/code> zerava todas as estatísticas, e o banco voltava lento até alguém rodar ANALYZE. A partir do 18 elas são levadas junto, menos as criadas com CREATE STATISTICS. Rodar ANALYZE depois do upgrade continua sendo uma boa prática.<\/p>"
+    }
    ],
    "lab": [
     {
@@ -3053,6 +3400,13 @@ const CURSO={
      0,
      ""
     ]
+   ],
+   "onde": [
+    1,
+    3,
+    5,
+    6,
+    4
    ]
   },
   {
@@ -3064,12 +3418,30 @@ const CURSO={
    "caso": "Um relatório mensal lê tudo e usa Hash Join com <code>Batches: 32<\/code>. O colega sugere <code>work_mem = 1GB<\/code> no servidor inteiro. O servidor tem 32 GB e 300 conexões. O que você responde?",
    "resp": "Não no servidor inteiro. work_mem vale por operação (cada sort ou hash, em cada worker paralelo), então 300 conexões poderiam pedir muito mais que 32 GB e o sistema mataria o Postgres. Ajuste só para o relatório: SET LOCAL work_mem na transação ou ALTER ROLE relatorio SET work_mem, com valor suficiente para Batches: 1.",
    "teoria": [
-    "**Nested Loop:** para cada linha de fora, procura na de dentro. Ótimo com poucas linhas fora e índice dentro. Desastroso quando a estimativa diz 1 e vêm 50 mil.",
-    "**Hash Join:** monta uma tabela hash da menor e percorre a maior. Só igualdade. Bom para volume. Se não cabe em <code>work_mem × hash_mem_multiplier<\/code> (2), divide em batches no disco.",
-    "**Merge Join:** as duas já ordenadas, percorridas juntas. Bom quando a ordem sai de índices ou os dois lados são enormes.",
-    "**Sort:** em memória é quicksort (ou top-N com LIMIT); se não cabe, external merge em disco. **Agregação:** HashAggregate sem ordem, GroupAggregate com entrada ordenada.",
-    "**work_mem é por nó e por worker.** Conta de segurança: conexões ativas × nós por query × workers. Prefira valor modesto global e valores altos pontuais.",
-    "**Incremental Sort** (13+): se a entrada já vem ordenada pela primeira coluna, ordena só os grupos. Costuma aparecer com LIMIT."
+    {
+     "t": "Três jeitos de juntar tabelas",
+     "h": "<p><b>Nested Loop:<\/b> para cada linha do lado de fora, procura as correspondentes no lado de dentro. Com índice dentro, cada procura custa umas 3 ou 4 páginas. Ótimo para 10 linhas; para 100 mil, são 100 mil procuras. É o único que serve para <b>qualquer<\/b> condição (<code>&lt;<\/code>, <code>BETWEEN<\/code>, <code>LIKE<\/code>).<\/p><p><b>Hash Join:<\/b> lê a tabela menor inteira e monta uma tabela hash em memória; depois lê a maior e consulta o hash. Lê cada lado uma vez só, então ganha em volume. Só funciona com <b>igualdade<\/b>: o hash de 5 não diz nada sobre quem é maior que 5. E não devolve nada antes de terminar de ler o lado menor.<\/p><p><b>Merge Join:<\/b> percorre os dois lados ao mesmo tempo, como quem confere duas listas em ordem. Exige os dois <b>ordenados<\/b> pela chave. Brilha quando a ordem <b>já vem pronta<\/b>, por exemplo de dois índices; se precisar ordenar antes, costuma perder para o hash.<\/p><div class=\"tb\"><table><thead><tr><th>Situação<\/th><th>Costuma vencer<\/th><\/tr><\/thead><tbody><tr><td>Poucas linhas fora, índice dentro<\/td><td>Nested Loop<\/td><\/tr><tr><td>Muitas linhas, igualdade, um lado cabe em memória<\/td><td>Hash Join<\/td><\/tr><tr><td>Os dois lados já ordenados, ou enormes<\/td><td>Merge Join<\/td><\/tr><tr><td>Condição que não é igualdade<\/td><td>Nested Loop<\/td><\/tr><tr><td>LIMIT pequeno<\/td><td>Nested Loop, que devolve a primeira linha logo<\/td><\/tr><\/tbody><\/table><\/div>"
+    },
+    {
+     "t": "work_mem: por operação, não por conexão",
+     "h": "<p><code>work_mem<\/code> (padrão 4 MB) é o limite de memória de <b>cada operação<\/b> de ordenação ou hash. Uma query com 3 sorts pode usar 3 vezes o valor. Com paralelismo, cada processo tem o seu. E hash pode usar o dobro (<code>hash_mem_multiplier = 2<\/code>).<\/p><p>Faça a conta antes de aumentar para todo mundo:<\/p><pre>300 conexões × 2 operações × 1 GB = 600 GB<\/pre><p>Num servidor de 32 GB, bastam algumas dezenas delas ao mesmo tempo para faltar memória. Aí o Linux mata um processo do Postgres, e <b>todas<\/b> as conexões caem, porque o servidor reinicia para se proteger.<\/p>"
+    },
+    {
+     "t": "Quando não cabe",
+     "h": "<p>Passou do limite, a operação continua, mas usando arquivo temporário:<\/p><ul><li><b>Sort:<\/b> <code>Sort Method: external merge Disk: 24384kB<\/code>. Ordena pedaços em memória, grava cada um e depois os intercala. Se coubesse, seria <code>quicksort Memory<\/code>.<\/li><li><b>Hash:<\/b> <code>Batches: 8<\/code> quer dizer que <b>não coube<\/b> e foi dividido em 8 partes. Uma fica em memória, as outras vão para o disco e voltam uma por vez. O ideal é <code>Batches: 1<\/code>.<\/li><\/ul><p>Dado em memória ocupa mais do que em disco: o sort de 24 MB em arquivo pediu 55 MB em memória. Por isso, para eliminar o arquivo, o <code>work_mem<\/code> precisa ser umas 2 a 3 vezes o valor que aparece em \"Disk\".<\/p>"
+    },
+    {
+     "t": "Dê memória a quem precisa",
+     "h": "<p>O padrão global fica modesto (4 a 64 MB, conforme o servidor), e quem precisa de muito recebe à parte. O melhor jeito é por <b>role<\/b>: se o relatório noturno conecta com o próprio usuário, só ele é afetado:<\/p><pre>ALTER ROLE relatorio SET work_mem = '256MB';<\/pre><p>Vale a partir da próxima conexão dele. Para uma transação só, use <code>SET LOCAL work_mem = '1GB'<\/code> depois do BEGIN: some sozinho no fim. Um relatório de madrugada, uma sessão de cada vez, com 2 GB é seguro. O mesmo valor no <code>postgresql.conf<\/code>, para todos, é um incidente marcado.<\/p>"
+    },
+    {
+     "t": "LIMIT muda o algoritmo",
+     "h": "<p><code>ORDER BY valor DESC LIMIT 10<\/code> não precisa ordenar 1 milhão de linhas. O Postgres mantém só as 10 melhores enquanto lê (<code>top-N heapsort<\/code>) e gasta poucos kB. Sem o LIMIT, a mesma query pediu 55 MB.<\/p><p>O <b>Incremental Sort<\/b> é parecido: se as linhas já vêm ordenadas por <code>a<\/code> e você quer <code>a, b<\/code>, ele ordena por <code>b<\/code> só dentro de cada valor de <code>a<\/code>.<\/p>"
+    },
+    {
+     "t": "Agrupar também usa memória",
+     "h": "<p><b>HashAggregate<\/b> cria uma entrada em memória por grupo: rápido, mas depende de quantos <b>grupos<\/b> existem, não de quantas linhas. <b>GroupAggregate<\/b> recebe as linhas já ordenadas e soma até o grupo mudar: quase não usa memória, mas precisa da ordem. O planejador escolhe pela estimativa de valores distintos; se ela estiver errada, o HashAggregate estoura a memória e vai para o disco.<\/p>"
+    }
    ],
    "lab": [
     {
@@ -3174,6 +3546,13 @@ const CURSO={
      0,
      ""
     ]
+   ],
+   "onde": [
+    1,
+    0,
+    2,
+    3,
+    0
    ]
   },
   {
@@ -3185,12 +3564,30 @@ const CURSO={
    "caso": "\"O banco está lento desde as 10h.\" Você tem 15 minutos. Escreva o seu roteiro: o que olha primeiro, segundo e terceiro, e o que cada resposta elimina.",
    "resp": "1) O que mudou às 10h: deploy, carga, plano. 2) O que as sessões ativas esperam agora (wait events): CPU, IO, Lock ou Client. Isso já divide o problema. 3) pg_stat_statements: qual query consome mais tempo total e se a média ou o número de chamadas mudou. 4) O plano dessa query. Só então mexer, uma mudança por vez, com medida antes e depois.",
    "teoria": [
-    "**Tempo total manda.** Em pg_stat_statements, ordene por <code>total_exec_time<\/code>. Uma query de 2 ms chamada 5 milhões de vezes pesa mais que o relatório de 40 s.",
-    "**Pergunte o que está esperando.** <code>wait_event_type<\/code>: vazio = não está esperando nada que o Postgres registre, em geral CPU; IO = leitura ou escrita; Lock = outra transação; LWLock = estrutura interna disputada; Client = esperando a aplicação (não é problema do banco).",
-    "**Taxa, não acumulado.** As views acumulam desde o último reset. Tire duas fotos e compare a diferença.",
-    "**Uma hipótese por vez.** Escreva: \"acho que é X, porque Y; se for, vou ver Z\". Se não vir Z, descarte. É esse músculo que atrofia quando a resposta vem pronta.",
-    "**Configuração vem por último.** A ordem de ganho costuma ser: query e índice, modelo, configuração, máquina maior.",
-    "**Observabilidade mínima:** pg_stat_statements, log_min_duration_statement, log_lock_waits, auto_explain, idade de xid, atraso de réplica, slots, conexões e espaço em disco."
+    {
+     "t": "Comece pelo que mudou",
+     "h": "<p>Banco não fica lento sozinho. Antes de qualquer comando: <b>o que mudou, e quando?<\/b> Deploy, carga, crescimento de tabela, mudança de parâmetro, um cliente novo. \"Desde as 10h\" é uma pista melhor do que qualquer gráfico.<\/p><p>Se uma query ficou 50 vezes mais lenta <b>e o texto dela é o mesmo<\/b>, a primeira suspeita é que o <b>plano mudou<\/b>. O planejador reavalia a cada execução: a estatística foi atualizada, a tabela passou de um tamanho, ou o parâmetro agora cai num valor frequente. Compare o plano de hoje com o que ela deveria ter.<\/p>"
+    },
+    {
+     "t": "O que as sessões estão esperando",
+     "h": "<p>A pergunta que divide o problema ao meio: as sessões ativas estão trabalhando ou esperando? A resposta está em <code>pg_stat_activity<\/code>:<\/p><pre>SELECT wait_event_type, wait_event, state, count(*)\nFROM pg_stat_activity WHERE backend_type = 'client backend'\nGROUP BY 1, 2, 3 ORDER BY 4 DESC;<\/pre><div class=\"tb\"><table><thead><tr><th><code>wait_event_type<\/code><\/th><th>O que está acontecendo<\/th><th>Para onde olhar<\/th><\/tr><\/thead><tbody><tr><td>vazio, em sessão ativa<\/td><td>não espera nada registrado: em geral, está usando <b>CPU<\/b><\/td><td>query que processa linhas demais<\/td><\/tr><tr><td>IO<\/td><td>lendo ou gravando arquivos<\/td><td>cache pequeno, falta de índice, disco lento<\/td><\/tr><tr><td>Lock<\/td><td>esperando outra transação<\/td><td><code>pg_blocking_pids<\/code>, aula 5<\/td><\/tr><tr><td>LWLock<\/td><td>disputando uma estrutura interna em memória<\/td><td>depende de qual<\/td><\/tr><tr><td>Client<\/td><td>esperando a <b>aplicação<\/b><\/td><td>não é o banco<\/td><\/tr><\/tbody><\/table><\/div><p>Dois casos que confundem:<\/p><p><b>Client/ClientRead com estado \"idle in transaction\".<\/b> O banco já respondeu e está parado esperando o próximo comando. A aplicação abriu uma transação e <b>foi fazer outra coisa<\/b>: chamar uma API, processar um arquivo. Enquanto isso, a transação segura locks e pode segurar a limpeza. O conserto é na aplicação.<\/p><p><b>LWLock:BufferMapping.<\/b> Para trazer uma página nova, o Postgres precisa atualizar o índice do <code>shared_buffers<\/code>. Muita espera aqui quer dizer páginas entrando e saindo sem parar: <b>os dados mais usados não cabem na memória<\/b>. Reduza o que é lido (índice) ou aumente <code>shared_buffers<\/code>.<\/p>"
+    },
+    {
+     "t": "Qual query pesa mais",
+     "h": "<p><code>pg_stat_statements<\/code> acumula, por tipo de query, chamadas, tempo e páginas. Ordene por <b><code>total_exec_time<\/code><\/b>, e não pela média:<\/p><div class=\"tb\"><table><thead><tr><th>Query<\/th><th>Média<\/th><th>Chamadas por dia<\/th><th>Tempo total<\/th><\/tr><\/thead><tbody><tr><td>Relatório gerencial<\/td><td>40 s<\/td><td>10<\/td><td>400 s<\/td><\/tr><tr><td>Busca de vaga<\/td><td>2 ms<\/td><td>5 milhões<\/td><td><b>10.000 s<\/b><\/td><\/tr><\/tbody><\/table><\/div><p>Pela média, você otimizaria o relatório. Pelo total, a busca de vaga usa 25 vezes mais do servidor. Baixá-la de 2 para 1 ms devolve 5.000 segundos por dia.<\/p><p>Os contadores somam desde o último reset, que pode ter meses. Para saber do problema <b>de agora<\/b>, tire uma foto, espere 5 minutos, tire outra e compare a diferença.<\/p>"
+    },
+    {
+     "t": "Rápida demais para otimizar",
+     "h": "<p>Às vezes a campeã leva 0,2 ms e é chamada 40 milhões de vezes por hora. Ela já usa o índice certo: não há plano melhor. Mas 40 milhões × 0,2 ms são 8.000 segundos de CPU por hora, mais de 2 CPUs inteiras só para isso.<\/p><p>O problema não é a query, e sim <b>a quantidade<\/b>. Olhe a aplicação:<\/p><ul><li><b>N+1:<\/b> busca 100 pedidos e faz 100 consultas para trazer cada cliente. Um JOIN resolve em uma.<\/li><li><b>Falta de cache:<\/b> a mesma configuração lida a cada requisição.<\/li><li><b>Falta de lote:<\/b> <code>WHERE id = ANY(array)<\/code> em vez de um id por vez.<\/li><\/ul>"
+    },
+    {
+     "t": "Uma hipótese por vez",
+     "h": "<p>Escreva antes de mexer: <b>\"acho que é X, porque vi Y; se for, vou encontrar Z\"<\/b>. Depois procure Z. Se não estiver lá, descarte a hipótese, por mais bonita que fosse. Um exemplo:<\/p><blockquote>Acho que o plano da busca de vaga mudou, porque a média foi de 2 para 90 ms às 10h. Se for, o EXPLAIN vai mostrar Seq Scan onde havia índice, e <code>last_autoanalyze<\/code> vai estar perto das 10h.<\/blockquote><p>Mude uma coisa, meça com a mesma régua (páginas lidas, tempo total), e só então mude outra. Quem muda três e melhora não sabe qual foi, e não aprende nada para a próxima.<\/p><p>A ordem de retorno costuma ser: query e índice, depois modelo de dados, depois configuração, depois máquina maior.<\/p>"
+    },
+    {
+     "t": "O que precisa estar ligado antes do incidente",
+     "h": "<p>Durante o problema é tarde para instalar. Tenha sempre: <code>pg_stat_statements<\/code>; <code>log_min_duration_statement<\/code> (registra as lentas); <code>log_lock_waits<\/code> (registra esperas de lock acima de 1 s); <code>auto_explain<\/code> (registra o plano das lentas); e gráficos de conexões, idade de xid, atraso de réplica, slots e disco livre.<\/p>"
+    }
    ],
    "lab": [
     {
@@ -3298,6 +3695,13 @@ const CURSO={
      0,
      ""
     ]
+   ],
+   "onde": [
+    2,
+    1,
+    1,
+    0,
+    1
    ]
   },
   {
@@ -3309,12 +3713,42 @@ const CURSO={
    "caso": "Escreva no papel, sem executar: para cada garagem, as 3 sessões mais caras do mês, com a posição e a diferença para a primeira colocada. Depois pense: há como fazer sem ordenar a tabela inteira?",
    "resp": "Com janela: row_number() OVER (PARTITION BY garagem_id ORDER BY valor DESC) numa subquery, filtrando rn <= 3, e first_value(valor) para a diferença. Sem ordenar tudo: FROM garagem g CROSS JOIN LATERAL (SELECT … WHERE garagem_id = g.id ORDER BY valor DESC LIMIT 3), com índice (garagem_id, valor): 200 buscas curtas em vez de um sort de 1 milhão.",
    "teoria": [
-    "**Janela não agrupa:** calcula sobre um conjunto de linhas e mantém cada uma. PARTITION BY separa, ORDER BY ordena, e o quadro (<i>frame<\/i>) diz quais linhas entram.",
-    "**Pegadinha do frame:** com ORDER BY, o padrão é RANGE UNBOUNDED PRECEDING até a linha atual, incluindo empates. Por isso <code>last_value<\/code> \"não funciona\" e o acumulado dá saltos em empates. Escreva <code>ROWS BETWEEN …<\/code>.",
-    "**row_number, rank, dense_rank:** sem empate; empate com buraco; empate sem buraco.",
-    "**LATERAL** deixa a subquery da direita usar colunas da esquerda. É o \"para cada linha, faça\" do SQL e o melhor amigo do top-N por grupo com índice.",
-    "**CTE:** desde o 12 é incorporada à query, se usada uma vez e sem efeito colateral. <code>MATERIALIZED<\/code> força a barreira. Recursiva para hierarquias e séries. CTE com DML e RETURNING encadeia escritas numa instrução só.",
-    "**FILTER, GROUPING SETS e DISTINCT ON** economizam muita query. No 18, RETURNING enxerga <code>OLD<\/code> e <code>NEW<\/code>; no 19 há <code>GROUP BY ALL<\/code>."
+    {
+     "t": "GROUP BY junta, janela mantém",
+     "h": "<p><code>GROUP BY<\/code> transforma muitas linhas em uma. Uma <b>função de janela<\/b> calcula sobre um grupo e <b>mantém todas as linhas<\/b>, colocando o resultado ao lado de cada uma.<\/p><pre>SELECT garagem_id, id, valor,\n       sum(valor) OVER (PARTITION BY garagem_id) AS total_da_garagem\nFROM sessao;<\/pre><p>Dentro do <code>OVER<\/code> há três partes: <code>PARTITION BY<\/code> separa em grupos; <code>ORDER BY<\/code> define a ordem dentro do grupo; e o <b>quadro<\/b> (frame) diz quais linhas do grupo entram na conta de cada linha.<\/p>"
+    },
+    {
+     "t": "row_number, rank e dense_rank",
+     "h": "<p>As três numeram pela ordem; a diferença é o empate. Com os valores 20, 20, 10 e 5:<\/p><div class=\"tb\"><table><thead><tr><th>valor<\/th><th>row_number<\/th><th>rank<\/th><th>dense_rank<\/th><\/tr><\/thead><tbody><tr><td>20<\/td><td>1<\/td><td>1<\/td><td>1<\/td><\/tr><tr><td>20<\/td><td>2<\/td><td>1<\/td><td>1<\/td><\/tr><tr><td>10<\/td><td>3<\/td><td><b>3<\/b><\/td><td><b>2<\/b><\/td><\/tr><tr><td>5<\/td><td>4<\/td><td>4<\/td><td>3<\/td><\/tr><\/tbody><\/table><\/div><ul><li><code>row_number<\/code> nunca repete: o empate é desfeito de forma arbitrária.<\/li><li><code>rank<\/code> repete e <b>pula<\/b>: depois de dois primeiros lugares vem o terceiro.<\/li><li><code>dense_rank<\/code> repete e <b>não pula<\/b>: depois de dois primeiros vem o segundo.<\/li><\/ul>"
+    },
+    {
+     "t": "A janela roda depois do WHERE",
+     "h": "<p>O SQL executa nesta ordem: <code>FROM<\/code> → <code>WHERE<\/code> → <code>GROUP BY<\/code> → <code>HAVING<\/code> → <b>janelas<\/b> → <code>DISTINCT<\/code> → <code>ORDER BY<\/code> → <code>LIMIT<\/code>. Quando o WHERE roda, a janela ainda não foi calculada. Por isso <code>WHERE row_number() OVER (…) &lt;= 3<\/code> dá erro. Calcule numa subquery e filtre por fora:<\/p><pre>SELECT * FROM (\n  SELECT *, row_number() OVER (PARTITION BY garagem_id ORDER BY valor DESC) AS rn\n  FROM sessao) t\nWHERE rn &lt;= 3;<\/pre>"
+    },
+    {
+     "t": "A pegadinha do quadro",
+     "h": "<p>Com <code>ORDER BY<\/code> dentro do <code>OVER<\/code>, o quadro padrão não é o grupo inteiro: vai do início <b>até a linha atual<\/b>, incluindo as empatadas com ela. Dois sustos vêm daí:<\/p><ul><li><code>last_value(x)<\/code> devolve o valor da própria linha, e não o último do grupo.<\/li><li>O acumulado dá saltos quando há empate. Com dias 1, 2, 2, 3 e valores 10, 20, 20, 5, o acumulado padrão é 10, <b>50, 50<\/b>, 55. Com <code>ROWS UNBOUNDED PRECEDING<\/code>, é 10, 30, 50, 55.<\/li><\/ul><p>Escreva o quadro sempre que ele importar: <code>ROWS BETWEEN 2 PRECEDING AND CURRENT ROW<\/code> para média móvel de 3 linhas, <code>ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING<\/code> para o grupo inteiro.<\/p>"
+    },
+    {
+     "t": "A última linha de cada grupo",
+     "h": "<p>\"A última sessão de cada cliente\" tem um atalho do Postgres, o <code>DISTINCT ON<\/code>: fica com a <b>primeira linha<\/b> de cada valor, na ordem pedida.<\/p><pre>SELECT DISTINCT ON (cliente_id) *\nFROM sessao\nORDER BY cliente_id, entrada DESC;<\/pre><p>As colunas do <code>DISTINCT ON<\/code> precisam ser as primeiras do <code>ORDER BY<\/code>; o que vem depois decide qual linha vence. Com índice em <code>(cliente_id, entrada DESC)<\/code>, nem ordena.<\/p>"
+    },
+    {
+     "t": "LATERAL: os N primeiros de cada grupo, sem ordenar tudo",
+     "h": "<p>Para \"os 5 maiores de cada cliente\", a solução com <code>row_number()<\/code> ordena a tabela inteira. Com 1 bilhão de linhas, é inviável. Se há índice em <code>(cliente_id, valor DESC)<\/code>, basta visitar cada cliente e pegar as 5 primeiras entradas. É isso que <code>LATERAL<\/code> escreve: uma subquery que <b>roda para cada linha da esquerda<\/b> e pode usar as colunas dela.<\/p><pre>SELECT c.id, t.*\nFROM cliente c\nCROSS JOIN LATERAL (\n  SELECT id, valor FROM sessao s\n  WHERE s.cliente_id = c.id\n  ORDER BY valor DESC LIMIT 5) t;<\/pre><p>São 100 mil buscas curtas, de poucas páginas, em vez de um sort de 1 bilhão. Sem o índice, porém, cada busca leria a tabela toda: LATERAL e índice andam juntos. (<code>CROSS JOIN<\/code> omite clientes sem sessão; use <code>LEFT JOIN LATERAL … ON true<\/code> para mantê-los.)<\/p>"
+    },
+    {
+     "t": "CTE: barreira ou não",
+     "h": "<p><code>WITH x AS (…)<\/code> dá nome a uma subquery. Até o 11, a CTE era sempre calculada por inteiro antes do resto, e um filtro de fora não entrava nela. <b>Desde o 12<\/b>, se ela é usada <b>uma vez só<\/b>, não é recursiva e não altera dados, o Postgres a <b>incorpora à query<\/b> como se fosse uma subquery comum: o filtro entra e o índice é usado.<\/p><p>Se for usada duas ou mais vezes, é calculada uma vez e guardada. Você pode forçar: <code>AS MATERIALIZED<\/code> para calcular à parte, <code>AS NOT MATERIALIZED<\/code> para incorporar.<\/p>"
+    },
+    {
+     "t": "NULL e o NOT IN que devolve vazio",
+     "h": "<p>Em SQL, <code>NULL<\/code> quer dizer \"não sei\". Comparar com ele não dá falso, dá <b>NULL<\/b>: não sei se 5 é igual a algo que não sei.<\/p><p><code>5 NOT IN (1, NULL)<\/code> significa <code>5 &lt;> 1 AND 5 &lt;> NULL<\/code>, ou seja, <code>verdadeiro AND não sei<\/code>, que resulta em <b>NULL<\/b>. E o WHERE só mantém linha quando a condição é <b>verdadeira<\/b>: NULL descarta.<\/p><p>O estrago aparece com subquery. <code>WHERE id NOT IN (SELECT cliente_id FROM bloqueio)<\/code>: basta <b>um<\/b> cliente_id nulo em <code>bloqueio<\/code> para a query devolver <b>zero linhas<\/b>, sem erro. Use <code>NOT EXISTS<\/code>, que não tem esse problema:<\/p><pre>WHERE NOT EXISTS (SELECT 1 FROM bloqueio b WHERE b.cliente_id = c.id)<\/pre>"
+    },
+    {
+     "t": "RETURNING, com o antes e o depois",
+     "h": "<p><code>RETURNING<\/code> devolve as linhas que o comando alterou, o que evita um SELECT em seguida. No 18, ele enxerga os dois lados: <code>UPDATE vaga SET ocupada = true RETURNING old.ocupada, new.ocupada<\/code>. E uma CTE com <code>DELETE … RETURNING<\/code> pode alimentar um INSERT, movendo linhas entre tabelas num comando só, por inteiro ou nada.<\/p>"
+    }
    ],
    "lab": [
     {
@@ -3420,6 +3854,13 @@ const CURSO={
      0,
      ""
     ]
+   ],
+   "onde": [
+    1,
+    2,
+    6,
+    7,
+    4
    ]
   },
   {
@@ -3431,13 +3872,38 @@ const CURSO={
    "caso": "Uma tabela de eventos com 2 bilhões de linhas, só inserção, sempre consultada por intervalo de data e às vezes por um campo dentro do JSON. Que índices você colocaria e quais evitaria?",
    "resp": "BRIN na data: ocupa kB em vez de GB e funciona porque a ordem física acompanha a data. Para o campo do JSON, se é sempre o mesmo, índice B-tree na expressão (dados->>'tipo'), de preferência parcial, ou virar coluna. GIN no documento inteiro só se a busca for livre, porque custa caro na escrita. E partição por data para descartar o antigo.",
    "teoria": [
-    "**GIN:** índice invertido, do elemento para as linhas. Para jsonb (<code>@><\/code>), arrays, texto (<code>tsvector<\/code>, <code>pg_trgm<\/code>). Leitura ótima, escrita cara, suavizada pela lista pendente.",
-    "**jsonb_ops x jsonb_path_ops:** o segundo só atende <code>@><\/code> e jsonpath, mas é menor e mais rápido.",
-    "**BRIN:** guarda mínimo e máximo por faixa de 128 páginas. Minúsculo. No modo padrão (minmax), só serve se os dados estão fisicamente ordenados pela coluna. Há variações (minmax-multi e bloom) que toleram alguma desordem.",
-    "**GiST:** sobreposição e proximidade: faixas, geometria, exclusão (\"não pode haver duas reservas da mesma vaga no mesmo período\"). No 18, <code>WITHOUT OVERLAPS<\/code> faz isso na própria chave.",
-    "**Hash:** só igualdade; vale para chaves longas. **Bloom, SP-GiST:** nichos. Para vetores, HNSW do pgvector.",
-    "**Bitmap scan** combina índices: monta um mapa de páginas e as lê em ordem. Por isso dois índices simples às vezes resolvem um AND ou um OR.",
-    "**Modelagem:** jsonb para o que varia de verdade. O que você filtra, junta ou valida sempre merece coluna. Estatística dentro do jsonb é ruim."
+    {
+     "t": "Por que o B-tree não basta",
+     "h": "<p>O B-tree guarda <b>um valor por linha<\/b>, em ordem. Ele não ajuda quando a linha tem <b>muitos<\/b> valores dentro (um JSON, um array, as palavras de um texto), quando a pergunta é \"se sobrepõe a?\" ou quando a tabela é tão grande que o próprio índice vira um problema. Para isso há outros tipos.<\/p>"
+    },
+    {
+     "t": "GIN: do elemento para as linhas",
+     "h": "<p>O <b>GIN<\/b> é um índice invertido, como o do fim de um livro: para cada palavra, a lista de páginas onde aparece. Num jsonb, ele guarda cada chave e cada valor, com a lista de linhas que os contêm.<\/p><p>O ponto que mais derruba gente: o índice atende <b>operadores específicos<\/b>. O GIN em <code>(dados)<\/code> atende:<\/p><ul><li><code>dados @> '{\"tipo\":\"erro\"}'<\/code> (contém)<\/li><li><code>dados ? 'tipo'<\/code> (tem a chave), <code>?|<\/code> e <code>?&amp;<\/code><\/li><li>jsonpath: <code>@?<\/code> e <code>@@<\/code><\/li><\/ul><p>Ele <b>não<\/b> atende <code>dados->>'tipo' = 'erro'<\/code>. Para você é a mesma pergunta; para o banco, <code>->><\/code> extrai um texto e compara com <code>=<\/code>, e nenhum dos dois é operador do GIN. Resultado: lê a tabela inteira. Ou você reescreve com <code>@><\/code>, ou cria um B-tree na expressão.<\/p><p>A escrita no GIN é cara, porque um documento novo mexe em dezenas de entradas. Para suavizar, elas vão antes para uma <b>lista pendente<\/b>, incorporada depois pelo VACUUM ou quando enche.<\/p>"
+    },
+    {
+     "t": "jsonb_path_ops: menor e mais focado",
+     "h": "<p>Ao criar o GIN, você pode escolher a versão compacta:<\/p><pre>CREATE INDEX ON evento USING gin (dados jsonb_path_ops);<\/pre><p>Em vez de chaves e valores separados, ela guarda um código do <b>caminho completo até o valor<\/b>. O índice fica <b>menor<\/b> e a busca por <code>@><\/code> mais rápida. Em troca, perde <code>?<\/code>, <code>?|<\/code> e <code>?&amp;<\/code> (existência de chave). Se você só usa <code>@><\/code>, é a melhor escolha.<\/p>"
+    },
+    {
+     "t": "Filtra sempre pelo mesmo campo?",
+     "h": "<p>Se toda query procura por <code>tipo<\/code>, um GIN no documento inteiro é um canhão. Duas saídas melhores:<\/p><p><b>Índice de expressão<\/b>, sem mudar a tabela: <code>CREATE INDEX ON evento ((dados->>'tipo'))<\/code>. Se só interessa um valor raro, faça-o parcial, com <code>WHERE dados->>'tipo' = 'erro'<\/code>.<\/p><p><b>Virar coluna:<\/b> <code>tipo text<\/code> de verdade. Ganha estatística própria (o planejador quase não conhece o que está dentro do jsonb), pode ter NOT NULL, CHECK e chave estrangeira, e ocupa menos. Há um meio-termo: coluna gerada, <code>ADD COLUMN tipo text GENERATED ALWAYS AS (dados->>'tipo') STORED<\/code>, que se mantém sozinha.<\/p><p>A regra: <b>o que você filtra, junta ou valida sempre merece coluna<\/b>; o jsonb fica com o que varia de verdade.<\/p>"
+    },
+    {
+     "t": "BRIN: minúsculo, se os dados estão em ordem",
+     "h": "<p>O <b>BRIN<\/b> não aponta para linhas. Ele divide a tabela em faixas de 128 páginas (1 MB) e guarda, para cada uma, o <b>menor e o maior valor<\/b>. Para achar um dia, descarta todas as faixas cujo intervalo não inclui aquele dia e lê as outras.<\/p><p>O tamanho é ridículo: na nossa tabela, 24 kB contra 4 MB do B-tree. Em 2 bilhões de linhas, alguns MB contra dezenas de GB.<\/p><p>Mas depende de <b>ordem física<\/b>. Numa tabela só de inserção com data crescente, cada faixa cobre algumas horas, e o descarte funciona. Num <b>UUID aleatório<\/b>, cada faixa contém valores do começo ao fim: menor \"0001…\", maior \"ffff…\". Nenhuma pode ser descartada, e o índice é <b>inútil<\/b>. UPDATE e DELETE também estragam a ordem com o tempo.<\/p>"
+    },
+    {
+     "t": "uuidv7: identificador único que cresce",
+     "h": "<p>UUID comum (v4) é aleatório. Num B-tree, cada INSERT cai numa página <b>qualquer<\/b> do índice. Quando ele não cabe mais na memória, cada inserção traz uma página do disco e suja outra; as páginas se dividem ao meio e ficam mal preenchidas.<\/p><p>O <b>uuidv7<\/b> começa com a data e hora. Continua único e com os mesmos 16 bytes, mas cada valor é maior que o anterior, então todos entram <b>no fim<\/b> do índice, sempre na mesma página, já em memória. Com 1 milhão de linhas, medi 30 MB de índice contra 38, e a carga levou 40% menos tempo. O 18 traz a função pronta: <code>uuidv7()<\/code>. O cuidado: ele revela quando o registro foi criado.<\/p>"
+    },
+    {
+     "t": "GiST, SP-GiST, Hash e os outros",
+     "h": "<p><b>GiST:<\/b> para \"se sobrepõe\" e \"mais próximo\": intervalos, geometria, distância. Permite regra que UNIQUE não expressa, como \"a mesma vaga não pode ter duas reservas em horários que se cruzam\". No 18 isso cabe na própria chave: <code>PRIMARY KEY (vaga_id, periodo WITHOUT OVERLAPS)<\/code>, com a extensão btree_gist.<\/p><p><b>Hash:<\/b> só igualdade. Vale para valores longos (uma URL), porque guarda só o código de 4 bytes.<\/p><p><b>pg_trgm<\/b> (extensão, com GIN): quebra o texto em trios de letras, e assim <code>LIKE '%123%'<\/code> e <code>ILIKE<\/code> usam índice. O B-tree não atende curinga no início, porque não sabe por onde começar.<\/p><p><b>HNSW<\/b> (extensão pgvector): vizinhos mais próximos entre vetores, para busca por significado.<\/p>"
+    },
+    {
+     "t": "Bitmap: usar dois índices ao mesmo tempo",
+     "h": "<p>Para <code>garagem_id = 5 AND status = 'contestada'<\/code>, com um índice em cada coluna, o Postgres pode consultar os dois, montar um mapa das linhas de cada um, cruzar os mapas (<code>BitmapAnd<\/code>) e só então ir à tabela, lendo as páginas <b>em ordem<\/b>. No teste, foram 177 páginas em vez de 10 mil.<\/p><p>Um índice composto <code>(garagem_id, status)<\/code> ainda seria melhor. Mas dois simples cobrem mais combinações de filtro, e às vezes isso vale mais.<\/p>"
+    }
    ],
    "lab": [
     {
@@ -3550,6 +4016,13 @@ const CURSO={
      0,
      "Ocupa os mesmos 16 bytes."
     ]
+   ],
+   "onde": [
+    4,
+    1,
+    2,
+    3,
+    5
    ]
   },
   {
@@ -3561,13 +4034,34 @@ const CURSO={
    "caso": "Uma tabela de 3 TB, com retenção de 13 meses. O time quer particionar \"para ficar mais rápido\". Que perguntas você faz antes de aceitar? E qual é o ganho mais garantido?",
    "resp": "Perguntas: as queries filtram pela chave de partição? A chave primária pode incluí-la? Quantas partições em 2 anos? Há FK apontando para a tabela? O ganho certo é operacional: expurgo por DROP ou DETACH em vez de DELETE, vacuum por pedaço e índices menores. Query que não filtra pela chave pode ficar mais lenta, porque passa por todas as partições.",
    "teoria": [
-    "**RANGE** (datas), **LIST** (região, tenant), **HASH** (espalhar). Partição é uma tabela normal, com índice, vacuum e estatística próprios.",
-    "**Pruning** elimina partições no planejamento (valor literal) ou na execução (parâmetro ou subquery: \"Subplans Removed\"). Sem a chave no WHERE, não há pruning.",
-    "**Restrição dura:** PRIMARY KEY e UNIQUE precisam conter a chave de partição. Unicidade global só do id não existe.",
-    "**Quantas?** Centenas vão bem; milhares custam em planejamento, locks e memória por conexão. Partição por dia com 10 anos de retenção é armadilha.",
-    "**Vida da partição:** crie as próximas com antecedência (pg_partman), <code>ATTACH<\/code> com CHECK já validado evita varredura longa, <code>DETACH … CONCURRENTLY<\/code> não bloqueia leitura.",
-    "**Partição DEFAULT** salva a inserção sem destino, mas cada nova partição precisa varrê-la. Se usar, monitore-a: o certo é estar vazia.",
-    "**Migrar tabela viva:** criar particionada, copiar em lotes, sincronizar com trigger ou replicação lógica, trocar os nomes com lock curto."
+    {
+     "t": "O que é particionar",
+     "h": "<p>Particionar é dividir uma tabela em várias menores que continuam aparecendo como uma só. A <b>tabela-mãe<\/b> não guarda dados: só a regra. Cada <b>partição<\/b> é uma tabela normal, com arquivo, índices, estatísticas e vacuum próprios.<\/p><pre>CREATE TABLE sessao (…, entrada timestamptz NOT NULL)\n  PARTITION BY RANGE (entrada);\nCREATE TABLE sessao_2026_10 PARTITION OF sessao\n  FOR VALUES FROM ('2026-10-01') TO ('2026-11-01');<\/pre><p>Há três formas: <b>RANGE<\/b> (datas), <b>LIST<\/b> (país, inquilino) e <b>HASH<\/b> (espalhar por igual).<\/p>"
+    },
+    {
+     "t": "Os limites: começo entra, fim não",
+     "h": "<p>Em <code>FROM ('2026-01-01') TO ('2026-02-01')<\/code>, o começo está <b>incluído<\/b> e o fim <b>não<\/b>. Meia-noite de 1º de fevereiro vai para a partição seguinte. É assim para que as partições encostem sem buraco e sem sobreposição: o fim de uma é o começo da outra.<\/p><p>Uma linha sem partição que a receba é recusada com erro. É a falha clássica da virada do ano: ninguém criou a partição de janeiro. Crie com meses de antecedência (pg_partman faz isso) e tenha um alarme.<\/p>"
+    },
+    {
+     "t": "O ganho garantido é o descarte",
+     "h": "<p>Muita gente particiona \"para ficar rápido\" e se frustra. O que é certo:<\/p><ul><li><b>Expurgo.<\/b> Apagar 1 mês de 500 milhões de linhas com DELETE leva horas, gera WAL do tamanho dos dados e deixa lixo para o vacuum. <code>DROP TABLE sessao_2025_10<\/code> leva milissegundos e devolve o disco.<\/li><li><b>Manutenção por pedaço.<\/b> Vacuum, reindex e backup trabalham em partes de 50 GB em vez de uma de 3 TB.<\/li><\/ul><p>A velocidade é <b>condicional<\/b>: só melhora para queries que filtram pela chave de partição. Uma busca só por cliente passa a procurar em <b>todas<\/b> as partições, e pode ficar mais lenta que antes. Para achar poucas linhas, um bom índice numa tabela única é tão rápido quanto.<\/p>"
+    },
+    {
+     "t": "Pruning: descartar partições",
+     "h": "<p><b>Pruning<\/b> é o planejador perceber que certas partições não podem ter o que você pediu, e nem abri-las. Acontece em dois momentos:<\/p><ul><li><b>No planejamento<\/b>, quando o valor está escrito na query. As outras partições nem aparecem no plano.<\/li><li><b>Na execução<\/b>, quando o valor só é conhecido na hora (parâmetro de um plano genérico, resultado de subquery). O plano mostra <code>Subplans Removed: 11<\/code>: onze partições foram descartadas ao rodar.<\/li><\/ul><p>A condição precisa ser <b>direta na chave<\/b>. <code>WHERE date_trunc('month', entrada) = '2026-10-01'<\/code> não faz pruning, porque o planejador não sabe desfazer a função. Escreva <code>entrada >= '2026-10-01' AND entrada &lt; '2026-11-01'<\/code>.<\/p>"
+    },
+    {
+     "t": "Partições demais",
+     "h": "<p>Sem pruning, o planejador precisa considerar <b>cada<\/b> partição: abrir, ler estatísticas, avaliar índices, pegar lock. Com partição por dia e 10 anos de dados, são 3.650. Uma consulta por cliente gasta centenas de milissegundos <b>só planejando<\/b>, antes de ler a primeira linha, e cada conexão guarda os metadados de todas na memória.<\/p><p>O remédio é duplo: menos partições (por mês seriam 120) e queries que incluam a data. Uma regra de partida: até algumas centenas, com cada uma entre poucos GB e umas dezenas de GB.<\/p>"
+    },
+    {
+     "t": "Chave primária e UNIQUE",
+     "h": "<p>Toda PRIMARY KEY e todo UNIQUE <b>precisam incluir a chave de partição<\/b>. O motivo: cada partição tem o próprio índice, e não há um índice global. O banco consegue garantir que um valor não se repete <b>dentro<\/b> de uma partição, mas não entre elas, a não ser que a chave de partição faça parte da regra.<\/p><p>Então, numa tabela particionada por data, <code>UNIQUE (email)<\/code> <b>não é permitido<\/b>; <code>UNIQUE (email, data)<\/code> é, mas quer dizer outra coisa: o mesmo e-mail pode se repetir em datas diferentes. Se a unicidade global é indispensável, use uma tabela auxiliar só com os e-mails ou particione por outra coluna.<\/p>"
+    },
+    {
+     "t": "Entrar e sair sem parar",
+     "h": "<p>Para acrescentar uma tabela grande já existente como partição, usa-se <code>ATTACH PARTITION<\/code>. O banco precisa ter certeza de que todas as linhas respeitam o limite, e para isso <b>lê a tabela inteira<\/b>, segurando lock.<\/p><p>O truque é provar antes: crie um <b>CHECK igual ao limite<\/b>, validado com calma.<\/p><pre>ALTER TABLE s_out ADD CONSTRAINT lim\n  CHECK (entrada >= '2026-10-01' AND entrada &lt; '2026-11-01') NOT VALID;\nALTER TABLE s_out VALIDATE CONSTRAINT lim;       -- lê, sem parar ninguém\nALTER TABLE sessao ATTACH PARTITION s_out\n  FOR VALUES FROM ('2026-10-01') TO ('2026-11-01');  -- instantâneo<\/pre><p>Ele vê o CHECK e dispensa a leitura (a coluna também deve ser NOT NULL). Para sair, <code>DETACH PARTITION … CONCURRENTLY<\/code> tira a partição sem bloquear leituras nem escritas.<\/p><p>Cuidado com a partição <b>DEFAULT<\/b>, que recebe o que não coube em nenhuma: a cada partição nova, o banco precisa varrê-la para ver se há linhas que deveriam mudar.<\/p>"
+    }
    ],
    "lab": [
     {
@@ -3671,6 +4165,13 @@ const CURSO={
      0,
      "Evita a varredura sob lock."
     ]
+   ],
+   "onde": [
+    5,
+    2,
+    1,
+    3,
+    6
    ]
   },
   {
@@ -3682,13 +4183,38 @@ const CURSO={
    "caso": "Classifique para uma tabela de 500 milhões de linhas, em uso: (a) ADD COLUMN com DEFAULT 0; (b) ADD COLUMN DEFAULT gen_random_uuid(); (c) int para bigint; (d) SET NOT NULL; (e) ADD FOREIGN KEY; (f) CREATE INDEX. O que é seguro e como fazer os outros?",
    "resp": "(a) segura: só catálogo. (b) reescreve: adicione sem default e preencha em lotes. (c) reescreve com lock total: coluna nova, sincronização e troca. (d) varre a tabela com lock: antes, CHECK NOT VALID e VALIDATE (ou, no 18, NOT NULL … NOT VALID). (e) use NOT VALID e depois VALIDATE. (f) use CONCURRENTLY.",
    "teoria": [
-    "**Três perguntas para todo DDL:** que lock pega? Por quanto tempo? Reescreve ou varre a tabela?",
-    "**Padrão em dois tempos:** adicionar a regra <code>NOT VALID<\/code> (instantâneo, vale para linhas novas) e <code>VALIDATE<\/code> depois, com lock fraco. Serve para CHECK, FK e, no 18, NOT NULL.",
-    "**CREATE INDEX CONCURRENTLY** varre duas vezes, espera transações antigas, não roda dentro de transação e, se falhar, deixa um índice INVALID para você apagar.",
-    "**lock_timeout sempre.** O perigo do DDL \"instantâneo\" é a fila que ele forma enquanto espera (aula 5).",
-    "**Expandir e contrair:** adicionar o novo → escrever nos dois → preencher → ler do novo → remover o velho. Cada passo é reversível e a aplicação antiga continua funcionando.",
-    "**Preenchimento em lotes:** por faixa de chave, com COMMIT a cada lote e pausa, para o vacuum e a réplica acompanharem.",
-    "**Ferramentas:** Flyway e Liquibase ordenam e registram. Elas não sabem se o script é seguro. No Flyway, script com CONCURRENTLY precisa de <code>executeInTransaction=false<\/code>."
+    {
+     "t": "Três perguntas para qualquer DDL",
+     "h": "<p>Antes de rodar um ALTER em produção, responda: <b>qual lock ele pega? Por quanto tempo? Ele lê ou reescreve a tabela?<\/b> Quase todo ALTER TABLE pega ACCESS EXCLUSIVE, que para tudo. Se dura 5 ms, ninguém nota. Se reescreve 500 milhões de linhas, é uma parada de horas.<\/p><div class=\"tb\"><table><thead><tr><th>Operação<\/th><th>Trabalho<\/th><th>Perigo<\/th><\/tr><\/thead><tbody><tr><td>ADD COLUMN, com ou sem DEFAULT constante<\/td><td>só catálogo<\/td><td>nenhum, fora a fila<\/td><\/tr><tr><td>ADD COLUMN com DEFAULT que muda por linha<\/td><td>reescreve tudo<\/td><td>alto<\/td><\/tr><tr><td>int → bigint<\/td><td>reescreve tudo e refaz índices<\/td><td>alto<\/td><\/tr><tr><td>varchar(50) → varchar(100), ou → text<\/td><td>só catálogo<\/td><td>nenhum<\/td><\/tr><tr><td>SET NOT NULL<\/td><td>lê tudo<\/td><td>médio<\/td><\/tr><tr><td>ADD CHECK ou FOREIGN KEY<\/td><td>lê tudo<\/td><td>médio<\/td><\/tr><tr><td>CREATE INDEX<\/td><td>lê tudo, bloqueia escrita<\/td><td>alto<\/td><\/tr><tr><td>DROP COLUMN<\/td><td>só catálogo<\/td><td>nenhum no banco<\/td><\/tr><\/tbody><\/table><\/div>"
+    },
+    {
+     "t": "ADD COLUMN com DEFAULT",
+     "h": "<p>Até o 10, adicionar coluna com DEFAULT reescrevia a tabela. <b>Desde o 11<\/b>, se o valor é <b>constante<\/b>, ele fica guardado uma vez no catálogo: \"quem não tem esta coluna gravada, considere 0\". As linhas antigas não são tocadas, e é <b>quase imediato<\/b> mesmo com 1 bilhão de linhas.<\/p><p>Já <code>DEFAULT gen_random_uuid()<\/code> precisa de um valor diferente por linha, então reescreve tudo. <code>DEFAULT now()<\/code> é constante para este fim: calcula uma vez, na hora do ALTER.<\/p>"
+    },
+    {
+     "t": "Coluna obrigatória com valor calculado",
+     "h": "<p>Você precisa de uma coluna NOT NULL, com valor que depende de cada linha, em 800 milhões de linhas. Num comando só, é parada longa. Em passos:<\/p><ol start=\"1\"><li><code>ADD COLUMN regiao text;<\/code> nula, sem default: instantâneo.<\/li><li>A aplicação passa a preenchê-la nas linhas novas.<\/li><li>Preencher as antigas <b>em lotes<\/b> de 10 a 100 mil, com COMMIT entre eles.<\/li><li>Garantir o NOT NULL em dois tempos (veja a seguir).<\/li><\/ol><p>Por que não um UPDATE único de madrugada? Ele criaria 800 milhões de versões mortas (a tabela dobra), seguraria locks e a limpeza por horas, atrasaria a réplica e, se falhasse aos 95%, perderia tudo.<\/p>"
+    },
+    {
+     "t": "NOT VALID e depois VALIDATE",
+     "h": "<p>Para acrescentar uma regra sem travar, separe <b>valer daqui para a frente<\/b> de <b>conferir o passado<\/b>:<\/p><pre>ALTER TABLE sessao ADD CONSTRAINT fk_garagem\n  FOREIGN KEY (garagem_id) REFERENCES garagem NOT VALID;\nALTER TABLE sessao VALIDATE CONSTRAINT fk_garagem;<\/pre><p>O primeiro é instantâneo: linhas novas já são conferidas. O segundo lê a tabela toda, mas com um lock fraco (SHARE UPDATE EXCLUSIVE): <b>não bloqueia leitura nem escrita<\/b>. Funciona para CHECK, FOREIGN KEY e, no 18, também para NOT NULL. Até o 17, para NOT NULL, cria-se um <code>CHECK (col IS NOT NULL) NOT VALID<\/code>, valida-se, e o <code>SET NOT NULL<\/code> aproveita o CHECK e não relê a tabela.<\/p>"
+    },
+    {
+     "t": "CREATE INDEX CONCURRENTLY",
+     "h": "<p>O <code>CREATE INDEX<\/code> comum bloqueia toda escrita enquanto lê a tabela. Com <code>CONCURRENTLY<\/code>, ele não bloqueia. Em troca:<\/p><ul><li>lê a tabela <b>duas vezes<\/b> e espera terminarem as transações que já estavam abertas, então demora mais;<\/li><li>se falhar no meio (deadlock, valor duplicado, cancelamento), <b>sobra um índice INVALID<\/b>: não serve para leitura, mas continua custando em cada escrita. Apague com <code>DROP INDEX CONCURRENTLY<\/code> e tente de novo. Para achá-los: <code>SELECT indexrelid::regclass FROM pg_index WHERE NOT indisvalid;<\/code><\/li><li><b>não roda dentro de transação<\/b>, porque faz vários commits por dentro.<\/li><\/ul><p>Este último ponto quebra ferramentas de migração, que abrem uma transação por script: \"CREATE INDEX CONCURRENTLY cannot run inside a transaction block\". Não tire o CONCURRENTLY: diga à ferramenta para rodar <b>aquele script fora de transação<\/b>. No Flyway, um arquivo ao lado do script, <code>V12__indice.sql.conf<\/code>, com <code>executeInTransaction=false<\/code>. E deixe só esse comando no script.<\/p>"
+    },
+    {
+     "t": "DROP COLUMN não devolve espaço",
+     "h": "<p><code>DROP COLUMN<\/code> é instantâneo porque só marca a coluna como removida no catálogo. Os dados continuam em cada linha antiga. Medi: tabela de 23 MB, removi a coluna que era quase tudo, e ela continuou com <b>23 MB<\/b>. O espaço volta aos poucos, conforme as linhas são atualizadas, ou de uma vez reescrevendo a tabela (VACUUM FULL: caiu para 3,5 MB).<\/p><p>O perigo do DROP COLUMN é outro: não tem volta sem restaurar um backup.<\/p>"
+    },
+    {
+     "t": "Expandir e contrair",
+     "h": "<p><b>Renomear<\/b> uma coluna é instantâneo no banco, e derruba a aplicação: a versão que está no ar procura o nome antigo e recebe \"column does not exist\". Durante um deploy, as duas versões da aplicação convivem por minutos ou horas, e o banco precisa servir às duas.<\/p><p>O padrão que resolve se chama expandir e contrair:<\/p><ol start=\"1\"><li><b>Expandir:<\/b> criar a coluna nova, ao lado da antiga.<\/li><li>Aplicação escreve nas <b>duas<\/b> e continua lendo da antiga.<\/li><li>Copiar o passado, em lotes.<\/li><li>Aplicação passa a <b>ler da nova<\/b>.<\/li><li><b>Contrair:<\/b> quando ninguém mais usa a antiga, removê-la.<\/li><\/ol><p>São vários deploys, mas cada um é pequeno e tem volta. Vale para renomear, mudar tipo (int → bigint) e dividir tabela.<\/p>"
+    },
+    {
+     "t": "Sempre com limite de espera",
+     "h": "<p>Mesmo o comando de 1 ms precisa conseguir o lock. Se espera atrás de uma transação longa, forma a fila que para tudo (aula 5). Comece todo script de migração com <code>SET lock_timeout = '3s'<\/code> e repita se falhar.<\/p>"
+    }
    ],
    "lab": [
     {
@@ -3795,6 +4321,13 @@ const CURSO={
      0,
      "Por isso, expandir e contrair."
     ]
+   ],
+   "onde": [
+    1,
+    4,
+    3,
+    5,
+    6
    ]
   },
   {
@@ -3806,13 +4339,42 @@ const CURSO={
    "caso": "Uma função marcada como IMMUTABLE lê uma tabela de configuração e é usada num índice de expressão. O que pode dar errado? E por que uma função VOLATILE no WHERE deixa a query lenta?",
    "resp": "O índice guarda o resultado calculado na inserção. Se a configuração muda, o índice fica errado sem aviso: consultas devolvem dados faltando. O IMMUTABLE foi uma mentira ao planejador. Já a VOLATILE é executada para cada linha e não pode servir de condição de índice, então a busca vira seq scan.",
    "teoria": [
-    "**Volatilidade é um contrato.** IMMUTABLE: mesma entrada, mesma saída, sempre. STABLE: constante dentro do comando (lê tabela, now()). VOLATILE (padrão): qualquer coisa, sempre reexecutada.",
-    "**Função SQL simples** (LANGUAGE sql, STABLE ou IMMUTABLE) pode ser incorporada à query e otimizada junto. PL/pgSQL é caixa-preta para o planejador: ele supõe custo 100 e 1.000 linhas de retorno.",
-    "**Função x procedure:** procedure (CALL) pode fazer COMMIT no meio; função não.",
-    "**Laço linha a linha** é o antipadrão clássico. Quase sempre existe uma instrução única equivalente, mais rápida e mais simples.",
-    "**Triggers:** BEFORE altera a linha, AFTER reage. FOR EACH STATEMENT com tabelas de transição (<code>REFERENCING NEW TABLE<\/code>) audita lote de uma vez. Trigger esconde lógica: documente.",
-    "**SECURITY DEFINER** roda com o poder do dono. Sempre com <code>SET search_path<\/code> fixo, ou vira brecha.",
-    "**EXCEPTION** abre subtransação a cada passagem. Em laço de milhões, custa caro; e, se o bloco escreve, cada passagem consome um xid."
+    {
+     "t": "Função, procedure e bloco DO",
+     "h": "<div class=\"tb\"><table><thead><tr><th><\/th><th>Função<\/th><th>Procedure<\/th><th>DO<\/th><\/tr><\/thead><tbody><tr><td>Chama com<\/td><td><code>SELECT f()<\/code><\/td><td><code>CALL p()<\/code><\/td><td><code>DO $$ … $$<\/code><\/td><\/tr><tr><td>Devolve valor<\/td><td>sim<\/td><td>por parâmetro<\/td><td>não<\/td><\/tr><tr><td>Pode dar COMMIT dentro<\/td><td><b>não<\/b><\/td><td><b>sim<\/b><\/td><td><b>sim<\/b><\/td><\/tr><\/tbody><\/table><\/div><p>A função roda <b>dentro<\/b> do comando que a chamou, e não faria sentido confirmar metade de um SELECT. Por isso COMMIT ali dá erro (\"invalid transaction termination\"). Para um processamento em lotes, com COMMIT a cada 10 mil linhas, use procedure ou bloco DO. (E não os chame de dentro de um BEGIN: aí o COMMIT também é recusado.)<\/p>"
+    },
+    {
+     "t": "Volatilidade: o que você promete ao planejador",
+     "h": "<p>Toda função tem uma de três etiquetas, e o planejador <b>acredita<\/b> nela sem conferir:<\/p><div class=\"tb\"><table><thead><tr><th>Etiqueta<\/th><th>Promessa<\/th><th>Exemplos<\/th><th>O que o planejador faz<\/th><\/tr><\/thead><tbody><tr><td>IMMUTABLE<\/td><td>mesma entrada, mesma saída, para sempre<\/td><td><code>lower()<\/code>, <code>abs()<\/code><\/td><td>calcula uma vez; pode ir em índice<\/td><\/tr><tr><td>STABLE<\/td><td>não muda <b>durante um comando<\/b><\/td><td><code>now()<\/code>, <code>current_setting()<\/code>, função que lê tabela<\/td><td>calcula uma vez por comando; pode usar índice<\/td><\/tr><tr><td>VOLATILE (padrão)<\/td><td>pode mudar a cada chamada<\/td><td><code>random()<\/code>, <code>clock_timestamp()<\/code>, <code>nextval()<\/code><\/td><td>executa para <b>cada linha<\/b><\/td><\/tr><\/tbody><\/table><\/div><p><code>now()<\/code> é STABLE: devolve a hora do <b>início da transação<\/b>, a mesma em todos os comandos dela. Quem precisa da hora real a cada chamada usa <code>clock_timestamp()<\/code>.<\/p><p>O esquecimento comum é não escrever nada e ficar com VOLATILE. <code>WHERE id = minha_funcao()<\/code> com uma função VOLATILE vira leitura da tabela inteira, porque o resultado poderia ser outro a cada linha. A mesma função marcada como STABLE vira uma busca no índice. Uma palavra.<\/p>"
+    },
+    {
+     "t": "Mentir em IMMUTABLE",
+     "h": "<p>O índice de expressão guarda o resultado calculado <b>no momento da gravação<\/b>. Suponha <code>faixa_preco(valor)<\/code>, marcada IMMUTABLE, que lê os limites numa tabela de parâmetros, e um índice em <code>faixa_preco(valor)<\/code>.<\/p><p>Um dia alguém muda os limites. O índice continua com as faixas <b>antigas<\/b>. Uma busca por <code>faixa_preco(valor) = 'alta'<\/code> usa o índice e devolve as linhas erradas, <b>sem nenhum erro<\/b>. A mesma busca lendo a tabela devolveria outras. É um dos defeitos mais difíceis de achar.<\/p><p>Se a função lê tabela, ela é STABLE, e o Postgres recusa criar o índice com ela. Essa recusa é uma proteção, não um incômodo a contornar.<\/p>"
+    },
+    {
+     "t": "SQL ou PL/pgSQL",
+     "h": "<p>Uma função simples escrita em <code>LANGUAGE sql<\/code> pode ser <b>incorporada<\/b>: o planejador troca a chamada pelo conteúdo e otimiza tudo junto. Uma em PL/pgSQL é uma caixa fechada: ele supõe custo 100 e, se devolve tabela, 1.000 linhas, sejam 3 ou 3 milhões. Para uma conta ou uma consulta única, prefira SQL. PL/pgSQL é para quando há lógica: laço, condição, tratamento de erro.<\/p><p>E desconfie de laço linha a linha: quase sempre existe um <code>UPDATE … FROM<\/code> ou <code>INSERT … SELECT<\/code> equivalente, muitas vezes mais rápido.<\/p>"
+    },
+    {
+     "t": "SECURITY DEFINER e search_path",
+     "h": "<p>Normalmente a função roda com os privilégios de <b>quem chama<\/b>. Com <code>SECURITY DEFINER<\/code>, roda com os de <b>quem a criou<\/b>. Serve para dar acesso controlado: o usuário não lê a tabela de salários, mas pode chamar a função que devolve só a média.<\/p><p>O risco: se a função diz <code>SELECT … FROM salario<\/code>, sem schema, o Postgres procura <code>salario<\/code> conforme o <b>search_path de quem chamou<\/b>. Um usuário mal-intencionado cria um objeto com o mesmo nome num schema dele, põe esse schema na frente e chama a função. O código <b>dele<\/b> roda com o poder do <b>dono<\/b>: é uma escalada de privilégio.<\/p><p>A defesa é fixar o caminho na própria função:<\/p><pre>CREATE FUNCTION media_salarial() RETURNS numeric\nLANGUAGE sql STABLE SECURITY DEFINER\nSET search_path = rh, pg_temp\nAS $$ SELECT avg(valor) FROM salario $$;<\/pre>"
+    },
+    {
+     "t": "Bloco EXCEPTION custa",
+     "h": "<p>Para poder desfazer só aquele pedaço em caso de erro, cada passagem por um bloco com <code>EXCEPTION<\/code> abre uma <b>subtransação<\/b>, um ponto de retorno interno. Uma ou duas, tudo bem. Num laço de 1 milhão de linhas, é 1 milhão de subtransações: mais lento e, se o bloco escreve, cada uma consome um xid (medi: 1.000 passagens com INSERT gastaram 1.000 xids).<\/p><p>Muitas subtransações numa mesma transação ainda atrapalham <b>os outros<\/b>, que precisam consultá-las para saber o que está visível. Se o motivo do EXCEPTION é \"ignorar duplicado\", troque por <code>ON CONFLICT DO NOTHING<\/code>.<\/p>"
+    },
+    {
+     "t": "Inserir ou atualizar, sem corrida",
+     "h": "<p>\"Procuro; se não existe, insiro\" tem uma falha: entre o SELECT e o INSERT, outro processo pode inserir o mesmo. Os dois não acharam, os dois inserem, e há duplicata. <code>SELECT … FOR UPDATE<\/code> não ajuda: não há linha para travar.<\/p><p>A garantia precisa ser do banco, em duas partes: uma restrição <b>UNIQUE<\/b>, que torna a duplicata impossível, e <b><code>ON CONFLICT<\/code><\/b>, que diz o que fazer quando ela seria criada:<\/p><pre>INSERT INTO saldo (cliente_id, pontos) VALUES (7, 10)\nON CONFLICT (cliente_id) DO UPDATE SET pontos = saldo.pontos + EXCLUDED.pontos;<\/pre><p><code>EXCLUDED<\/code> é a linha que você tentou inserir. O comando é atômico: não existe intervalo para a corrida.<\/p>"
+    },
+    {
+     "t": "Buracos na sequência",
+     "h": "<p>Uma sequência entrega números sem repetir e <b>não volta atrás<\/b>. Se a transação dá ROLLBACK, o número já foi gasto. Se o INSERT cai no <code>ON CONFLICT<\/code>, também. Uma queda do servidor pode pular até 32, que estavam reservados.<\/p><p>Por isso um id faltando <b>não é sinal de linha apagada<\/b>. É assim de propósito: devolver números obrigaria cada transação a esperar as outras. Se a lei exige numeração sem buraco (nota fiscal), use uma tabela de contador com <code>UPDATE … RETURNING<\/code>, sabendo que ela vira uma fila.<\/p>"
+    },
+    {
+     "t": "Triggers",
+     "h": "<p>Um trigger roda uma função quando a tabela muda. <code>BEFORE<\/code> pode alterar a linha antes de gravar; <code>AFTER<\/code> reage depois. <code>FOR EACH ROW<\/code> dispara uma vez por linha; <code>FOR EACH STATEMENT<\/code>, com <code>REFERENCING NEW TABLE AS novas<\/code>, dispara uma vez e recebe todas de uma vez, muito mais barato em lote. O custo oculto: quem lê a aplicação não vê o que o trigger faz. Documente.<\/p>"
+    }
    ],
    "lab": [
     {
@@ -3910,6 +4472,13 @@ const CURSO={
      0,
      ""
     ]
+   ],
+   "onde": [
+    1,
+    0,
+    4,
+    5,
+    7
    ]
   },
   {
@@ -3921,13 +4490,34 @@ const CURSO={
    "caso": "O time de BI precisa ler todas as tabelas do schema público, inclusive as que ainda serão criadas, e nada mais. Escreva os comandos de cabeça. Onde quase todo mundo erra?",
    "resp": "CREATE ROLE leitura NOLOGIN; GRANT CONNECT no banco; GRANT USAGE ON SCHEMA; GRANT SELECT ON ALL TABLES; e ALTER DEFAULT PRIVILEGES … GRANT SELECT para as futuras. Depois GRANT leitura TO usuario. O erro clássico: ALTER DEFAULT PRIVILEGES só vale para objetos criados pela role que executou (ou pela indicada em FOR ROLE). Se outra role cria a tabela, o BI não enxerga. Alternativa pronta: pg_read_all_data, que cobre as futuras mas lê <b>todos<\/b> os schemas, mais do que o caso pede.",
    "teoria": [
-    "**Role é usuário e grupo.** Padrão recomendado: roles de função sem login (leitura, escrita, dono) e roles de pessoa ou aplicação com login, que as herdam.",
-    "**Camadas:** pg_hba.conf (de onde e como entra) → CONNECT no banco → USAGE no schema → privilégio no objeto → RLS na linha. Erro de permissão se investiga nessa ordem.",
-    "**Dono não é aplicação.** A aplicação usa uma role que não é dona das tabelas: não faz DDL e não ignora RLS.",
-    "**RLS:** <code>ENABLE ROW LEVEL SECURITY<\/code> mais políticas USING (o que vê) e WITH CHECK (o que pode gravar). O dono ignora, a menos que haja FORCE. Superusuário e BYPASSRLS sempre ignoram.",
-    "**search_path** é superfície de ataque. Desde o 15, o schema public não aceita CREATE de qualquer um.",
-    "**Senha:** SCRAM-SHA-256. md5 está em descontinuação. Prefira credencial rotacionada ou IAM.",
-    "**Auditoria:** pgAudit para comandos; log_connections para acesso."
+    {
+     "t": "Usuário e grupo são a mesma coisa",
+     "h": "<p>No Postgres só existe <b>role<\/b>. Se pode conectar (<code>LOGIN<\/code>), chamamos de usuário; se serve para juntar permissões (<code>NOLOGIN<\/code>), de grupo. Uma role pode ser membro de outra e herdar o que ela pode fazer.<\/p><p>O desenho que funciona: roles de <b>função<\/b>, sem login (<code>leitura<\/code>, <code>escrita<\/code>, <code>dono<\/code>), recebem os privilégios; roles de <b>pessoa ou aplicação<\/b>, com login, só recebem a participação nelas. Quando alguém sai, você remove o login, sem caçar permissões espalhadas.<\/p>"
+    },
+    {
+     "t": "As camadas até chegar na linha",
+     "h": "<p>Para ler uma tabela, é preciso passar por todas, nesta ordem:<\/p><div class=\"tb\"><table><thead><tr><th>Camada<\/th><th>O que permite<\/th><th>Erro típico quando falta<\/th><\/tr><\/thead><tbody><tr><td><code>pg_hba.conf<\/code><\/td><td>conectar daquele endereço, com aquele método<\/td><td>\"no pg_hba.conf entry for host…\"<\/td><\/tr><tr><td><code>CONNECT<\/code> no banco<\/td><td>entrar no banco<\/td><td>\"permission denied for database\"<\/td><\/tr><tr><td><code>USAGE<\/code> no schema<\/td><td>enxergar o que há dentro do schema<\/td><td>\"permission denied for <b>schema<\/b> fin\"<\/td><\/tr><tr><td><code>SELECT<\/code> na tabela<\/td><td>ler a tabela<\/td><td>\"permission denied for <b>table<\/b> t\"<\/td><\/tr><tr><td>Política de RLS<\/td><td>ver aquelas linhas<\/td><td>nenhum: elas só não aparecem<\/td><\/tr><\/tbody><\/table><\/div><p>O tropeço mais comum é o terceiro: dar <code>GRANT SELECT<\/code> na tabela e esquecer <code>GRANT USAGE ON SCHEMA fin TO leitura<\/code>. O schema é como uma pasta: ter a chave da gaveta não adianta se a sala está trancada. A mensagem diz a camada; leia-a até o fim.<\/p>"
+    },
+    {
+     "t": "Tabelas que ainda não existem",
+     "h": "<p><code>GRANT SELECT ON ALL TABLES IN SCHEMA public TO leitura<\/code> age sobre as tabelas que existem <b>naquele instante<\/b>. A que for criada amanhã <b>não<\/b> entra.<\/p><p>Para as futuras:<\/p><pre>ALTER DEFAULT PRIVILEGES FOR ROLE dono_app IN SCHEMA public\n  GRANT SELECT ON TABLES TO leitura;<\/pre><p>O detalhe que quase todo mundo erra é o <code>FOR ROLE<\/code>. O padrão vale só para tabelas <b>criadas por aquela role<\/b>. Se você o define como <code>postgres<\/code> e quem cria as tabelas é <code>flyway<\/code>, nada acontece. Precisa dos dois comandos: um para o que já existe, outro para o que virá.<\/p>"
+    },
+    {
+     "t": "Ler tudo sem ser superusuário",
+     "h": "<p>Existem roles prontas para tarefas administrativas:<\/p><div class=\"tb\"><table><thead><tr><th>Role<\/th><th>O que dá<\/th><\/tr><\/thead><tbody><tr><td><code>pg_read_all_data<\/code><\/td><td>SELECT em <b>todas<\/b> as tabelas e USAGE em todos os schemas, inclusive futuros<\/td><\/tr><tr><td><code>pg_write_all_data<\/code><\/td><td>INSERT, UPDATE e DELETE em todas<\/td><\/tr><tr><td><code>pg_monitor<\/code><\/td><td>ver estatísticas e configurações; <b>não<\/b> lê os dados das tabelas<\/td><\/tr><tr><td><code>pg_signal_backend<\/code><\/td><td>cancelar e derrubar sessões de quem não é superusuário<\/td><\/tr><\/tbody><\/table><\/div><p>Para um backup lógico ou uma ferramenta de catálogo, <code>GRANT pg_read_all_data TO ferramenta<\/code> resolve. Para o BI que só deve ver um schema, é demais: use GRANT.<\/p>"
+    },
+    {
+     "t": "A aplicação não deve ser a dona",
+     "h": "<p>Quem cria a tabela é o <b>dono<\/b>, e o dono pode tudo nela: ALTER, DROP, TRUNCATE. Além disso, <b>ignora o RLS<\/b>. Se a aplicação conecta como dona, uma injeção de SQL pode apagar a tabela, e as políticas de linha que você escreveu não valem para ela.<\/p><p>Separe: uma role <code>dono_app<\/code>, usada só pelas migrações, cria os objetos; outra, <code>app<\/code>, recebe SELECT, INSERT, UPDATE e DELETE, e é com ela que o sistema roda.<\/p>"
+    },
+    {
+     "t": "RLS: permissão por linha",
+     "h": "<p>Com <b>Row Level Security<\/b>, a tabela filtra sozinha. Num sistema com vários clientes, cada um só vê o que é seu, mesmo que o programador esqueça o WHERE:<\/p><pre>ALTER TABLE sessao ENABLE ROW LEVEL SECURITY;\nCREATE POLICY por_garagem ON sessao\n  USING (garagem_id = current_setting('app.garagem', true)::int);<\/pre><p><code>USING<\/code> decide o que pode ser visto, alterado ou apagado. <code>WITH CHECK<\/code> decide o que pode ser gravado; se você não escreve, vale o USING também para a escrita. Ativou sem criar política? Ninguém vê nada: falha fechado.<\/p><p>Quem ignora o RLS: superusuários, roles com <code>BYPASSRLS<\/code> e o <b>dono da tabela<\/b>. Para valer também para o dono: <code>ALTER TABLE sessao FORCE ROW LEVEL SECURITY<\/code>.<\/p><p>A política vira um filtro em <b>toda<\/b> query, então a coluna dela precisa de índice. E com PgBouncer em modo transação, defina a variável com <code>SET LOCAL<\/code>, dentro da transação, para não vazar para o próximo cliente.<\/p>"
+    },
+    {
+     "t": "Senha e search_path",
+     "h": "<p>Use <code>scram-sha-256<\/code> (o padrão); o <code>md5<\/code> está em descontinuação e avisa isso no 18. Melhor ainda é credencial que troca sozinha, por IAM ou cofre. Desde o 15, usuários comuns não podem mais criar objetos no schema <code>public<\/code>, o que fecha a porta do ataque de search_path visto na aula 15. Bancos atualizados de versões antigas <b>mantêm<\/b> a permissão velha: confira e rode <code>REVOKE CREATE ON SCHEMA public FROM PUBLIC<\/code>.<\/p>"
+    }
    ],
    "lab": [
     {
@@ -4025,6 +4615,13 @@ const CURSO={
      0,
      "pg_monitor é para estatísticas."
     ]
+   ],
+   "onde": [
+    2,
+    1,
+    5,
+    4,
+    3
    ]
   },
   {
@@ -4036,13 +4633,34 @@ const CURSO={
    "caso": "Às 15h07 alguém rodou DELETE sem WHERE na tabela de clientes. Há backup diário das 2h e WAL arquivado. Descreva o plano, passo a passo, incluindo o que você NÃO faz.",
    "resp": "Não restauro por cima da produção. Paro a escrita na tabela afetada, se possível. Subo uma instância nova a partir do backup das 2h, com recovery_target_time às 15h06, confiro os dados e trago só a tabela perdida (pg_dump ou COPY), reconciliando o que entrou depois. Registro o horário exato pelo log ou pg_waldump. RPO: quase zero; RTO: tempo de restaurar e reaplicar o WAL.",
    "teoria": [
-    "**RPO** é quanto dado você aceita perder. **RTO** é quanto tempo aceita ficar fora. Toda estratégia responde a esses dois números.",
-    "**Lógico (pg_dump):** por banco ou tabela, portátil entre versões, consistente num instante, lento para restaurar. Não leva roles (use <code>pg_dumpall --globals-only<\/code>).",
-    "**Físico (pg_basebackup):** cópia dos arquivos do cluster inteiro mais o WAL do período. Rápido, mesma versão. Com WAL arquivado, permite PITR.",
-    "**PITR** = backup físico + todo o WAL até o alvo. O alvo pode ser hora, LSN, xid ou ponto nomeado (<code>pg_create_restore_point<\/code>).",
-    "**Incremental** no 17 em diante: <code>pg_basebackup --incremental<\/code> com <code>summarize_wal<\/code>, juntado por <code>pg_combinebackup<\/code>. Em produção, pgBackRest ou Barman.",
-    "**archive_command que falha** acumula WAL até encher o disco. Monitore <code>pg_stat_archiver.failed_count<\/code>.",
-    "**Backup não testado não é backup.** Réplica também não é: o DELETE replica em milissegundos."
+    {
+     "t": "RPO e RTO: as duas perguntas",
+     "h": "<p>Antes de escolher ferramenta, responda com o negócio:<\/p><ul><li><b>RPO<\/b> (Recovery Point Objective): <b>quanto dado aceito perder?<\/b> Backup só às 2h e desastre às 15h são 13 horas perdidas. Com WAL arquivado, poucos minutos.<\/li><li><b>RTO<\/b> (Recovery Time Objective): <b>quanto tempo aceito ficar fora?<\/b> É o tempo de perceber, decidir, restaurar, aplicar o WAL e conferir.<\/li><\/ul><p>O RTO engana. Copiar 4 TB a 200 MB/s leva <b>cinco horas e meia<\/b>, antes de aplicar qualquer WAL. Se o combinado é 30 minutos e ninguém nunca ensaiou, a resposta honesta é \"não sei se cumprimos; vamos ensaiar e medir\". Backup nunca restaurado é uma esperança, não um backup.<\/p>"
+    },
+    {
+     "t": "Réplica não é backup",
+     "h": "<p>A réplica protege contra a <b>máquina<\/b> quebrar. Não protege contra um <b>erro<\/b>: um <code>DELETE<\/code> sem WHERE chega a ela em milissegundos, e agora há dois bancos sem os dados. O mesmo vale para um DROP TABLE ou um bug que corrompe valores.<\/p><p>Backup é uma cópia <b>parada no tempo<\/b>, separada, de preferência em outra conta, onde quem apagou a produção não alcança.<\/p>"
+    },
+    {
+     "t": "Lógico: pg_dump",
+     "h": "<p><code>pg_dump<\/code> gera os comandos que recriam o banco: tabelas, dados, índices, funções. Serve para levar uma tabela, mudar de versão ou de provedor. É lento para restaurar, porque reconstrói cada índice. Não leva roles: use também <code>pg_dumpall --globals-only<\/code>.<\/p><p>Ele <b>não bloqueia escrita<\/b>. Tira um snapshot no começo e lê tudo naquele retrato. Mas tem dois efeitos colaterais enquanto roda, o que pode levar horas:<\/p><ul><li>segura o <b>snapshot<\/b>, então o VACUUM não limpa o que morreu depois do início, no banco inteiro;<\/li><li>mantém um lock ACCESS SHARE em cada tabela, que <b>conflita com DDL<\/b>. Um ALTER TABLE vai esperar por ele, e formar a fila da aula 5. Não agende migração junto com dump.<\/li><\/ul>"
+    },
+    {
+     "t": "Físico: pg_basebackup",
+     "h": "<p>Copia os <b>arquivos<\/b> do servidor inteiro, mais o WAL gerado durante a cópia. É rápido, porque não reconstrói nada, e é a base para voltar no tempo.<\/p><p>A limitação: os arquivos só servem à <b>mesma versão principal<\/b>. O formato interno muda entre versões, então uma cópia do 16 <b>não abre<\/b> no 18. Para mudar de versão, use pg_dump, <code>pg_upgrade<\/code> ou replicação lógica. Também não dá para restaurar uma tabela só: vem tudo.<\/p><p>A partir do 17 há cópia <b>incremental<\/b>: só as páginas que mudaram desde a anterior. Em produção, use uma ferramenta que cuide de paralelismo, retenção e verificação, como pgBackRest ou Barman.<\/p>"
+    },
+    {
+     "t": "Voltar no tempo: PITR",
+     "h": "<p><b>PITR<\/b> (point-in-time recovery) junta as duas peças: a cópia física diz como tudo estava às 2h; o WAL arquivado diz tudo o que mudou depois. Restaura-se a cópia e reaplica-se o WAL <b>até o instante que você escolher<\/b>:<\/p><pre>restore_command = 'cp /arquivo/%f %p'\nrecovery_target_time = '2026-12-28 15:06:00-03'<\/pre><p>Mais um arquivo vazio <code>recovery.signal<\/code>, e ligue. O servidor aplica até 15h06 e para, em modo leitura, para você conferir.<\/p><p>Faça <b>sempre em outra instância<\/b>. Restaurar por cima da produção troca \"perdi uma tabela\" por \"perdi tudo o que entrou desde as 15h07\". Suba ao lado, copie só a tabela e devolva.<\/p>"
+    },
+    {
+     "t": "Arquivamento parado",
+     "h": "<p>Cada segmento de WAL tem 16 MB. Com <code>archive_mode = on<\/code>, o Postgres chama o <code>archive_command<\/code> para copiar cada um e <b>só recicla o que foi copiado com sucesso<\/b>. Se o comando falha (bucket sem permissão, disco de destino cheio), ele tenta de novo, para sempre, e os segmentos <b>se acumulam em pg_wal até encher o disco<\/b>. Disco cheio é banco parado.<\/p><p>É de propósito: descartar WAL não arquivado quebraria a sequência, e o backup não passaria daquele ponto. Coloque alarme em <code>failed_count<\/code> e em <code>last_archived_time<\/code>, na view <code>pg_stat_archiver<\/code>.<\/p>"
+    },
+    {
+     "t": "pg_wal crescendo: as duas causas",
+     "h": "<p>Se <code>pg_wal<\/code> cresce sem parar, alguém está impedindo a reciclagem. Olhe nesta ordem:<\/p><ol start=\"1\"><li><code>pg_replication_slots<\/code>: um slot com <code>active = f<\/code> e <code>restart_lsn<\/code> antigo está guardando WAL para uma réplica ou um CDC que não volta.<\/li><li><code>pg_stat_archiver<\/code>: <code>failed_count<\/code> subindo é arquivamento quebrado.<\/li><\/ol><p>Resolva a causa: apagar o slot morto (<code>pg_drop_replication_slot<\/code>) ou consertar o comando. <b>Nunca apague arquivos de <code>pg_wal<\/code> à mão<\/b>: o banco pode não ligar mais.<\/p>"
+    }
    ],
    "lab": [
     {
@@ -4150,6 +4768,13 @@ const CURSO={
      0,
      ""
     ]
+   ],
+   "onde": [
+    1,
+    3,
+    5,
+    2,
+    0
    ]
   },
   {
@@ -4161,12 +4786,38 @@ const CURSO={
    "caso": "O primário caiu. A réplica assíncrona estava 40 MB atrás. Você promove agora? O que pergunta antes, o que se perde e o que precisa garantir sobre o primário antigo?",
    "resp": "Pergunto se o primário volta em minutos e se o negócio aceita perder as transações que estavam nesses 40 MB. Se promovo, essas confirmações somem. O essencial: garantir que o antigo não volte aceitando escrita (split-brain), isolando-o antes. Depois ele volta como réplica, com pg_rewind ou recriado.",
    "teoria": [
-    "**Streaming:** o walsender do primário manda WAL ao walreceiver, e a réplica reaplica as mesmas mudanças de página. Cópia idêntica do cluster inteiro, na mesma versão, só leitura.",
-    "**Quatro posições** em pg_stat_replication: sent → write → flush → replay. A distância até replay é o atraso que o leitor sente.",
-    "**Síncrona:** com <code>synchronous_standby_names<\/code>, o COMMIT espera a réplica. <code>remote_apply<\/code> garante leitura do que acabou de gravar. Se a única réplica síncrona cai, a escrita para: use <code>ANY 1 (a, b)<\/code>. O 19 traz <code>WAIT FOR LSN<\/code> para ler o próprio dado na réplica.",
-    "**Conflito na réplica:** o vacuum do primário remove linhas que uma consulta da réplica ainda usa → \"canceling statement due to conflict with recovery\". Opções: max_standby_streaming_delay ou hot_standby_feedback (que segura a limpeza no primário).",
-    "**Slot físico** guarda o WAL até a réplica consumir. Réplica morta com slot = disco cheio. Proteja com <code>max_slot_wal_keep_size<\/code>.",
-    "**Alta disponibilidade** é detectar, decidir por quórum, isolar o antigo, promover e redirecionar. O Postgres só promove; quem decide é Patroni, repmgr, CloudNativePG ou o provedor."
+    {
+     "t": "Como a réplica acompanha",
+     "h": "<p>No primário, um processo <b>WAL sender<\/b> envia o WAL. Na réplica, o <b>WAL receiver<\/b> grava, e o processo <b>startup<\/b> reaplica cada mudança nas páginas. O resultado é uma cópia <b>página por página<\/b> do servidor inteiro, que aceita só leitura.<\/p><p>Chama-se réplica <b>física<\/b> por isso: não repete os comandos, repete as alterações nas páginas.<\/p>"
+    },
+    {
+     "t": "O que ela não pode ser diferente",
+     "h": "<p>Como as páginas são idênticas, a réplica física não pode ter nada próprio: nem um <b>índice a mais<\/b>, nem uma tabela a menos, nem outra versão principal do Postgres. Um índice que só interessa aos relatórios precisa ser criado no primário, que paga o custo de mantê-lo.<\/p><p>Quando você precisa de diferença (outros índices, só algumas tabelas, outra versão), a ferramenta é a replicação <b>lógica<\/b>, da próxima aula.<\/p>"
+    },
+    {
+     "t": "Assíncrona e síncrona",
+     "h": "<p>Por padrão a réplica é <b>assíncrona<\/b>: o COMMIT não espera por ela. Se o primário morre, as últimas transações podem não ter chegado. A <b>síncrona<\/b> (configurada em <code>synchronous_standby_names<\/code>) faz o COMMIT esperar. Quanto esperar é escolha de <code>synchronous_commit<\/code>:<\/p><div class=\"tb\"><table><thead><tr><th>Valor<\/th><th>O COMMIT espera a réplica…<\/th><th>Garante<\/th><\/tr><\/thead><tbody><tr><td><code>local<\/code><\/td><td>não espera<\/td><td>só o disco do primário<\/td><\/tr><tr><td><code>remote_write<\/code><\/td><td>receber e entregar ao sistema operacional<\/td><td>sobrevive à queda do Postgres da réplica<\/td><\/tr><tr><td><code>on<\/code> (padrão)<\/td><td><b>gravar em disco<\/b> (fsync)<\/td><td>nenhuma perda se o primário sumir<\/td><\/tr><tr><td><code>remote_apply<\/code><\/td><td><b>aplicar<\/b><\/td><td>quem ler na réplica já vê o dado<\/td><\/tr><\/tbody><\/table><\/div><p>Repare: com <code>on<\/code>, o dado está seguro na réplica, mas um SELECT nela <b>pode ainda não mostrá-lo<\/b>.<\/p><p>O custo é a ida e volta da rede em cada COMMIT, e um risco: se a <b>única<\/b> réplica síncrona cai, todo COMMIT fica esperando e a escrita para. Use duas e exija uma: <code>ANY 1 (replica_a, replica_b)<\/code>.<\/p>"
+    },
+    {
+     "t": "Medir o atraso",
+     "h": "<p><code>pg_stat_replication<\/code>, no primário, mostra quatro posições do WAL: <code>sent_lsn<\/code> (enviado), <code>write_lsn<\/code> (recebido), <code>flush_lsn<\/code> (em disco) e <code>replay_lsn<\/code> (aplicado). A distância até <code>replay<\/code> é o que o leitor sente. Se <code>sent<\/code> está longe, o gargalo é rede ou o primário; se só <code>replay<\/code> está longe, a réplica recebe, mas não dá conta de aplicar, ou uma consulta está segurando.<\/p>"
+    },
+    {
+     "t": "Slot: garantia com risco",
+     "h": "<p>Se a réplica fica desligada uma noite, o primário pode já ter reciclado o WAL de que ela precisa, e aí só recriando do zero. O <b>slot de replicação<\/b> evita isso: o primário guarda o WAL até aquela réplica confirmar que consumiu.<\/p><p>O outro lado: se a réplica <b>nunca mais volta<\/b>, o primário guarda <b>para sempre<\/b>, até encher o disco e parar. O slot não expira sozinho por padrão. Coloque um limite: <code>max_slot_wal_keep_size = '50GB'<\/code> (acima disso, o slot é invalidado, e perde-se a réplica, não o primário). O 18 tem ainda <code>idle_replication_slot_timeout<\/code>. E alarme para slot com <code>active = f<\/code>.<\/p>"
+    },
+    {
+     "t": "Consulta na réplica contra vacuum no primário",
+     "h": "<p>Um relatório roda na réplica há 20 minutos. No primário, o VACUUM remove versões que ninguém <b>de lá<\/b> precisa, e a ordem chega à réplica pelo WAL. Mas o relatório ainda precisa delas. A réplica tem de escolher: espera até <code>max_standby_streaming_delay<\/code> (30 s) e depois <b>cancela a consulta<\/b>: \"canceling statement due to conflict with recovery\".<\/p><p>Duas saídas, cada uma com seu preço:<\/p><ul><li><b>Aumentar o atraso permitido:<\/b> a consulta termina, mas a réplica fica atrasada enquanto isso, para todos.<\/li><li><b><code>hot_standby_feedback = on<\/code>:<\/b> a réplica avisa ao primário o que ainda está usando, e ele não limpa. Os cancelamentos quase somem, e o preço passa a ser <b>bloat no primário<\/b>: uma consulta de 5 horas na réplica segura a limpeza de lá por 5 horas.<\/li><\/ul><p>Para relatórios longos, o mais limpo é uma réplica só para eles, com atraso alto permitido.<\/p>"
+    },
+    {
+     "t": "Troca de primário e split-brain",
+     "h": "<p>Alta disponibilidade é: perceber que o primário caiu, <b>ter certeza<\/b>, promover a réplica e redirecionar a aplicação. O Postgres só sabe promover (<code>pg_promote()<\/code>); decidir e redirecionar é trabalho de Patroni, repmgr, CloudNativePG ou do provedor.<\/p><p>O pior cenário não é ficar fora: é ter <b>dois primários<\/b>. O antigo estava só sem rede; a réplica foi promovida; a rede voltou, e metade da aplicação ainda escreve no antigo. Cada um recebeu pedidos diferentes, com ids repetidos, e não há como juntar automaticamente. Isso é <b>split-brain<\/b>.<\/p><p>A prevenção é <b>isolar o antigo antes de promover<\/b> (em inglês, <i>fencing<\/i>): desligar a máquina, tirá-la da rede ou deixar que ele perca o direito de ser primário num sistema com quórum, como o Patroni faz com o etcd.<\/p>"
+    },
+    {
+     "t": "Reaproveitar o primário antigo",
+     "h": "<p>Depois da promoção, a <b>linha do tempo<\/b> (timeline) muda. O primário antigo pode ter algumas transações que nunca chegaram à réplica, então não dá para simplesmente ligá-lo como réplica: as histórias divergiram.<\/p><p>Recopiar 4 TB com pg_basebackup funciona, e demora. O <b><code>pg_rewind<\/code><\/b> compara os dois, acha onde divergiram e copia só as páginas que mudaram desde então: minutos em vez de horas. Exige que o cluster tenha <b>checksums ou <code>wal_log_hints = on<\/code><\/b> ligados <b>antes<\/b> do problema. As transações que só existiam no antigo se perdem.<\/p>"
+    }
    ],
    "lab": [
     {
@@ -4278,6 +4929,13 @@ const CURSO={
      0,
      ""
     ]
+   ],
+   "onde": [
+    1,
+    2,
+    4,
+    7,
+    5
    ]
   },
   {
@@ -4289,13 +4947,34 @@ const CURSO={
    "caso": "Banco de 2 TB no Postgres 14, que já saiu do suporte da comunidade. O negócio aceita 5 minutos de parada. Compare dump/restore, pg_upgrade e replicação lógica, e escolha.",
    "resp": "Dump e restore: horas ou dias. pg_upgrade --link: minutos, mas a volta exige restaurar backup depois que o novo subir. Replicação lógica: sobe o 18 em paralelo, sincroniza, valida, troca em segundos ou minutos e dá para manter a volta replicando ao contrário. Escolho a lógica (ou Blue/Green na nuvem) se todas as tabelas têm chave e o time controla DDL no período; senão, pg_upgrade --link ensaiado.",
    "teoria": [
-    "**Física copia páginas; lógica copia mudanças de linha,** decodificadas do WAL. Por isso funciona entre versões, por tabela, com filtro de linha e coluna, e o destino aceita escrita.",
-    "**Peças:** PUBLICATION na origem, SUBSCRIPTION no destino, slot lógico na origem guardando a posição. Exige <code>wal_level = logical<\/code>.",
-    "**Não replica:** DDL, sequências (até o 18; o 19 passa a sincronizar), large objects. Crie o schema antes e pare DDL durante.",
-    "**REPLICA IDENTITY:** UPDATE e DELETE precisam achar a linha no destino pela chave. Sem chave: índice único não nulo ou FULL (lento).",
-    "**Conflito** (linha já existe, constraint) para a assinatura inteira, em laço de tentativa. Enquanto isso o slot segura WAL na origem.",
-    "**pg_upgrade:** troca os catálogos e reaproveita os arquivos. <code>--check<\/code> antes, sempre. <code>--link<\/code> rápido; no 18 há <code>--swap<\/code>. Do 18 em diante, as estatísticas vêm junto, menos as estendidas.",
-    "**Roteiro de troca:** sincronizar → comparar contagens → parar escrita → esperar atraso zero → ajustar sequências → apontar a aplicação → vigiar → só então desligar o antigo."
+    {
+     "t": "Física copia páginas, lógica copia linhas",
+     "h": "<p>A replicação física repete alterações em páginas. A <b>lógica<\/b> lê o mesmo WAL e o traduz em mudanças de linha: \"inserida a linha tal na tabela pedido\". O destino as aplica como comandos normais.<\/p><p>Como trabalha com linhas, e não com páginas, ela permite o que a física não permite: versões diferentes do Postgres, só algumas tabelas, filtro de linhas e colunas, índices próprios no destino, e o destino <b>aceita escrita<\/b>.<\/p><p>As peças: na origem, <code>wal_level = logical<\/code> e uma <b>publicação<\/b> (a lista de tabelas); no destino, uma <b>assinatura<\/b>, que copia os dados existentes e depois segue o fluxo; e um <b>slot lógico<\/b> na origem, que marca até onde o destino já leu.<\/p>"
+    },
+    {
+     "t": "O que ela não leva",
+     "h": "<div class=\"tb\"><table><thead><tr><th>Não replica<\/th><th>Consequência<\/th><\/tr><\/thead><tbody><tr><td><b>DDL<\/b> (CREATE, ALTER, DROP)<\/td><td>o schema precisa ser criado e mantido à mão no destino<\/td><\/tr><tr><td><b>Sequências<\/b> (até o 18; o 19 passa a sincronizar)<\/td><td>o destino tem as linhas até o id 1.000, mas a sequência dele ainda está em 1<\/td><\/tr><tr><td>Large objects<\/td><td>precisam de outro caminho<\/td><\/tr><\/tbody><\/table><\/div><p>A das sequências é o acidente mais comum de uma troca de banco. A aplicação é apontada para o novo, faz o primeiro INSERT, a sequência entrega 1, que já existe: \"duplicate key value violates unique constraint\". Antes de liberar a escrita, ajuste <b>cada uma<\/b>:<\/p><pre>SELECT setval('pedido_id_seq', (SELECT max(id) FROM pedido) + 1000);<\/pre><p>A folga de 1.000 protege contra linhas que ainda estejam chegando.<\/p>"
+    },
+    {
+     "t": "REPLICA IDENTITY: como achar a linha",
+     "h": "<p>Para um INSERT, basta mandar a linha. Para um UPDATE ou DELETE, o destino precisa saber <b>qual<\/b> linha mudar, e o ctid não serve, porque lá é outro. Por padrão, usa-se a <b>chave primária<\/b>.<\/p><p>Tabela publicada <b>sem chave primária<\/b>: INSERT funciona, mas UPDATE e DELETE <b>falham na origem<\/b>: \"cannot update table because it does not have a replica identity\". Atenção ao que isso significa: publicar a tabela <b>quebra a aplicação<\/b> que a atualiza. Confira antes. As saídas:<\/p><ul><li>criar uma chave primária (o certo);<\/li><li><code>REPLICA IDENTITY USING INDEX<\/code>, com um índice único sem nulos;<\/li><li><code>REPLICA IDENTITY FULL<\/code>: manda a linha antiga inteira, e o destino procura por todas as colunas. Funciona, mas gera mais WAL e pode ser lentíssimo.<\/li><\/ul>"
+    },
+    {
+     "t": "Coluna nova: primeiro no destino",
+     "h": "<p>Como DDL não replica, uma mudança de schema tem ordem. Se você cria a coluna <b>só na origem<\/b> e insere, a mudança chega ao destino com uma coluna que ele não conhece. A assinatura dá erro, para e fica tentando de novo. <b>Tudo<\/b> para, não só aquela tabela, e o slot retém WAL na origem.<\/p><p>A ordem segura para acrescentar: <b>destino primeiro<\/b>, origem depois. No intervalo, o destino tem uma coluna a mais, que fica nula, e nada quebra. Para remover, é o contrário: origem primeiro.<\/p><p>Um conflito (linha que já existe no destino, porque alguém escreveu lá) tem o mesmo efeito: para tudo até você resolver.<\/p>"
+    },
+    {
+     "t": "Três caminhos para mudar de versão",
+     "h": "<div class=\"tb\"><table><thead><tr><th><\/th><th>Tempo parado<\/th><th>Volta atrás<\/th><th>Exige<\/th><\/tr><\/thead><tbody><tr><td>pg_dump e restore<\/td><td>horas ou dias<\/td><td>fácil: o antigo está intacto<\/td><td>espaço para dois<\/td><\/tr><tr><td><code>pg_upgrade --link<\/code><\/td><td>minutos<\/td><td>difícil<\/td><td>ensaio<\/td><\/tr><tr><td>Replicação lógica<\/td><td>segundos a minutos<\/td><td>possível, replicando ao contrário<\/td><td>chave em todas as tabelas, DDL congelado<\/td><\/tr><\/tbody><\/table><\/div>"
+    },
+    {
+     "t": "pg_upgrade e o --link",
+     "h": "<p>O formato das tabelas quase nunca muda entre versões; o que muda é o <b>catálogo<\/b>. O <code>pg_upgrade<\/code> cria um catálogo novo e aproveita os arquivos de dados. Sem opção, ele os <b>copia<\/b> (demora, e o antigo fica intacto). Com <code>--link<\/code>, cria <b>links<\/b>: os dois clusters apontam para os <b>mesmos arquivos<\/b>. Não copia nada, então leva minutos mesmo com 2 TB.<\/p><p>O preço aparece na hora de voltar. Assim que o servidor <b>novo<\/b> é ligado, ele altera aqueles arquivos, que são também os do antigo. Ligar o antigo a partir daí <b>não é seguro<\/b>: a única volta é restaurar um backup. Por isso: <code>--check<\/code> antes (não altera nada), ensaio numa cópia e backup testado na mão. O 18 acrescenta <code>--swap<\/code>, ainda mais rápido, com a mesma ressalva.<\/p>"
+    },
+    {
+     "t": "Roteiro de uma troca com replicação lógica",
+     "h": "<ol start=\"1\"><li>Criar o schema no novo e assinar; esperar a cópia inicial.<\/li><li>Comparar contagens e amostras das tabelas principais.<\/li><li>Congelar DDL.<\/li><li>Na janela: parar a escrita no antigo e esperar o atraso chegar a zero.<\/li><li><b>Ajustar as sequências.<\/b><\/li><li>Apontar a aplicação para o novo.<\/li><li>Manter o antigo, de preferência recebendo as mudanças de volta, até ter confiança.<\/li><\/ol>"
+    }
    ],
    "lab": [
     {
@@ -4401,6 +5080,13 @@ const CURSO={
      0,
      ""
     ]
+   ],
+   "onde": [
+    2,
+    1,
+    5,
+    3,
+    1
    ]
   },
   {
@@ -4412,13 +5098,38 @@ const CURSO={
    "caso": "Um cliente pergunta: \"RDS, Aurora ou EC2 com Postgres?\" Escreva as 5 perguntas que você faz antes de responder e que resposta empurra para cada lado.",
    "resp": "1) Precisa de superusuário, extensão própria ou acesso ao sistema? → EC2. 2) Quantas réplicas de leitura e que atraso tolera? Muitas e baixo → Aurora. 3) Como é o I/O? Intenso → Aurora I/O-Optimized ou RDS com disco provisionado; compare a conta. 4) RTO de troca? Dezenas de segundos → Aurora ou Multi-AZ cluster. 5) Quem opera? Time pequeno → gerenciado. Carga comum e previsível: RDS costuma ser o mais simples e barato.",
    "teoria": [
-    "**Conexões.** O ponto ótimo de sessões ativas fica perto de poucas vezes o número de CPUs. Acima disso, fila no pooler é melhor do que fila no banco.",
-    "**PgBouncer:** modo sessão (compatível, pouco ganho), transação (o usual) e statement. Em modo transação, LISTEN e advisory lock de sessão não funcionam; SET de sessão também não é confiável (as versões recentes acompanham só os parâmetros que o servidor informa ao cliente); prepared statements, só do PgBouncer 1.21 em diante.",
-    "**RDS:** Postgres comum em EBS. **Aurora:** compute separado, armazenamento distribuído em 6 cópias e 3 zonas; o banco manda só WAL. **Cloud SQL:** parecido com RDS. **AlloyDB:** ideia próxima à do Aurora, com motor colunar. **Azure Flexible Server:** Postgres comum com standby por zona.",
-    "**Aurora muda a intuição:** sem checkpoint, shared_buffers entre 50% e 75%, réplica no mesmo volume, clone quase instantâneo e cobrança por I/O na configuração padrão.",
-    "**O que continua seu em qualquer nuvem:** modelo, índices, queries, vacuum, conexões, versão, custo e teste de restauração.",
-    "**Os 8 alarmes:** idade de xid, transação mais longa, slot inativo, atraso de réplica, disco livre, conexões, falha de arquivamento ou backup e tempo das queries principais.",
-    "**Novidades do 19 (nov/2026):** REPACK CONCURRENTLY, vacuum paralelo de índices no autovacuum, pg_plan_advice, WAIT FOR LSN, pg_stat_lock. Os provedores levam meses para oferecer."
+    {
+     "t": "Quantas conexões",
+     "h": "<p>Oito CPUs executam oito coisas ao mesmo tempo. Se 600 sessões estão <b>ativas<\/b>, 592 esperam a vez, o sistema gasta tempo trocando entre elas, e todas disputam as mesmas estruturas internas. A vazão não sobe: para de crescer e pode <b>cair<\/b>, enquanto o tempo de cada query aumenta.<\/p><p>O ponto ótimo costuma ficar em <b>poucas vezes o número de CPUs<\/b>: para 8, algo entre 16 e 40 ativas. Parece pouco, mas a 2 ms por query são mais de 8 mil por segundo.<\/p><p>Por isso, \"too many connections\" não se resolve aumentando <code>max_connections<\/code>: isso só leva a fila para dentro do banco, onde ela é mais cara. A fila deve ficar <b>no pooler<\/b>, onde esperar não custa nada.<\/p>"
+    },
+    {
+     "t": "PgBouncer e os modos",
+     "h": "<p>O pooler fica entre a aplicação e o banco e empresta conexões. A pergunta é quando ele a pega de volta:<\/p><div class=\"tb\"><table><thead><tr><th>Modo<\/th><th>Devolve a conexão<\/th><th>Uso<\/th><\/tr><\/thead><tbody><tr><td>session<\/td><td>quando o cliente desconecta<\/td><td>compatível com tudo, pouco ganho<\/td><\/tr><tr><td><b>transaction<\/b><\/td><td>ao fim de cada transação<\/td><td>o usual<\/td><\/tr><tr><td>statement<\/td><td>ao fim de cada comando<\/td><td>raro: proíbe transações de vários comandos<\/td><\/tr><\/tbody><\/table><\/div><p>No modo transação, dois comandos seus podem cair em conexões <b>diferentes<\/b>. Tudo o que depende de \"a minha sessão\" deixa de ser confiável:<\/p><ul><li><b><code>SET<\/code> de sessão:<\/b> você define <code>work_mem<\/code>, e a próxima transação cai em outra conexão, sem ele. Pior: o próximo cliente herda o seu. Use <code>SET LOCAL<\/code>, dentro da transação.<\/li><li><code>LISTEN<\/code>, advisory lock de sessão, tabela temporária que sobrevive à transação.<\/li><li>Prepared statements: funcionam a partir do PgBouncer 1.21, com <code>max_prepared_statements<\/code> maior que zero.<\/li><\/ul>"
+    },
+    {
+     "t": "O que é Aurora por dentro",
+     "h": "<p><b>RDS para PostgreSQL<\/b> é o Postgres comum, num servidor da AWS, com disco em rede (EBS). Tudo o que você aprendeu vale igual.<\/p><p><b>Aurora<\/b> trocou a parte de baixo. O servidor de banco não grava páginas: envia só o <b>WAL<\/b> para um armazenamento distribuído, que guarda 6 cópias em 3 zonas e monta as páginas sozinho. Daí vêm as diferenças:<\/p><ul><li><b>As réplicas leem do mesmo volume<\/b> que o primário. Não recebem uma cópia dos dados, só avisos para atualizar o que têm em memória. Por isso o atraso é de milissegundos, e criar uma réplica não exige copiar 2 TB.<\/li><li>Não há checkpoint como o conhecido, nem páginas inteiras no WAL. A recuperação é quase imediata.<\/li><li>Não há cache do sistema operacional, então o <code>shared_buffers<\/code> vem bem maior, entre 50% e 75% da memória.<\/li><li>Na configuração padrão, você <b>paga por leitura e gravação<\/b> no armazenamento. Uma query sem índice aparece na fatura. O modo I/O-Optimized cobra mais pela máquina e nada por I/O.<\/li><\/ul>"
+    },
+    {
+     "t": "Escolher o ambiente",
+     "h": "<p>Comece pela restrição, não pela preferência:<\/p><div class=\"tb\"><table><thead><tr><th>Precisa de…<\/th><th>Aponta para<\/th><\/tr><\/thead><tbody><tr><td>extensão própria em C, acesso ao sistema de arquivos, superusuário<\/td><td><b>servidor próprio ou EC2<\/b>: nenhum serviço gerenciado permite<\/td><\/tr><tr><td>muitas réplicas de leitura com atraso mínimo, troca rápida<\/td><td>Aurora<\/td><\/tr><tr><td>carga comum, custo previsível, time pequeno<\/td><td>RDS, Cloud SQL ou Azure Flexible<\/td><\/tr><\/tbody><\/table><\/div><p>A primeira linha elimina as outras: num serviço gerenciado você não é superusuário e não acessa a máquina, só as extensões da lista do provedor.<\/p>"
+    },
+    {
+     "t": "O que continua sendo seu",
+     "h": "<p>O provedor cuida de máquina, disco, sistema operacional, backup automático, aplicação de correções e troca em caso de falha. <b>Não cuida<\/b> de:<\/p><ul><li>modelo de dados, <b>índices e consultas<\/b>;<\/li><li><b>vacuum<\/b>: ele roda, mas o ajuste por tabela é seu, e o wraparound também;<\/li><li>quantidade de conexões;<\/li><li>decidir quando mudar de versão;<\/li><li><b>testar a restauração<\/b> e medir o RTO.<\/li><\/ul><p>Quase todo problema de performance está na lista de baixo. Trocar de provedor não o resolve.<\/p>"
+    },
+    {
+     "t": "Assumir um servidor desconhecido",
+     "h": "<p>Resista a mexer. Primeiro, entenda, só lendo:<\/p><ol start=\"1\"><li><b>Versão:<\/b> <code>SELECT version();<\/code> Ainda tem suporte? Está na última correção?<\/li><li><b>O que está fora do padrão:<\/b> cada valor alterado é uma decisão de alguém, talvez por um bom motivo.<\/li><\/ol><pre>SELECT name, setting, unit, source FROM pg_settings\nWHERE source NOT IN ('default', 'override', 'client', 'session') ORDER BY name;<\/pre><ol start=\"3\"><li><b>Estado:<\/b> tamanho, idade de xid, slots, réplicas, última cópia de segurança, queries principais.<\/li><\/ol><p>Só depois mude, uma coisa por vez. Aplicar \"25% em shared_buffers\" no primeiro dia, sem saber por que estava em 40%, é como se criam incidentes.<\/p>"
+    },
+    {
+     "t": "Os oito alarmes",
+     "h": "<p>Se só puder ter oito: idade de xid; transação mais longa; slot inativo; atraso de réplica; disco livre; conexões em uso; falha de backup ou arquivamento; e tempo das queries principais. Cada um corresponde a um jeito conhecido de o Postgres parar, e todos avisam com horas ou dias de antecedência.<\/p>"
+    },
+    {
+     "t": "O que chegou no 19",
+     "h": "<p>Lançado em novembro de 2026: <code>REPACK CONCURRENTLY<\/code> (reescrever tabela sem parar), autovacuum que limpa índices em paralelo, <code>pg_plan_advice<\/code> (orientar o planejador), <code>WAIT FOR LSN<\/code> (ler na réplica o que você acabou de gravar) e sequências na replicação lógica. Os provedores levam meses para oferecer: planeje, mas não conte com elas ainda.<\/p>"
+    }
    ],
    "lab": [
     {
@@ -4514,6 +5225,13 @@ const CURSO={
      0,
      ""
     ]
+   ],
+   "onde": [
+    0,
+    1,
+    2,
+    4,
+    5
    ]
   }
  ],
@@ -5165,12 +5883,14 @@ const INT=[1,3,7,14,30];
 function caixa(k,ok){const b=S.prog.box[k]||{n:0};b.n=ok?Math.min(4,b.n+1):0;const d=new Date();d.setDate(d.getDate()+INT[b.n]-(ok?0:0));b.d=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');S.prog.box[k]=b}
 const vencidas=()=>Object.keys(S.prog.box).filter(k=>S.prog.box[k].d<=hoje()).sort((a,b)=>S.prog.box[a].n-S.prog.box[b].n);
 const quest=k=>{const [i,j]=k.split('.');return A.find(a=>a.id===i)?.quiz[j]};
+/* o trecho da aula que responde a pergunta */
+const trecho=(q,k)=>{let r=null;if(k){const [i,j]=k.split('.'),a=A.find(x=>x.id===i);r=[a,a.onde[j]]}else CURSO.provas.forEach((p,i)=>p.forEach((x,j)=>{if(x===q){const o=CURSO.ondeP[i+'.'+j];r=[A.find(a=>a.id===o[0]),o[1]]}}));return r?h('details',{cls:'tr'},h('summary',null,'Reler na aula '+r[0].id+': ',h('b',{html:r[0].teoria[r[1]].t})),h('div',{cls:'tx',html:r[0].teoria[r[1]].h})):null};
 /* uma pergunta por vez; it=[{q:[p,opts,ok,ex],k}] */
 function rodada(it,fim,op={}){const box=h('div',{cls:'st rod'});let i=0,certas=0;const res=[];
   const mostra=()=>{box.textContent='';if(i>=it.length){box.classList.remove('rod');fim(certas,it.length,res,box);return}
     const {q,k}=it[i], fb=h('div',{'aria-live':'polite'}), os=mix(q[1].map((t,j)=>({t,j})));if(op.naosei)os.push({t:'Não sei',j:-1});
     const bs=os.map(o=>h('button',{type:'button',onclick:e=>{const ok=o.j===q[2];if(ok)certas++;res.push([it[i].t||k,ok]);bs.forEach((b,n)=>{b.disabled=true;if(os[n].j===q[2]&&!op.cego)b.classList.add('c')});if(!ok&&!op.cego)e.currentTarget.classList.add('e');if(op.cego)e.currentTarget.classList.add('c');if(k){caixa(k,ok);grava('prog')}i++;
-      if(!op.cego)fb.append(h('p',{cls:'fb'+(ok?'':' no')},h('b',null,ok?'Certo. ':'Não. '),h('span',{html:md(q[3]||'')})));const nx=btn(i>=it.length?'Ver resultado':'Próxima',mostra,'p');fb.append(h('div',{style:'margin-top:10px'},nx));nx.focus({preventScroll:true})}},h('span',{html:o.t})));
+      if(!op.cego)fb.append(h('p',{cls:'fb'+(ok?'':' no')},h('b',null,ok?'Certo. ':'Não. '),h('span',{html:md(q[3]||'')})));const nx=btn(i>=it.length?'Ver resultado':'Próxima',mostra,'p');const tr_=op.cego?null:trecho(q,k);if(tr_)fb.append(tr_);fb.append(h('div',{style:'margin-top:10px'},nx));nx.focus({preventScroll:true})}},h('span',{html:o.t})));
     box.append(h('p',{cls:'dim sm'},`Pergunta ${i+1} de ${it.length}`),h('div',{cls:'bar'},h('i',{style:`width:${100*i/it.length}%`})),h('p',{style:'font-weight:500;font-size:18px',html:q[0]}));const ops=h('div',{cls:'op'},bs);if(op.cego||op.direto){box.append(ops,fb);return}
     const inp=h('input',{type:'text',cls:'resp',autocomplete:'off',maxlength:'300','aria-label':'Sua resposta, antes das opções',placeholder:'Sua resposta, em poucas palavras',oninput:()=>ver.disabled=inp.value.trim().length<2,onkeydown:e=>{if(e.key==='Enter'&&!ver.disabled)abre(inp.value.trim())}});
     const abre=t=>{lin.remove();if(t)box.append(h('p',{cls:'dim'},'Você respondeu: ',h('b',null,t)));box.append(ops,fb)};const ver=btn('Ver as opções',()=>abre(inp.value.trim()),'p');ver.disabled=true;
@@ -5207,7 +5927,7 @@ function mapaEl(ini,op={}){let cam=ini||null,passo=null,no=null;const raiz=h('di
   desenha();const mud=()=>{if(raiz.isConnected)desenha();else estreita.removeEventListener('change',mud)};estreita.addEventListener('change',mud);raiz.append(esc,h('div',{cls:'mapa'},fig,pn),lista);return raiz}
 function vMapa(){pagina([h('h1',null,'Arquitetura do Postgres'),h('p',{style:'margin-top:10px'},'O servidor inteiro em um desenho: quem são os processos, o que fica em memória, o que vai para o disco e por onde cada coisa passa.')],mapaEl(null),h('p',{cls:'dim sm'},'Vale para o Postgres 18 comum (servidor próprio, RDS, Cloud SQL, Azure). No Aurora, a parte de baixo muda: não há checkpoint nem cache do sistema operacional, e o WAL vai direto para um armazenamento distribuído.'));document.querySelector('main>.wrap').classList.add('wide')}
 function vRev(){const R=CURSO.rev;pagina([h('h1',null,'Revisão do conteúdo'),h('p',{style:'margin-top:10px'},'O que foi conferido, o que estava errado e o que ainda pede cuidado. Última revisão: 29/12/2026.')],
-  h('section',{cls:'sec'},h('h2',null,'Quanto confiar em cada parte'),P('**Saídas dos laboratórios:** geradas por comandos executados em um Postgres 18.7. São a parte mais segura, e você as repete no seu.'),P('**Explicações:** as 20 aulas foram relidas uma a uma em 29/12. O que gerou dúvida foi testado no banco ou conferido na documentação. Isso reduz muito o risco, mas não garante zero erro.'),P('**Trechos "Na nuvem":** são os que mais envelhecem, e nem todos foram conferidos. Antes de decidir algo no trabalho, veja a página do seu provedor.')),
+  h('section',{cls:'sec'},h('h2',null,'Quanto confiar em cada parte'),P('**Saídas dos laboratórios:** geradas por comandos executados em um Postgres 18.7. São a parte mais segura, e você as repete no seu.'),P('**Explicações:** as 20 aulas foram relidas uma a uma em 29/12. O que gerou dúvida foi testado no banco ou conferido na documentação. Isso reduz muito o risco, mas não garante zero erro.'),P('**Textos das aulas:** reescritos por inteiro em 29/12. Cada pergunta do quiz e das provas aponta para o trecho que a responde, e o que é testável foi testado no laboratório.'),P('**Trechos "Na nuvem":** são os que mais envelhecem, e nem todos foram conferidos. Antes de decidir algo no trabalho, veja a página do seu provedor.')),
   h('section',{cls:'sec'},h('h2',null,'Como checar qualquer afirmação'),P('Transforme a frase em previsão: "se isto é verdade, este comando vai mostrar X". Rode no laboratório. Não bateu? A frase está errada ou incompleta, e descobrir por quê vale mais do que a aula. Cada aula traz também o capítulo oficial.')),
   h('section',{cls:'sec',style:'gap:0'},h('h2',null,`${R.corrigido.length} pontos corrigidos`),R.corrigido.map(([a,x,y,z])=>h('div',{cls:'rv'},h('a',{href:'#aula-'+a,style:'color:var(--blue);font-weight:600'},`Aula ${a}: ${A.find(q=>q.id===a).t}`),h('p',null,h('s',{html:x})),h('p',{html:'<b>Agora:</b> '+y}),h('p',{cls:'dim sm',html:'Como foi conferido: '+z})))))}
 const pagina=(hero,...k)=>{const r=document.getElementById('app');r.textContent='';r.append(h('header',{cls:'hero'},h('div',{cls:'wrap'},hero)),h('main',null,h('div',{cls:'wrap'},k)))};
@@ -5241,12 +5961,12 @@ function vAula(id){const a=A.find(x=>x.id===id);if(!a){location.hash='curso';ret
   const fz=h('div',{cls:'st'}),pinta4=()=>{fz.textContent='';const bt=btn('Conferir os pontos',()=>{E.falou=true;sal();pinta4()},'p'),ck=()=>bt.disabled=(E.fala||'').trim().length<60;fz.append(h('p',{style:'font-size:18px',html:a.fala.q}),campo('fala-'+id,E.fala,'Escreva sem consultar a aula.',v=>{E.fala=v;ck();sal()}));
     if(!E.falou){ck();fz.append(h('div',null,bt))}else fz.append(h('div',{cls:'ans ck'},h('h3',null,'Marque o que apareceu no seu texto'),a.fala.pts.map((t,i)=>h('label',null,h('input',{type:'checkbox',id:`ck-${id}-${i}`,checked:!!E.chk[i],onchange:e=>{for(let z=0;z<i;z++)E.chk[z]=!!E.chk[z];E.chk[i]=e.target.checked;sal()}}),t)),h('p',{cls:'dim sm'},'O que ficou de fora é o que vale reler.')))};pinta4();
   /* 5 quiz */
-  const qz=h('div',{cls:'st'}),novo=()=>{qz.textContent='';qz.append(rodada(a.quiz.map((q,j)=>({q,k:id+'.'+j})),(c,t,_,b)=>{E.quiz=c;sal();marcaDia();if(c>=4)S.prog.ok[id]=hoje();grava('prog');const n=prox();b.append(h('h3',null,`${c} de ${t}`),h('p',null,c>=4?'Aula concluída. As perguntas voltam no aquecimento dos próximos dias.':'Precisa de 4. Releia os pontos que errou e tente de novo.'),h('div',{cls:'row'},c>=4&&n?btn(`Próxima: ${n.t}`,()=>location.hash='aula-'+n.id,'p'):null,btn('Refazer o quiz',novo)))}))};
+  const qz=h('div',{cls:'st'}),novo=()=>{qz.textContent='';qz.append(rodada(a.quiz.map((q,j)=>({q,k:id+'.'+j})),(c,t,_,b)=>{E.quiz=c;sal();marcaDia();if(c>=4)S.prog.ok[id]=hoje();grava('prog');const n=prox();b.append(h('h3',null,`${c} de ${t}`),h('p',null,c>=4?'Aula concluída. As perguntas voltam no aquecimento dos próximos dias.':'Precisa de 4. Abra "Reler na aula" nas que errou e tente de novo.'),h('div',{cls:'row'},c>=4&&n?btn(`Próxima: ${n.t}`,()=>location.hash='aula-'+n.id,'p'):null,btn('Refazer o quiz',novo)))}))};
   qz.append(h('div',{cls:'row'},btn('Começar o quiz',novo,'p'),feita(id)?h('span',{cls:'tag k'},'concluída em '+S.prog.ok[id].split('-').reverse().join('/')):h('span',{cls:'dim sm'},'5 perguntas; 4 certas concluem a aula')));
   const sec=(t,m,...c)=>h('section',{cls:'sec stp'},h('h2',null,t,h('small',null,m)),c), i=A.indexOf(a);
   pagina([h('p',{cls:'sm'},`Semana ${a.s}, aula ${a.id} de 20`),h('h1',{style:'margin-top:6px'},a.t),h('p',{style:'margin-top:10px'},`Ao final você vai ${a.meta}.`)],
    selo(a),sec('Pense primeiro','5 min',cz),CURSO.mapa.aulas[id]?sec('Onde isso acontece','no mapa da arquitetura',mapaEl(CURSO.mapa.aulas[id],{aula:id})):null,
-   sec('O essencial','8 min',h('div',{cls:'teo'},a.teoria.map(t=>{const m=/^\*\*(.+?)\*\*\s*/.exec(t);return m&&t.length-m[0].length>40&&/[.:?]$/.test(m[1])?h('div',null,h('h3',null,m[1].replace(/[.:]$/,'')),P(t.slice(m[0].length))):P(t)}))),
+   sec('A aula','leitura de 6 min',h('nav',{cls:'sum','aria-label':'Nesta aula'},h('p',{cls:'dim sm'},'Nesta aula'),h('ol',null,a.teoria.map((t,i)=>h('li',null,h('button',{type:'button',onclick:()=>document.getElementById('t'+i).scrollIntoView({block:'start',behavior:'smooth'}),html:t.t}))))),h('div',{cls:'teo'},a.teoria.map((t,i)=>h('div',{id:'t'+i,cls:'tx'},h('h3',{html:t.t}),h('div',{html:t.h}))))),
    sec('Laboratório','10 min',h('p',{cls:'dim sm'},'Rode no seu Postgres de treino, na ordem. ',h('a',{href:'#lab',style:'color:var(--blue)'},'Ainda não montei o laboratório')),lab,lim?h('div',{cls:'lb'},h('p',{style:'font-weight:500'},'Limpeza'),a.fecha?h('p',{html:`Nas outras sessões: <code>${a.fecha}</code>`}):null,(a.limpa||a.limpaSh)?h('div',{cls:'cmd'},h('span',{cls:'ses',style:'color:#9fc3da'},a.limpaSh?'terminal':'psql'),h('button',{type:'button',cls:'cp',onclick:e=>copiar(a.limpa||a.limpaSh,e.currentTarget)},'Copiar'),h('pre',null,a.limpa||a.limpaSh)):null):null),
    h('div',{cls:'z'},h('h3',null,'Cuidado'),P(a.cuidado),h('h3',null,'Na nuvem'),P(a.nuvem)),
    h('section',{cls:'sec',style:'gap:6px'},h('h3',null,'Confira na fonte'),h('p',null,CURSO.rev.fontes[id].map((f,i)=>[i?' · ':'',h('a',{href:`https://www.postgresql.org/docs/18/${f}.html`,target:'_blank',rel:'noopener noreferrer',style:'color:var(--blue)'},CURSO.rev.nomes[f])]),' (documentação oficial, em inglês)'),CURSO.rev.corrigido.some(c=>c[0]===id)?h('p',{cls:'sm'},h('a',{href:'#revisao',style:'color:var(--blue)'},'Esta aula foi corrigida em 29/12: veja o que mudou')):null),
@@ -5283,7 +6003,7 @@ function vCad(){const tx=()=>A.filter(a=>S['aula-'+a.id]&&(S['aula-'+a.id].caso|
    c.length?h('div',null,btn('Copiar tudo em Markdown',e=>copiar(tx(),e.currentTarget))):h('p',null,'Ainda vazio. Ele se enche quando você escreve o primeiro caso, na aula 1.'),
    c.map(a=>{const E=S['aula-'+a.id];return h('section',{cls:'sec stp'},h('h2',null,`${a.id}. ${a.t}`),E.caso?[h('p',{cls:'dim sm',html:a.caso}),h('p',{style:'white-space:pre-wrap'},E.caso)]:null,E.fala?[h('p',{cls:'dim sm',html:a.fala.q}),h('p',{style:'white-space:pre-wrap'},E.fala)]:null,h('div',null,btn('Abrir a aula',()=>location.hash='aula-'+a.id,'g')))}))}
 /* versão nova no GitHub: avisa e recarrega sem a cópia antiga do navegador. Subir o número a cada entrega. */
-const VERSAO=6;let viu=0;
+const VERSAO=7;let viu=0;
 async function versaoNova(){if(!FORA||!/^http/.test(location.protocol)||document.getElementById('nv')||Date.now()-viu<60000)return;viu=Date.now();
   try{const t=await(await fetch(location.pathname+'?nc='+viu,{cache:'no-store'})).text(),m=/const VERSAO=(\d+)/.exec(t);if(!m||+m[1]<=VERSAO)return;
     document.body.append(h('div',{id:'nv',role:'status'},h('span',null,'Versão nova do curso disponível.'),btn('Atualizar',()=>location.replace(location.pathname+'?v='+m[1]+location.hash),'p')))}catch{}}
